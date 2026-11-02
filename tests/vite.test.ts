@@ -92,6 +92,70 @@ it('rechecks cache presence when reusing one plugin for later builds', async () 
     await rm(directory, { recursive: true, force: true });
   }
 });
+it('encodes the maximum 64 local variants and rejects larger fanout without new cache entries', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'imageway-variant-boundary-'));
+  try {
+    await writeFile(join(directory, 'package.json'), JSON.stringify({ type: 'module' }));
+    await writeFile(
+      join(directory, 'photo.png'),
+      await sharp({ create: { width: 32, height: 24, channels: 3, background: 'orange' } })
+        .png()
+        .toBuffer(),
+    );
+    await writeFile(
+      join(directory, 'index.html'),
+      '<script type="module" src="/main.js"></script>',
+    );
+    const widths = Array.from({ length: 16 }, (_, i) => i + 1).join(';');
+    const entry = join(directory, 'main.js');
+    const source = (formats: string) =>
+      `import image from './photo.png?img&w=${widths}&format=${formats}&placeholder=none';console.log(image);`;
+    const config = {
+      root: directory,
+      configFile: false as const,
+      logLevel: 'silent' as const,
+      build: { write: false, assetsInlineLimit: 0 },
+    };
+    await writeFile(entry, source('webp;jpeg;png;gif'));
+    const result = await build({
+      ...config,
+      plugins: [imageway({ config: { formats: ['webp', 'jpeg', 'png', 'gif'] } })],
+    });
+    const outputs = (Array.isArray(result) ? result : [result]).flatMap((value) =>
+      'output' in value ? value.output : [],
+    );
+    const seen = new Set<string>();
+    for (const output of outputs)
+      if (output.type === 'asset' && /\.(webp|jpeg|png|gif)$/.test(output.fileName)) {
+        const data =
+          typeof output.source === 'string'
+            ? Buffer.from(output.source)
+            : Buffer.from(output.source);
+        const info = await sharp(data).metadata();
+        expect(info.width).toBeGreaterThanOrEqual(1);
+        expect(info.width).toBeLessThanOrEqual(16);
+        expect(info.height).toBeGreaterThan(0);
+        seen.add(`${info.format}:${info.width}`);
+      }
+    expect(seen).toEqual(
+      new Set(
+        ['webp', 'jpeg', 'png', 'gif'].flatMap((format) =>
+          Array.from({ length: 16 }, (_, i) => `${format}:${i + 1}`),
+        ),
+      ),
+    );
+    const cache = join(directory, 'node_modules/.cache/svelte-imageway');
+    const before = (await readdir(cache)).toSorted();
+    expect(before).toHaveLength(64);
+    await writeFile(entry, source('webp;jpeg;png;gif;avif'));
+    await expect(build({ ...config, plugins: [imageway()] })).rejects.toThrow(
+      /at most 64 variants/,
+    );
+    expect((await readdir(cache)).toSorted()).toEqual(before);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
 describe('import directives and placeholders', () => {
   it('applies configured preview byte/pixel limits instead of a hardcoded decoder budget', async () => {
     const source = await readFile(join(root, 'hero.png'));

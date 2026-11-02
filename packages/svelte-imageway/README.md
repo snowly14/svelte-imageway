@@ -100,6 +100,8 @@ imageway({
 
 Quality 75 is the default encoder setting, not a guarantee of equal perceptual quality across codecs. Originals are never overwritten. Transparency can replace a JPEG fallback with PNG; animation handling avoids silently flattening supported animated inputs.
 
+Local imports accept up to **16 width entries** and **64 requested width/format combinations** per image. Larger directives fail explicitly before creating variant cache entries. [Import limits](https://github.com/snowly14/svelte-imageway/blob/main/docs/guides/local-images.md).
+
 For a WebP-only local workflow, set `formats: ['webp']` to avoid encoding other formats. By default, production builds omit AVIF only when **every matching WebP size is no larger**. Both formats must be encoded before that byte comparison. Explicit format directives stay exact; `pruneLargerFormats: false` retains all default formats.
 
 Local-import preview strategies are `lqip` (default), `color`, `thumbhash`, `blurhash` and `none`. Previews are generated on the build/server side. Rust handles colour histograms, hash projections, and ThumbHash/BlurHash display decoding (plus ThumbHash PNG assembly) in a precompiled, fixed-memory module; Sharp handles image codecs. The browser receives display-ready previews, not a hash decoder or Rust runtime. [Native architecture and contributor steps](https://github.com/snowly14/svelte-imageway/blob/main/CONTRIBUTING.md).

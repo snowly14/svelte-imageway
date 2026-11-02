@@ -1,0 +1,20 @@
+{
+  "measuredAt": "2026-11-02T22:19:19.834875+00:00",
+  "command": "bun run test -- tests/vite.test.ts -t 'maximum 64'",
+  "protocol": "Actual Vite build at the existing local-import boundary, not a performance test. Decode metadata of every emitted JPEG/PNG/WebP/GIF; each format must cover widths 1 through 16. Then request 80 width/format combinations and require the explicit 64-variant error with unchanged cache entries.",
+  "formats": ["jpeg", "png", "webp", "gif"],
+  "widths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  "decodedOutputs": 64,
+  "cacheEntriesBeforeRejectedImport": 64,
+  "cacheEntriesAfterRejectedImport": 64,
+  "unitGate": {
+    "tests": 364,
+    "files": 24,
+    "lint": true,
+    "typecheck": true,
+    "svelteCheck": true,
+    "build": true,
+    "format": true
+  },
+  "productionChange": "None; existing bounds and runtime admission retained."
+}
