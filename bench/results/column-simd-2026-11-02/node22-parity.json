@@ -1,0 +1,17 @@
+{
+  "protocol": "All 1..32 width/height pairs, zero/white/deterministic-random RGBA; all 36 coefficient bit patterns match old/new native, and owned encoded strings match old/new native and bounded column-JS control. Same exports, no imports, fixed 64KiB non-growing memory; invalid ABI dimensions preserve output.",
+  "cases": 3072,
+  "invalidCases": 12,
+  "artifacts": [
+    {
+      "path": ".local/response-body/baseline/package/dist/node/blurhash.wasm",
+      "bytes": 17983,
+      "sha256": "43c6d765406f03968a8f57ce91cbfe5e74179cf7f3abb36398483868ed1c3093"
+    },
+    {
+      "path": "packages/svelte-imageway/dist/node/blurhash.wasm",
+      "bytes": 17472,
+      "sha256": "a2c3390cfc090af52d91c075e5e4da100351f608d80b10215ba5bfc5fdc5ef0f"
+    }
+  ]
+}

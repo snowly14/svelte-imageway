@@ -1,0 +1,35 @@
+--- a/native/blurhash/lib.rs
++++ b/native/blurhash/lib.rs
+@@ -429,7 +429,9 @@
+     }
+ }
+ #[no_mangle]
+-pub extern "C" fn coefficients(width: u32, height: u32) -> u32 {
++#[target_feature(enable = "simd128")]
++pub unsafe extern "C" fn coefficients(width: u32, height: u32) -> u32 {
++    use core::arch::wasm32::{f64x2_add, f64x2_mul, f64x2_splat, v128, v128_load, v128_store};
+     if width == 0 || height == 0 || width > 32 || height > 32 { return 0; }
+     let w = width as usize;
+     let h = height as usize;
+@@ -448,16 +450,16 @@
+                     let out = (j * 4 + i) * 3;
+                     let norm = if i == 0 && j == 0 { 1.0 } else { 2.0 };
+                     let fx = norm * TABLES[256 + i * 32 + x];
+-                    let mut r = OUTPUT[out];
+-                    let mut g = OUTPUT[out + 1];
++                    let mut rg = v128_load((&raw const OUTPUT as *const f64).add(out) as *const v128);
+                     let mut b = OUTPUT[out + 2];
+                     for y in 0..h {
+                         let basis = fx * TABLES[384 + j * 32 + y];
+-                        r += basis * column[y * 3];
+-                        g += basis * column[y * 3 + 1];
++                        let channels = v128_load(column.as_ptr().add(y * 3) as *const v128);
++                        rg = f64x2_add(rg, f64x2_mul(f64x2_splat(basis), channels));
+                         b += basis * column[y * 3 + 2];
+                     }
+-                    OUTPUT[out] = r; OUTPUT[out + 1] = g; OUTPUT[out + 2] = b;
++                    v128_store((&raw mut OUTPUT as *mut f64).add(out) as *mut v128, rg);
++                    OUTPUT[out + 2] = b;
+                 }
+             }
+         }

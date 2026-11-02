@@ -1,0 +1,49 @@
+{
+  "protocol": "Single exploratory native-pack child trials before the seven-set study. Not independent performance evidence; Bun process.version field identifies its compatibility version, while actual Bun is 1.4.3. Longer selected study records runtime explicitly.",
+  "rows": [
+    {
+      "trial": "scalar",
+      "perOperationMs": 0.004597815999999999,
+      "cpuMicrosecondsPerOperation": 5.293416666666666,
+      "initializationMs": 1.5566249999999968,
+      "firstBatchMs": 0.8815409999999986,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 830000,
+      "peakRssBytes": 128860160,
+      "node": "v26.11.1"
+    },
+    {
+      "trial": "simd",
+      "perOperationMs": 0.004601628499999999,
+      "cpuMicrosecondsPerOperation": 5.322916666666667,
+      "initializationMs": 1.5434590000000128,
+      "firstBatchMs": 0.8703330000000165,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 830000,
+      "peakRssBytes": 129253376,
+      "node": "v26.11.1"
+    },
+    {
+      "trial": "bun-scalar",
+      "perOperationMs": 0.005008795083333335,
+      "cpuMicrosecondsPerOperation": 5.75725,
+      "initializationMs": 12.960125000000005,
+      "firstBatchMs": 3.3364579999999933,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 830000,
+      "peakRssBytes": 50545664,
+      "node": "v26.3.0"
+    },
+    {
+      "trial": "bun-simd",
+      "perOperationMs": 0.005099895833333332,
+      "cpuMicrosecondsPerOperation": 5.823583333333334,
+      "initializationMs": 1.5295839999999998,
+      "firstBatchMs": 1.9472499999999968,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 830000,
+      "peakRssBytes": 50824192,
+      "node": "v26.3.0"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+--- a/native/blurhash/lib.rs
++++ b/native/blurhash/lib.rs
+@@ -429,12 +429,13 @@
+     }
+ }
+ #[no_mangle]
+-pub extern "C" fn coefficients(width: u32, height: u32) -> u32 {
++#[target_feature(enable = "simd128")]
++pub unsafe extern "C" fn coefficients(width: u32, height: u32) -> u32 {
++    use core::arch::wasm32::{f64x2, f64x2_add, f64x2_mul, f64x2_splat, f64x2_extract_lane};
+     if width == 0 || height == 0 || width > 32 || height > 32 { return 0; }
+     let w = width as usize;
+     let h = height as usize;
+-    // SAFETY: dimensions bound the column to 96 doubles and all shared buffers.
+-    // Preserve x/y accumulation and basis multiplication order for every channel.
++    // Independent coefficient lanes preserve each channel's x/y arithmetic order.
+     unsafe {
+         for c in 0..36 { OUTPUT[c] = 0.0; }
+         let mut column = [0.0; 96];
+@@ -444,20 +445,25 @@
+                 for c in 0..3 { column[y * 3 + c] = TABLES[PIXELS[p + c] as usize]; }
+             }
+             for j in 0..3 {
+-                for i in 0..4 {
++                for i in [0, 2] {
+                     let out = (j * 4 + i) * 3;
+                     let norm = if i == 0 && j == 0 { 1.0 } else { 2.0 };
+-                    let fx = norm * TABLES[256 + i * 32 + x];
+-                    let mut r = OUTPUT[out];
+-                    let mut g = OUTPUT[out + 1];
+-                    let mut b = OUTPUT[out + 2];
++                    let fx = f64x2(norm * TABLES[256 + i * 32 + x], 2.0 * TABLES[256 + (i + 1) * 32 + x]);
++                    let mut r = f64x2(OUTPUT[out], OUTPUT[out + 3]);
++                    let mut g = f64x2(OUTPUT[out + 1], OUTPUT[out + 4]);
++                    let mut b = f64x2(OUTPUT[out + 2], OUTPUT[out + 5]);
+                     for y in 0..h {
+-                        let basis = fx * TABLES[384 + j * 32 + y];
+-                        r += basis * column[y * 3];
+-                        g += basis * column[y * 3 + 1];
+-                        b += basis * column[y * 3 + 2];
+-                    }
+-                    OUTPUT[out] = r; OUTPUT[out + 1] = g; OUTPUT[out + 2] = b;
++                        let basis = f64x2_mul(fx, f64x2_splat(TABLES[384 + j * 32 + y]));
++                        r = f64x2_add(r, f64x2_mul(basis, f64x2_splat(column[y * 3])));
++                        g = f64x2_add(g, f64x2_mul(basis, f64x2_splat(column[y * 3 + 1])));
++                        b = f64x2_add(b, f64x2_mul(basis, f64x2_splat(column[y * 3 + 2])));
++                    }
++                    OUTPUT[out] = f64x2_extract_lane::<0>(r);
++                    OUTPUT[out + 3] = f64x2_extract_lane::<1>(r);
++                    OUTPUT[out + 1] = f64x2_extract_lane::<0>(g);
++                    OUTPUT[out + 4] = f64x2_extract_lane::<1>(g);
++                    OUTPUT[out + 2] = f64x2_extract_lane::<0>(b);
++                    OUTPUT[out + 5] = f64x2_extract_lane::<1>(b);
+                 }
+             }
+         }

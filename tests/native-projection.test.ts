@@ -12,7 +12,7 @@ async function kernel() {
   const { instance } = await WebAssembly.instantiate(await readFile(file));
   return instance.exports as unknown as Raw;
 }
-it('preserves every projection coefficient bit after bounded column conversion', async () => {
+it('preserves every coefficient bit across all bounded shapes with paired projection lanes', async () => {
   const k = await kernel(),
     t = new Float64Array(k.memory.buffer, k.tables_ptr(), 928),
     p = new Uint8Array(k.memory.buffer, k.pixels_ptr(), 4096),
@@ -22,9 +22,9 @@ it('preserves every projection coefficient bit after bounded column conversion',
     t[i] = v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
   }
   let state = 1;
-  for (let seed = 0; seed < 64; seed++) {
+  for (let seed = 0; seed < 1024; seed++) {
     const w = (seed % 32) + 1,
-      h = ((seed * 13) % 32) + 1;
+      h = Math.floor(seed / 32) + 1;
     for (let i = 0; i < w * h * 4; i++) {
       state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
       p[i] = state >>> 24;
@@ -66,6 +66,7 @@ it('preserves every projection coefficient bit after bounded column conversion',
     [33, 32],
     [32, 33],
     [0xffffffff, 1],
+    [1, 0xffffffff],
   ]) {
     expect(k.coefficients(w!, h!)).toBe(0);
     expect(out).toEqual(snapshot);

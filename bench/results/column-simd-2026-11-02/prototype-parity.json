@@ -1,0 +1,17 @@
+{
+  "protocol": "All 1..32 width/height pairs, zero/white/deterministic-random RGBA; all 36 coefficient bit patterns match old/new native, and owned encoded strings match old/new native and bounded column-JS control. Same exports, no imports, fixed 64KiB non-growing memory; invalid ABI dimensions preserve output.",
+  "cases": 3072,
+  "invalidCases": 12,
+  "artifacts": [
+    {
+      "path": ".local/response-body/baseline/package/dist/node/blurhash.wasm",
+      "bytes": 17983,
+      "sha256": "43c6d765406f03968a8f57ce91cbfe5e74179cf7f3abb36398483868ed1c3093"
+    },
+    {
+      "path": ".local/column-simd/package/dist/node/blurhash.wasm",
+      "bytes": 17652,
+      "sha256": "e457898a155e2cc74db42ea941957a39dc335314f6d2b13d7099a6638ada8209"
+    }
+  ]
+}

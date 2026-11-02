@@ -1,0 +1,467 @@
+{
+  "environment": {
+    "measuredAt": "2026-11-02T21:07:21.989Z",
+    "sourceCommit": "e7fbdd931533ce9a9da8f81ed0758d08bb15fbbc",
+    "harnessDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "platform": "darwin",
+    "arch": "arm64",
+    "osRelease": "27.0.0",
+    "cpu": "Apple M4",
+    "logicalCpus": 10,
+    "memoryBytes": 17179869184,
+    "loadAverage": [3.25634765625, 3.21484375, 3.84912109375],
+    "node": "v26.11.1",
+    "bun": "1.4.3",
+    "versions": {
+      "svelte-imageway": "3.1.10",
+      "vite": "8.3.4",
+      "sharp": "0.35.5",
+      "vite-imagetools": "12.0.1",
+      "@sveltejs/enhanced-img": "1.0.0",
+      "svelte": "5.57.2",
+      "@playwright/test": "1.64.1",
+      "ssim.js": "3.5.0"
+    },
+    "sharp": {
+      "aom": "3.15.1",
+      "archive": "3.8.9",
+      "cairo": "1.18.6",
+      "cgif": "0.5.4",
+      "exif": "0.6.26",
+      "expat": "2.8.5",
+      "ffi": "3.8.0",
+      "fontconfig": "2.18.3",
+      "freetype": "2.14.3",
+      "fribidi": "1.0.17",
+      "glib": "2.90.0",
+      "harfbuzz": "14.5.0",
+      "heif": "1.23.5",
+      "highway": "1.4.0",
+      "imagequant": "2.4.1",
+      "lcms": "2.19.1",
+      "mozjpeg": "0826579",
+      "pango": "1.58.2",
+      "pixman": "0.46.4",
+      "png": "1.6.58",
+      "proxy-libintl": "0.5",
+      "rsvg": "2.63.2",
+      "tiff": "4.7.2",
+      "uhdr": "2.0.2",
+      "vips": "8.18.7",
+      "webp": "1.6.0",
+      "xml2": "2.15.4",
+      "zlib-ng": "2.3.3",
+      "sharp": "0.35.5"
+    },
+    "limits": "Single uncontrolled desktop host; OS filesystem cache is not flushed. Cold means empty tool disk cache, not cold OS/page cache. No simultaneous benchmark suites. No production CDN, Next.js or serverless measurement."
+  },
+  "inputs": [
+    {
+      "name": "kodim01.png",
+      "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+    },
+    {
+      "name": "kodim02.png",
+      "sha256": "4f4b74a79237e311d72cad958237b5f7088d8bce1c82305ebefe1a70e3022dfd"
+    },
+    {
+      "name": "kodim03.png",
+      "sha256": "e25ca1ff2f0c0cb5fdfd5f9b0a0bb21ac4c3de3c84a67f35b09a85d3306249db"
+    },
+    {
+      "name": "kodim04.png",
+      "sha256": "e3b946107c5d3441c022f678d0c3caf1e224d81b1604ba840a4f88e562de61aa"
+    },
+    {
+      "name": "kodim05.png",
+      "sha256": "10349e963c5c813d327852f82c1795fa4148d69fedffc4c589bee458e3ac3d53"
+    },
+    {
+      "name": "kodim06.png",
+      "sha256": "363510303b715d4cbc384e1ce227e466b613a09e1b71ae985882bf8e7fbd9b18"
+    },
+    {
+      "name": "kodim07.png",
+      "sha256": "b77d3f006f42414bb242222e0482e750c0fb9e5ee8d4bed2f6f11c5605fe54a4"
+    },
+    {
+      "name": "kodim08.png",
+      "sha256": "ba23983c76b4832ee0e8af0592664756841a16779acd69f792e268fb6d13d6e7"
+    },
+    {
+      "name": "kodim09.png",
+      "sha256": "6a4361c2fc194feb4edaa9f9a4a0620fb9943e460ac7fdf037fb0f6dd6607a7d"
+    },
+    {
+      "name": "kodim10.png",
+      "sha256": "9dfb70f5867c29ff9ed6313683f19b3d867849e40fbc0c4c54a4a89df341cf23"
+    },
+    {
+      "name": "kodim11.png",
+      "sha256": "7936814b58b5387fce2e4e2488b4ec830dadd95fa9520f358ddb30990b50f2b6"
+    },
+    {
+      "name": "kodim12.png",
+      "sha256": "d78c37c2f04f23761ed2367dd77e2db584ddd4c3950833fecf89f199a8126980"
+    },
+    {
+      "name": "kodim13.png",
+      "sha256": "bc34a3ce58dea09dce1704c997171602de90cb34d0c8503a988b77f473d39b08"
+    },
+    {
+      "name": "kodim14.png",
+      "sha256": "55a94550ff18f3246c4074fd32b77b0c74447c26b6ad274d564d999c0450ba6e"
+    },
+    {
+      "name": "kodim15.png",
+      "sha256": "7538cbb80cb9103606c48b806eae57d56c885c7f90b9b3be70a41160f9cbb683"
+    },
+    {
+      "name": "kodim16.png",
+      "sha256": "a89c7268ccd4718ba424a99fc4643c572cf692ca6eae887185ceb4e9f11d2e54"
+    },
+    {
+      "name": "kodim17.png",
+      "sha256": "37afcc89fbdcb76d9518e04b2fc011027e2f4cd14b3b2f83cefd721641a47c5b"
+    },
+    {
+      "name": "kodim18.png",
+      "sha256": "1a9258c365988961d87a0598725b609139c303ad48a5aad6c503c3b1a87849aa"
+    },
+    {
+      "name": "kodim19.png",
+      "sha256": "b7450b264b1b0a411390d8931b112c27905a992520fc90569dc4b920aa32bbdc"
+    },
+    {
+      "name": "kodim20.png",
+      "sha256": "3b46c71e3b92a563820ba32936be8330c586c41f938efd94be938386aae4328a"
+    },
+    {
+      "name": "kodim21.png",
+      "sha256": "ac958597c82073f6bb65129c68f72b651db5b9efd82e11547d07350214bc268b"
+    },
+    {
+      "name": "kodim22.png",
+      "sha256": "1cee58eb1f2d9c7ebb254d208a03c783ce6cf2c4d8c2cf45e235dd23b4ce1b29"
+    },
+    {
+      "name": "kodim23.png",
+      "sha256": "e3111a2fd4da24af15d6459ef9eacfe54106b38e27b4a21821b75c3f5d2d5baf"
+    },
+    {
+      "name": "kodim24.png",
+      "sha256": "1071c68372cc5a01435c2c225a5cf7d4bb803846ec08bb6b3d6721b156d7cb96"
+    }
+  ],
+  "runtime": "/Users/gastonhardy/.bun/bin/bun",
+  "protocol": "Seven rotated/reversed fresh-process sets on all 24 pinned photos. Encode: Sharp <=32x32 RGBA decode outside timer, 25 warm batches then 5000 batches/120000 complete hashes including host checks/copies/FFI/owned strings, checksum consumed. Pure column-JS uses the same converted columns, exact arithmetic and ASCII packer, without FFI/input copy. Init/first batch separate; encode-only JS does not load WASM. Full blurhash: actual Sharp+colour+hash+display pipeline, first24/one warm/72 timed outputs; JS control replaces only encode and retains identical native colour/decode paths. LQIP unchanged scalar/SIMD control. Full digests must match. Peak RSS includes setup/decoding/init/warmup/timing. Suites serialized; host background load/thermal state uncontrolled. Not codec/HTTP/build ranking.",
+  "artifacts": [
+    {
+      "variant": "scalar",
+      "bytes": 17983,
+      "sha256": "43c6d765406f03968a8f57ce91cbfe5e74179cf7f3abb36398483868ed1c3093"
+    },
+    {
+      "variant": "simd",
+      "bytes": 17472,
+      "sha256": "a2c3390cfc090af52d91c075e5e4da100351f608d80b10215ba5bfc5fdc5ef0f"
+    }
+  ],
+  "complete": true,
+  "rows": [
+    {
+      "mode": "encode",
+      "variant": "scalar",
+      "operations": 120000,
+      "perOperationMs": 0.005005648608333334,
+      "cpuMicrosecondsPerOperation": 5.112275,
+      "initializationMs": 14.049624999999992,
+      "firstBatchMs": 3.541291000000001,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 53265408,
+      "runtime": "Bun 1.4.3",
+      "round": 0
+    },
+    {
+      "mode": "encode",
+      "variant": "js",
+      "operations": 120000,
+      "perOperationMs": 0.007937200691666667,
+      "cpuMicrosecondsPerOperation": 8.017458333333334,
+      "initializationMs": 0.7766249999999815,
+      "firstBatchMs": 2.170625000000001,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 50398208,
+      "runtime": "Bun 1.4.3",
+      "round": 0
+    },
+    {
+      "mode": "encode",
+      "variant": "simd",
+      "operations": 120000,
+      "perOperationMs": 0.003638831941666667,
+      "cpuMicrosecondsPerOperation": 3.7563833333333334,
+      "initializationMs": 1.488082999999989,
+      "firstBatchMs": 1.8938750000000084,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 53150720,
+      "runtime": "Bun 1.4.3",
+      "round": 0
+    },
+    {
+      "mode": "encode",
+      "variant": "scalar",
+      "operations": 120000,
+      "perOperationMs": 0.00504536945,
+      "cpuMicrosecondsPerOperation": 5.148641666666666,
+      "initializationMs": 1.48899999999999,
+      "firstBatchMs": 0.9597499999999854,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 53199872,
+      "runtime": "Bun 1.4.3",
+      "round": 1
+    },
+    {
+      "mode": "encode",
+      "variant": "simd",
+      "operations": 120000,
+      "perOperationMs": 0.0036262670166666666,
+      "cpuMicrosecondsPerOperation": 3.727275,
+      "initializationMs": 1.4443330000000003,
+      "firstBatchMs": 0.7174579999999935,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 53101568,
+      "runtime": "Bun 1.4.3",
+      "round": 1
+    },
+    {
+      "mode": "encode",
+      "variant": "js",
+      "operations": 120000,
+      "perOperationMs": 0.007926941666666666,
+      "cpuMicrosecondsPerOperation": 8.007275,
+      "initializationMs": 0.716542000000004,
+      "firstBatchMs": 2.2536249999999995,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 50593792,
+      "runtime": "Bun 1.4.3",
+      "round": 1
+    },
+    {
+      "mode": "encode",
+      "variant": "simd",
+      "operations": 120000,
+      "perOperationMs": 0.0036148673666666666,
+      "cpuMicrosecondsPerOperation": 3.7188916666666665,
+      "initializationMs": 1.4630420000000015,
+      "firstBatchMs": 0.7385830000000055,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 53412864,
+      "runtime": "Bun 1.4.3",
+      "round": 2
+    },
+    {
+      "mode": "encode",
+      "variant": "scalar",
+      "operations": 120000,
+      "perOperationMs": 0.00503571875,
+      "cpuMicrosecondsPerOperation": 5.136991666666667,
+      "initializationMs": 1.5200000000000102,
+      "firstBatchMs": 0.9710410000000138,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 52642816,
+      "runtime": "Bun 1.4.3",
+      "round": 2
+    },
+    {
+      "mode": "encode",
+      "variant": "js",
+      "operations": 120000,
+      "perOperationMs": 0.007949582633333334,
+      "cpuMicrosecondsPerOperation": 8.028183333333333,
+      "initializationMs": 0.7519579999999877,
+      "firstBatchMs": 2.1959579999999903,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 50708480,
+      "runtime": "Bun 1.4.3",
+      "round": 2
+    },
+    {
+      "mode": "encode",
+      "variant": "simd",
+      "operations": 120000,
+      "perOperationMs": 0.003677785416666667,
+      "cpuMicrosecondsPerOperation": 3.77905,
+      "initializationMs": 1.5384579999999914,
+      "firstBatchMs": 0.7085409999999968,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 53101568,
+      "runtime": "Bun 1.4.3",
+      "round": 3
+    },
+    {
+      "mode": "encode",
+      "variant": "js",
+      "operations": 120000,
+      "perOperationMs": 0.007920883333333333,
+      "cpuMicrosecondsPerOperation": 8.002233333333333,
+      "initializationMs": 0.6856249999999875,
+      "firstBatchMs": 2.3217500000000086,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 50954240,
+      "runtime": "Bun 1.4.3",
+      "round": 3
+    },
+    {
+      "mode": "encode",
+      "variant": "scalar",
+      "operations": 120000,
+      "perOperationMs": 0.005019756950000001,
+      "cpuMicrosecondsPerOperation": 5.1214916666666666,
+      "initializationMs": 1.4148750000000092,
+      "firstBatchMs": 0.9707910000000197,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 53265408,
+      "runtime": "Bun 1.4.3",
+      "round": 3
+    },
+    {
+      "mode": "encode",
+      "variant": "js",
+      "operations": 120000,
+      "perOperationMs": 0.007962242708333333,
+      "cpuMicrosecondsPerOperation": 8.044425,
+      "initializationMs": 0.7132500000000164,
+      "firstBatchMs": 2.1735419999999976,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 50413568,
+      "runtime": "Bun 1.4.3",
+      "round": 4
+    },
+    {
+      "mode": "encode",
+      "variant": "simd",
+      "operations": 120000,
+      "perOperationMs": 0.003629364925,
+      "cpuMicrosecondsPerOperation": 3.7314,
+      "initializationMs": 1.5186669999999935,
+      "firstBatchMs": 0.7382499999999936,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 52904960,
+      "runtime": "Bun 1.4.3",
+      "round": 4
+    },
+    {
+      "mode": "encode",
+      "variant": "scalar",
+      "operations": 120000,
+      "perOperationMs": 0.005022939241666666,
+      "cpuMicrosecondsPerOperation": 5.122983333333333,
+      "initializationMs": 1.5362910000000056,
+      "firstBatchMs": 0.9699589999999887,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 53003264,
+      "runtime": "Bun 1.4.3",
+      "round": 4
+    },
+    {
+      "mode": "encode",
+      "variant": "js",
+      "operations": 120000,
+      "perOperationMs": 0.007926259025,
+      "cpuMicrosecondsPerOperation": 8.007191666666667,
+      "initializationMs": 0.7777500000000259,
+      "firstBatchMs": 2.218625000000003,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 51281920,
+      "runtime": "Bun 1.4.3",
+      "round": 5
+    },
+    {
+      "mode": "encode",
+      "variant": "scalar",
+      "operations": 120000,
+      "perOperationMs": 0.0050174315999999995,
+      "cpuMicrosecondsPerOperation": 5.120325,
+      "initializationMs": 1.4240419999999858,
+      "firstBatchMs": 0.9467499999999802,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 51921920,
+      "runtime": "Bun 1.4.3",
+      "round": 5
+    },
+    {
+      "mode": "encode",
+      "variant": "simd",
+      "operations": 120000,
+      "perOperationMs": 0.003637311808333333,
+      "cpuMicrosecondsPerOperation": 3.7388916666666665,
+      "initializationMs": 1.4517909999999858,
+      "firstBatchMs": 0.7231670000000179,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 53347328,
+      "runtime": "Bun 1.4.3",
+      "round": 5
+    },
+    {
+      "mode": "encode",
+      "variant": "scalar",
+      "operations": 120000,
+      "perOperationMs": 0.005023961458333333,
+      "cpuMicrosecondsPerOperation": 5.126666666666667,
+      "initializationMs": 1.4285830000000033,
+      "firstBatchMs": 0.9470839999999896,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 52626432,
+      "runtime": "Bun 1.4.3",
+      "round": 6
+    },
+    {
+      "mode": "encode",
+      "variant": "js",
+      "operations": 120000,
+      "perOperationMs": 0.007943719441666667,
+      "cpuMicrosecondsPerOperation": 8.024833333333333,
+      "initializationMs": 0.7142080000000135,
+      "firstBatchMs": 2.1901670000000024,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 50626560,
+      "runtime": "Bun 1.4.3",
+      "round": 6
+    },
+    {
+      "mode": "encode",
+      "variant": "simd",
+      "operations": 120000,
+      "perOperationMs": 0.0036130593750000003,
+      "cpuMicrosecondsPerOperation": 3.7157333333333336,
+      "initializationMs": 1.475750000000005,
+      "firstBatchMs": 0.7343329999999924,
+      "digest": "f1fe440fc32cdecde340a2d876f44d33b61191d185c2f759bff6fdbbb3d38c0a",
+      "checksum": 8300000,
+      "peakRssBytes": 53265408,
+      "runtime": "Bun 1.4.3",
+      "round": 6
+    }
+  ]
+}

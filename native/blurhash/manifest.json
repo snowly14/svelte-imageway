@@ -1,8 +1,8 @@
 {
   "compiler": "rustc 1.99.0",
   "target": "wasm32-unknown-unknown",
-  "sourceSha256": "693618a1ec60196006e1c8e14cb9b46121a9aaa69650965073c99fc650fa80b2",
-  "wasmSha256": "43c6d765406f03968a8f57ce91cbfe5e74179cf7f3abb36398483868ed1c3093",
-  "bytes": 17983,
+  "sourceSha256": "c426f8ad343fd5c98881e0fb031766a05754ed498474b09eb9e798a7c46a8ed2",
+  "wasmSha256": "a2c3390cfc090af52d91c075e5e4da100351f608d80b10215ba5bfc5fdc5ef0f",
+  "bytes": 17472,
   "memoryBytes": 65536
 }

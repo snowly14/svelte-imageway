@@ -1,0 +1,42 @@
+{
+  "protocol": "All 1..32 width/height pairs, zero/white/deterministic-random RGBA; all 36 coefficient bit patterns match old/new native, and owned encoded strings match old/new native and bounded column-JS control. Same exports, no imports, fixed 64KiB non-growing memory; invalid ABI dimensions preserve output.",
+  "cases": 3072,
+  "invalidCases": 12,
+  "runtime": "v26.11.1",
+  "artifacts": [
+    {
+      "path": ".local/response-body/baseline/package/dist/node/blurhash.wasm",
+      "bytes": 17983,
+      "sha256": "43c6d765406f03968a8f57ce91cbfe5e74179cf7f3abb36398483868ed1c3093",
+      "pointers": {
+        "blurhash_fallback_ptr": 33992,
+        "blurhash_linear_ptr": 46824,
+        "blurhash_tables_ptr": 31056,
+        "decode_tables_ptr": 35528,
+        "gamma_lookup_ptr": 20480,
+        "output_ptr": 39112,
+        "pixels_ptr": 26960,
+        "png_ptr": 22528,
+        "tables_ptr": 39400,
+        "thumbhash_ptr": 26928
+      }
+    },
+    {
+      "path": "packages/svelte-imageway/dist/node/blurhash.wasm",
+      "bytes": 17472,
+      "sha256": "a2c3390cfc090af52d91c075e5e4da100351f608d80b10215ba5bfc5fdc5ef0f",
+      "pointers": {
+        "blurhash_fallback_ptr": 33992,
+        "blurhash_linear_ptr": 46848,
+        "blurhash_tables_ptr": 31056,
+        "decode_tables_ptr": 35528,
+        "gamma_lookup_ptr": 20480,
+        "output_ptr": 39136,
+        "pixels_ptr": 26960,
+        "png_ptr": 22528,
+        "tables_ptr": 39424,
+        "thumbhash_ptr": 26928
+      }
+    }
+  ]
+}
