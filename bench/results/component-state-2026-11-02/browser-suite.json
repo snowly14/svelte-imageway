@@ -1,0 +1,12 @@
+{
+  "protocol": "Actual local Chromium/WebKit suite after selected client build, including loading/error snippets, callbacks/receiver, cached recovery, src changes, post-load error/recovery, preload, dimensions, reduced motion, CSS isolation, SSR and no-JS. Four optional external-service cases skipped. Firefox not run locally in this task; release CI remains required.",
+  "stats": {
+    "startTime": "2026-11-02T20:56:09.993Z",
+    "duration": 3610.331,
+    "expected": 14,
+    "skipped": 4,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "unexpected": 0
+}

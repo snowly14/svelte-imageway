@@ -30,15 +30,12 @@
   const sources = $derived(explicitSources ?? image.sources);
   const preload = $derived(sources[0]);
   let element: HTMLImageElement;
-  let loaded = $state(false);
-  let failed = $state(false);
-  let animate = $state(false);
+  // Ready, reveal animation and failure are independent bits.
+  let status = $state(0);
   $effect(() => {
     void attributes.src;
     void attributes.srcset;
-    loaded = element?.complete && element.naturalWidth > 0;
-    failed = false;
-    animate = false;
+    status = element?.complete && element.naturalWidth > 0 ? 1 : 0;
   });
 </script>
 
@@ -72,27 +69,28 @@
     {...attributes}
     bind:this={element}
     class:imageway-image={true}
-    class:ready={loaded}
-    class:fade={animate}
+    class:ready={status & 1}
+    class:fade={status & 2}
     onload={(event) => {
-      animate =
-        !loaded &&
+      status =
+        1 |
+        (!(status & 1) &&
         ((
           performance.getEntriesByName(element.currentSrc).at(-1) as
             PerformanceResourceTiming | undefined
-        )?.transferSize ?? 0) > 300;
-      loaded = true;
-      failed = false;
+        )?.transferSize ?? 0) > 300
+          ? 2
+          : 0);
       props.onload?.call(element, event);
     }}
     onerror={(event) => {
-      failed = true;
+      status |= 4;
       props.onerror?.call(element, event);
     }}
   />
 </picture>
-{@render (failed
+{@render (status & 4
   ? (errorContent ?? error)
-  : !loaded
+  : !(status & 1)
     ? (loadingContent ?? (typeof loading === 'function' ? loading : undefined))
     : undefined)?.()}

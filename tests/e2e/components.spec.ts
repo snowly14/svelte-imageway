@@ -61,6 +61,29 @@ test('Image and Picture preserve loading/error snippets, callback context and re
     });
     await expect(page.getByTestId('life-loads')).toHaveText('4');
     await expect(page.getByTestId('life-context')).toHaveText('true');
+    // An error after a successful load must preserve the last image's ready
+    // state, show the error snippet, then recover on another cached load.
+    await page.evaluate(() => {
+      for (const index of [0, 1])
+        document
+          .querySelector(`[data-testid="life-image-${index}"]`)!
+          .dispatchEvent(new Event('error'));
+    });
+    for (const index of [0, 1]) {
+      await expect(page.getByTestId(`life-error-${index}`)).toBeVisible();
+      await expect(page.getByTestId(`life-image-${index}`)).toHaveClass(/\bready\b/);
+      await expect(page.getByTestId(`life-loading-${index}`)).toHaveCount(0);
+    }
+    await page.evaluate(() => {
+      for (const index of [0, 1])
+        document
+          .querySelector(`[data-testid="life-image-${index}"]`)!
+          .dispatchEvent(new Event('load'));
+    });
+    for (const index of [0, 1])
+      await expect(page.getByTestId(`life-error-${index}`)).toHaveCount(0);
+    await expect(page.getByTestId('life-loads')).toHaveText('6');
+    await expect(page.getByTestId('life-context')).toHaveText('true');
     expect(errors).toEqual([]);
   } finally {
     release();

@@ -1,3 +1,5 @@
+Current development: [shared component state](COMPONENT-STATE-2026-11-02.md), complete isolated/page sizes, exact SSR and dynamic failure/recovery checks; the under-2000-byte target stays open.
+
 Current development: [ownership-fix builds/cache transition](OWNERSHIP-BUILD-2026-11-02.md), fresh concurrency 1/2/4, equal-output tool comparison and exact valid-cache upgrade proof.
 
 Current development: [Fetch body copies](RESPONSE-BODY-2026-11-02.md), with Node/Bun snapshot gates, complete body consumption, a retained small-body RSS regression and actual HTTP comparison.

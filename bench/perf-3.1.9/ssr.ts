@@ -1,6 +1,10 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { digest, environment, execute, summary } from '../photographic/common.ts';
+const customBaseline = process.argv
+  .find((v) => v.startsWith('--baseline='))
+  ?.slice('--baseline='.length);
+const baseline = resolve(customBaseline ?? '.local/component-3.1.9/baseline/package');
 const directory =
   process.argv.find((v) => v.startsWith('--output-dir='))?.slice('--output-dir='.length) ??
   'bench/results/perf-3.1.9';
@@ -12,8 +16,9 @@ try {
   if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
 }
 if (
+  !customBaseline &&
   digest(await readFile('.local/release-3.1.8/svelte-imageway-3.1.8.tgz')) !==
-  '7d4b09a7140a79204c4b4a77bf8fabecc81c8aecc7d16c09b016ce549efd9480'
+    '7d4b09a7140a79204c4b4a77bf8fabecc81c8aecc7d16c09b016ce549efd9480'
 )
   throw Error('Unexpected baseline archive');
 const roots: Record<string, string> = {};
@@ -34,11 +39,7 @@ for (const scenario of ['Image', 'Picture', 'Both'])
       'node',
       [
         resolve('bench/component-props/ssr-build.ts'),
-        resolve(
-          variant === 'before'
-            ? '.local/component-3.1.9/baseline/package'
-            : 'packages/svelte-imageway',
-        ),
+        variant === 'before' ? baseline : resolve('packages/svelte-imageway'),
         root,
       ],
       { timeout: 120000, maxBuffer: 1000000 },
@@ -71,6 +72,7 @@ for (const scenario of ['Image', 'Picture', 'Both'])
           {
             complete: rows.length === 42,
             environment: env,
+            baselineRoot: baseline,
             protocol:
               'Six compiled SSR fixtures outside timing; each App has24Image/24Picture/24pairs, real snippets/native attrs/preload/placeholders/valid size shorthand;7alternating fresh-Node pairs,100warm App renders then500timed renders;consume complete HTML, include all output allocations. Complete HTML digest must match byte-for-byte, without normalization. Report per App render, not per image or browser render.',
             rows,
