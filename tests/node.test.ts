@@ -847,3 +847,44 @@ it.each([NaN, 0, -1])('does not retain invalid cache lifetimes (%s)', async (ttl
   expect(await disk.get('same', Infinity)).toEqual(Buffer.from('ok'));
   expect(await disk.get('same', ttl)).toBeUndefined();
 });
+
+it.each(['cold', 'memory', 'disk'] as const)(
+  'isolates simultaneous same-key results on the %s path',
+  async (mode) => {
+    const { ImageProcessor } = await import('../packages/svelte-imageway/dist/node/processor.js');
+    const path = join(directory, `same-key-${mode}`);
+    let processor = new ImageProcessor({ directory: path });
+    const bytes = await sharp({
+      create: { width: 64, height: 32, channels: 3, background: 'orange' },
+    })
+      .png()
+      .toBuffer();
+    const request = { key: 'same-key', w: 320 };
+    if (mode !== 'cold') await processor.prepare(bytes).process(request, 'webp', undefined, false);
+    if (mode === 'disk') processor = new ImageProcessor({ directory: path });
+    const prepared = processor.prepare(bytes);
+    const before = processor.metrics.transforms;
+    const pending = Array.from({ length: 8 }, () =>
+      prepared.process(request, 'webp', undefined, false),
+    );
+    const first = await pending[0]!;
+    const expected = Buffer.from(first.data);
+    // Mutate the earliest observed result before awaiting the remaining callers.
+    first.data.fill(0);
+    first.width = 1;
+    const results = await Promise.all(pending.slice(1));
+    expect(processor.metrics.transforms - before).toBe(mode === 'cold' ? 1 : 0);
+    for (let index = 0; index < results.length; index++) {
+      const result = results[index]!;
+      expect(result).not.toBe(first);
+      expect(result.data).not.toBe(first.data);
+      expect(result.data).toEqual(expected);
+      expect(result.width).toBe(64);
+      result.data.fill(index + 1);
+      result.width = index + 1;
+    }
+    const next = await prepared.process(request, 'webp', undefined, false);
+    expect(next.data).toEqual(expected);
+    expect(next.width).toBe(64);
+  },
+);

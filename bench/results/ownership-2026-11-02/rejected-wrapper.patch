@@ -1,0 +1,101 @@
+diff --git a/packages/svelte-imageway/src/lib/node/processor.ts b/packages/svelte-imageway/src/lib/node/processor.ts
+index 7baf46f..aa75229 100644
+--- a/packages/svelte-imageway/src/lib/node/processor.ts
++++ b/packages/svelte-imageway/src/lib/node/processor.ts
+@@ -1,7 +1,7 @@
+ import { PIPELINE_REVISION } from '../version.js';
+ import { defineConfig } from '../core/config.js';
+ import { cacheIdentity, normalizeRequest } from '../core/url.js';
+-import type { ImageConfig, ImageRequest, OutputFormat } from '../core/types.js';
++import type { ImageConfig, ImageRequest, NormalizedRequest, OutputFormat } from '../core/types.js';
+ import { DiskCache, hash, ValueCache, SingleFlight } from './cache.js';
+ import { loadSharp, type TransformResult } from './pipeline.js';
+ import { TransformPool, sharedPool } from './pool.js';
+@@ -26,7 +26,7 @@ export class ImageProcessor {
+   readonly metrics = { hit: 0, miss: 0, transforms: 0 };
+   private memory: ValueCache<{ value: TransformResult; bytes: number }>;
+   private disk: DiskCache;
+-  private flight = new SingleFlight<ProcessedImage>();
++  private flight = new SingleFlight<{ value: ProcessedImage; claimed: boolean }>();
+   protected pool: Pick<TransformPool, 'run' | 'runBuild'>;
+   private build: boolean;
+   constructor(options: {
+@@ -121,34 +121,52 @@ export class ImageProcessor {
+     const key = hash(
+       `${digest ?? hash(data)}:preview=${preview}:${cacheIdentity(request, format, this.policyRevision, this.config)}`,
+     );
+-    return this.flight.run(key, async () => {
+-      const memory = this.memory.get(key);
+-      if (memory) {
+-        this.memory.set(key, memory, memory.bytes, 3600_000);
++    const shared = await this.flight.run(key, async () => ({
++      value: await this.loadCached(key, data, request, format, preview),
++      claimed: false,
++    }));
++    // The first observer owns the original result; every other observer gets a
++    // copy. All coalesced observers resume before user continuations can mutate
++    // the first result. Single callers keep the existing buffer-copy count.
++    if (!shared.claimed) {
++      shared.claimed = true;
++      return shared.value;
++    }
++    return { ...shared.value, data: Buffer.from(shared.value.data) };
++  }
++  private async loadCached(
++    key: string,
++    data: Uint8Array,
++    request: NormalizedRequest,
++    format: OutputFormat,
++    preview: boolean,
++  ): Promise<ProcessedImage> {
++    const memory = this.memory.get(key);
++    if (memory) {
++      this.memory.set(key, memory, memory.bytes, 3600_000);
++      this.metrics.hit++;
++      return { ...memory.value, data: Buffer.from(memory.value.data), cacheHit: true };
++    }
++    const cached = await this.disk.get(key);
++    if (cached) {
++      try {
++        const result = unpack(cached);
++        this.remember(key, result, cached.length);
+         this.metrics.hit++;
+-        return { ...memory.value, data: Buffer.from(memory.value.data), cacheHit: true };
+-      }
+-      const cached = await this.disk.get(key);
+-      if (cached) {
+-        try {
+-          const result = unpack(cached);
+-          this.remember(key, result, cached.length);
+-          this.metrics.hit++;
+-          return { ...result, cacheHit: true };
+-        } catch {
+-          await this.disk.delete(key);
+-        }
++        return { ...result, cacheHit: true };
++      } catch {
++        await this.disk.delete(key);
+       }
+-      await this.onTransform?.();
+-      this.metrics.miss++;
+-      this.metrics.transforms++;
+-      const task = { data, request, format, config: this.config, preview };
+-      const result = await (this.build ? this.pool.runBuild(task) : this.pool.run(task));
+-      const packed = pack(result);
+-      await this.disk.set(key, packed);
+-      this.remember(key, result, packed.length);
+-      return { ...result, cacheHit: false };
+-    });
++    }
++    await this.onTransform?.();
++    this.metrics.miss++;
++    this.metrics.transforms++;
++    const task = { data, request, format, config: this.config, preview };
++    const result = await (this.build ? this.pool.runBuild(task) : this.pool.run(task));
++    const packed = pack(result);
++    await this.disk.set(key, packed);
++    this.remember(key, result, packed.length);
++    return { ...result, cacheHit: false };
+   }
+ }
+ function pack({ data, ...metadata }: TransformResult): Buffer {

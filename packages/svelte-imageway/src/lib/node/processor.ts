@@ -121,7 +121,9 @@ export class ImageProcessor {
     const key = hash(
       `${digest ?? hash(data)}:preview=${preview}:${cacheIdentity(request, format, this.policyRevision, this.config)}`,
     );
-    return this.flight.run(key, async () => {
+    let ownsResult = false;
+    const result = await this.flight.run(key, async () => {
+      ownsResult = true;
       const memory = this.memory.get(key);
       if (memory) {
         this.memory.set(key, memory, memory.bytes, 3600_000);
@@ -149,6 +151,10 @@ export class ImageProcessor {
       this.remember(key, result, packed.length);
       return { ...result, cacheHit: false };
     });
+    // Only the caller that started the job owns its result. Every observer
+    // copies before any caller continuation can mutate the original payload.
+    // Single callers retain the existing buffer-copy count.
+    return ownsResult ? result : { ...result, data: Buffer.from(result.data) };
   }
 }
 function pack({ data, ...metadata }: TransformResult): Buffer {
