@@ -1,0 +1,33 @@
+{
+  "protocol": "Each runtime executes the exact selected body helper. Twelve empty/nonzero-offset/shared-memory post-construction mutation cases (0/1/16/16384/131072/1048576 bytes), plus complete deterministic body-byte comparison. Node22/24 are untimed semantic smokes; Node26/Bun execute the same gates in every timing child. No cross-runtime performance claim.",
+  "runtimes": [
+    {
+      "runtime": "v22.23.3",
+      "snapshotCases": 12,
+      "passed": true
+    },
+    {
+      "runtime": "v24.22.0",
+      "snapshotCases": 12,
+      "passed": true
+    },
+    {
+      "runtime": "v26.11.1",
+      "snapshotCasesPerChild": 12,
+      "children": 42,
+      "passed": true
+    },
+    {
+      "runtime": "Bun 1.4.3",
+      "snapshotCasesPerChild": 12,
+      "children": 42,
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "packages/svelte-imageway/src/lib/kit/body.ts": "aa3ad06df02323b9eef4af55f6a66ff1c1bf422cd966f5a9181969ae2100102d",
+    "packages/svelte-imageway/dist/kit/body.js": "1f296db4ced28cb5e605a30dcaacfad859f95e4360bd7807515137f7653195bb",
+    "packages/svelte-imageway/dist/kit/handler.js": "c7d225987c62181db2fae096bbbb6035d5c90ff07a7754ddf4b593f3fda0049a",
+    ".local/response-body/owned-baseline/dist/kit/handler.js": "eb9b303c54b28df996e78c7ad672d49f3adb72fd58c0b9ca516f3f37119be39c"
+  }
+}

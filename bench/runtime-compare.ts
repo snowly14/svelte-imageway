@@ -1,13 +1,17 @@
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { rm, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { cpus } from 'node:os';
 
 const baseline = process.argv[2];
+const output = process.argv[3] ?? 'bench/results/runtime-comparison.json';
+const burstRequests = Number(process.argv[4] ?? 100);
 if (!baseline)
   throw new Error('Pass the baseline dist/kit/handler.js path; run bench:build first.');
+if (!Number.isSafeInteger(burstRequests) || burstRequests <= 0 || burstRequests > 9000)
+  throw new Error('Burst requests must be an integer from 1 to 9000.');
 const median = (values: number[]) =>
   [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)]!;
 const rows: Array<{
@@ -23,10 +27,22 @@ const rows: Array<{
   node: string;
 }> = [];
 let expectedDigest: string | undefined;
+const report = {
+  measuredAt: new Date().toISOString(),
+  cpu: cpus()[0]?.model,
+  baseline,
+  baselineReference: process.env.IMAGEWAY_BENCH_BASELINE_REF,
+  protocol: `Seven alternating baseline/current pairs, fresh Node servers with unique empty disk caches; same 640px WebP q75 source, first request, 30 warm repeats, ${burstRequests}-request burst at concurrency four. Every response checked byte-identical. Both services have their built-in cache; serial execution, server exit awaited. Peak RSS includes startup, first encoding and all requests. Host background load/thermal state uncontrolled.`,
+  complete: false,
+  rows,
+};
+await mkdir(dirname(resolve(output)), { recursive: true });
+await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+await mkdir('.local/bench', { recursive: true });
+const cacheRoot = await mkdtemp(resolve('.local/bench/runtime-paired-'));
 for (let pair = 0; pair < 7; pair++) {
   for (const variant of pair % 2 ? ['after', 'before'] : ['before', 'after']) {
-    const cache = resolve('.local/bench/runtime-paired-' + variant);
-    await rm(cache, { recursive: true, force: true });
+    const cache = resolve(cacheRoot, `${pair}-${variant}`);
     const child = spawn(
       'node',
       ['bench/server.ts', 'imageway', resolve('.local/bench/fixtures'), cache],
@@ -92,10 +108,10 @@ for (let pair = 0; pair < 7; pair++) {
       let index = 0;
       await Promise.all(
         Array.from({ length: 4 }, async () => {
-          while (index++ < 100) await request();
+          while (index++ < burstRequests) await request();
         }),
       );
-      const requestsPerSecond = 100000 / (performance.now() - start);
+      const requestsPerSecond = (burstRequests * 1000) / (performance.now() - start);
       const stats = await (await fetch(base + '/_bench/stats')).json();
       rows.push({
         pair,
@@ -108,28 +124,15 @@ for (let pair = 0; pair < 7; pair++) {
         outputBytes: cold.bytes,
         ...stats,
       });
+      await writeFile(output, JSON.stringify(report, null, 2) + '\n');
     } finally {
       child.kill('SIGTERM');
       await exited;
     }
   }
 }
-await writeFile(
-  'bench/results/runtime-comparison.json',
-  JSON.stringify(
-    {
-      measuredAt: new Date().toISOString(),
-      cpu: cpus()[0]?.model,
-      baseline,
-      baselineReference: process.env.IMAGEWAY_BENCH_BASELINE_REF,
-      protocol:
-        'Seven alternating baseline/current pairs, fresh Node servers with empty disk caches; same 640px WebP q75 source, first request, 30 warm repeats, 100-request burst at concurrency four. Every response checked byte-identical. Both services have their built-in cache; serial execution, server exit awaited.',
-      rows,
-    },
-    null,
-    2,
-  ) + '\n',
-);
+report.complete = true;
+await writeFile(output, JSON.stringify(report, null, 2) + '\n');
 for (const variant of ['before', 'after']) {
   const selected = rows.filter((r) => r.variant === variant);
   console.log(

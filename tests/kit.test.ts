@@ -64,6 +64,32 @@ afterAll(async () => {
   await rm(root, { recursive: true, force: true });
   delete process.env.IMAGEWAY_TEST_KEY;
 });
+it('keeps simultaneous response bodies, lengths and validators independent', async () => {
+  const service = createImageService({
+    sourceRoot: root,
+    cacheDirectory: join(root, 'body-owners'),
+  });
+  const url = 'https://site.example/_img/v1?key=source.png&preset=card&format=webp';
+  const responses = await Promise.all(
+    Array.from({ length: 8 }, () => service.fetch(new Request(url))),
+  );
+  const first = responses[0]!;
+  expect(first.status).toBe(200);
+  const expected = new Uint8Array(await first.arrayBuffer());
+  const { createHash } = await import('node:crypto');
+  const etag = `"${createHash('sha256').update(expected).digest('hex')}"`;
+  for (const response of responses.slice(1).reverse()) {
+    expect(response.status).toBe(200);
+    expect(response.headers.get('etag')).toBe(etag);
+    expect(response.headers.get('content-length')).toBe(String(expected.length));
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    expect(bytes).toEqual(expected);
+    bytes.fill(0);
+  }
+  const hit = await service.fetch(new Request(url));
+  expect(hit.headers.get('x-imageway-cache')).toBe('HIT');
+  expect(new Uint8Array(await hit.arrayBuffer())).toEqual(expected);
+});
 describe('native provider contracts', () => {
   it('uses a shared image request and platform-specific public URLs', () => {
     const r = { url: 'https://images.example/a.png?token=public', w: 640, format: 'webp' as const };

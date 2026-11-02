@@ -1,3 +1,5 @@
+Current development: [Fetch body copies](RESPONSE-BODY-2026-11-02.md), with Node/Bun snapshot gates, complete body consumption, a retained small-body RSS regression and actual HTTP comparison.
+
 Current development: [coalesced result ownership](OWNERSHIP-2026-11-02.md), including all copy/throughput/RSS costs and the rejected wrapper implementation.
 
 Current November study: [3.1.10](PERF-3.1.10.md) includes Rust PNG controls, exact cache compatibility with policy-bound Edge invalidation, lazy SVG startup, final client sizes, concurrency 1/2/4 and all retained regressions. Raw samples and protocols are linked there. Publication status is tracked in REPORT.md.

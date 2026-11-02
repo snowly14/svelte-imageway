@@ -9,6 +9,7 @@ import type { ImageConfig } from '../core/types.js';
 import { fetchRemote, readLocal } from '../node/source.js';
 import { ImageProcessor, type PreparedImageSource } from '../node/processor.js';
 import { hash, ValueCache, SingleFlight } from '../node/cache.js';
+import { responseBytes } from './body.js';
 
 export interface ImageHandlerOptions {
   config?: Partial<ImageConfig>;
@@ -174,7 +175,7 @@ export function createImageService(options: ImageHandlerOptions = {}) {
         return new Response(null, { status: 304, headers });
       }
       if (request.method !== 'HEAD') metrics.bytes += result.data.length;
-      return new Response(request.method === 'HEAD' ? null : new Uint8Array(result.data), {
+      return new Response(request.method === 'HEAD' ? null : responseBytes(result.data), {
         headers,
       });
     } catch (error) {
