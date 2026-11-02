@@ -13,7 +13,7 @@ Responsive images for **Svelte 5 and SvelteKit**. Import a local image normally,
 
 Normal imports, required `alt`, useful SSR, and no generated image type file. Original files stay unchanged. Local processing uses Sharp/libvips; bounded Rust/WASM accelerates preview calculations without adding WASM to browser bundles.
 
-[Installation](#installation) · [Image or Picture](#image-or-picture) · [Configuration](#configuration) · [Uploads and remote images](#uploads-and-remote-images) · [Performance](#performance) · [Guides](#guides)
+[Installation](#installation) · [Image or Picture](#image-or-picture) · [Configuration](#configuration) · [Uploads and remote images](#uploads-and-remote-images) · [Performance](#performance) · [Development](#development)
 
 ## Installation
 

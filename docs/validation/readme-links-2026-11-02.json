@@ -1,0 +1,103 @@
+{
+  "checkedAt": "2026-11-02T22:20:51.033605+00:00",
+  "protocol": "Validate every current README fragment against its actual headings and every repository-relative target against a local file; verify the generated package README rewrites each target to the repository root. No network HTTP availability claim.",
+  "anchors": [
+    "#installation",
+    "#image-or-picture",
+    "#configuration",
+    "#uploads-and-remote-images",
+    "#performance",
+    "#development"
+  ],
+  "repositoryLinks": [
+    {
+      "source": "docs/guides/local-images.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/docs/guides/local-images.md"
+    },
+    {
+      "source": "docs/guides/local-images.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/docs/guides/local-images.md"
+    },
+    {
+      "source": "CONTRIBUTING.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/CONTRIBUTING.md"
+    },
+    {
+      "source": "docs/guides/local-images.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/docs/guides/local-images.md"
+    },
+    {
+      "source": "docs/guides/remote-and-cms.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/docs/guides/remote-and-cms.md"
+    },
+    {
+      "source": "docs/guides/adapters-and-runtime.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/docs/guides/adapters-and-runtime.md"
+    },
+    {
+      "source": "SECURITY.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/SECURITY.md"
+    },
+    {
+      "source": "docs/guides/cli.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/docs/guides/cli.md"
+    },
+    {
+      "source": "docs/guides/publication.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/docs/guides/publication.md"
+    },
+    {
+      "source": "bench/PERF-3.1.10.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/bench/PERF-3.1.10.md"
+    },
+    {
+      "source": "docs/adr/0033-sliced-png-crc.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/docs/adr/0033-sliced-png-crc.md"
+    },
+    {
+      "source": "docs/adr/0036-reviewed-node-cache-and-edge-namespace.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/docs/adr/0036-reviewed-node-cache-and-edge-namespace.md"
+    },
+    {
+      "source": "docs/adr/0034-lazy-svg-validator.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/docs/adr/0034-lazy-svg-validator.md"
+    },
+    {
+      "source": "bench/STARTUP-HELPER-2026-11-02.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/bench/STARTUP-HELPER-2026-11-02.md"
+    },
+    {
+      "source": "bench/PERF-3.1.10.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/bench/PERF-3.1.10.md"
+    },
+    {
+      "source": "REPORT.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/REPORT.md"
+    },
+    {
+      "source": "bench/README.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/bench/README.md"
+    },
+    {
+      "source": "CONTRIBUTING.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/CONTRIBUTING.md"
+    },
+    {
+      "source": "docs/adr/0001-architecture.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/docs/adr/0001-architecture.md"
+    },
+    {
+      "source": "docs/guides/migration-3.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/docs/guides/migration-3.md"
+    },
+    {
+      "source": "packages/svelte-imageway/CHANGELOG.md",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/packages/svelte-imageway/CHANGELOG.md"
+    },
+    {
+      "source": "LICENSE",
+      "published": "https://github.com/snowly14/svelte-imageway/blob/main/LICENSE"
+    }
+  ],
+  "generatedPackageReadme": true
+}
