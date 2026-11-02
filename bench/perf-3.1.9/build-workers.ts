@@ -47,6 +47,7 @@ if (
 )
   throw Error('Unexpected baseline.');
 const workerStudy = study === 'baseline' || process.argv.includes('--workers');
+const preloadControl = process.argv.includes('--preload-sharp');
 const variants = workerStudy
   ? ['one', 'two', 'four']
   : ['baseline', 'candidate', 'imagetools', 'enhanced-img'];
@@ -106,6 +107,7 @@ for (const corpus of corpora) {
                 )
               : baseline,
             String(counts[variant] ?? 0),
+            ...(preloadControl ? ['--preload-sharp'] : []),
           ],
           { cwd: root, timeout: 300000, maxBuffer: 2000000 },
         );
@@ -135,6 +137,7 @@ for (const corpus of corpora) {
                 await readFile(join(baseline, 'dist/node/pipeline.js')),
               ),
               workerStudy,
+              sharpPreloadControl: preloadControl,
               topology:
                 study === 'baseline'
                   ? 'one physical worker with bounded logical transforms'
@@ -145,7 +148,7 @@ for (const corpus of corpora) {
                   ?.slice('--candidate='.length) ?? 'packages/svelte-imageway',
               inputs,
               protocol:
-                'Seven rotated/reversed fresh-Node rounds per corpus/configuration, each cold deletes tool caches and immediately repeats warm in a fresh process. OS cache unflushed, serial suites, no concurrent heavy checks. Explicit 288/384/480px WebP q75 fitinside no preview; competitors quality75. Identical sorted asset byte/SHA multisets required across all rounds/configurations/tools. buildMs includes tool import, common Vite/Svelte imports outside timer; processWallMs includes startup and verification; process peak RSS includes workers. Baseline study uses explicit logical concurrency 1/2/4 in the recorded baseline package; comparisons use tool native defaults.',
+                'Seven rotated/reversed fresh-Node rounds per corpus/configuration, each cold deletes tool caches and immediately repeats warm in a fresh process. OS cache unflushed, serial suites, no concurrent heavy checks. Explicit 288/384/480px WebP q75 fitinside no preview; competitors quality75. Identical sorted asset byte/SHA multisets required across all rounds/configurations/tools. buildMs includes tool and Sharp import unless explicit sharpPreloadControl is true; common Vite/Svelte imports remain outside timer. Every child records sharpPreloadedAtStart. processWallMs includes startup and verification; process peak RSS includes workers. Baseline study uses explicit logical concurrency 1/2/4 in the recorded baseline package; comparisons use tool native defaults.',
               rows,
             },
             null,

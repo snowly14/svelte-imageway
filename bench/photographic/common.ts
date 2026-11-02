@@ -4,7 +4,6 @@ import { promisify } from 'node:util';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { cpus, totalmem, platform, arch, release, loadavg } from 'node:os';
-import sharp from 'sharp';
 
 export const execute = promisify(execFile);
 export const root = resolve('.local/photographic');
@@ -36,6 +35,7 @@ export async function save(name: string, value: unknown) {
   await writeFile(join(results, name + '.json'), JSON.stringify(value, null, 2) + '\n');
 }
 export async function prepare() {
+  const sharp = (await import('sharp')).default;
   await mkdir(corpus, { recursive: true });
   const previous = await readFile(join(results, 'corpus.json'), 'utf8').catch(() => undefined);
   const pinned = previous ? (JSON.parse(previous) as Array<{ name: string; sha256: string }>) : [];
@@ -61,6 +61,7 @@ export async function prepare() {
   return manifest;
 }
 export async function environment() {
+  const sharp = (await import('sharp')).default;
   const packageNames = [
     'svelte-imageway',
     'vite',

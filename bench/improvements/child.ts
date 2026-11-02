@@ -8,7 +8,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 import type { imageway as Factory } from '../../packages/svelte-imageway/dist/vite/index.js';
 import type { placeholder as Preview } from '../../packages/svelte-imageway/dist/vite/placeholder.js';
 import { createHistogramControl } from './histogram.ts';
-import sharp from 'sharp';
+import { createRequire } from 'node:module';
 
 const [mode, packageRoot, root, strategy] = process.argv.slice(2) as [
   string,
@@ -19,6 +19,7 @@ const [mode, packageRoot, root, strategy] = process.argv.slice(2) as [
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 let report: Record<string, unknown>;
 if (mode === 'histogram') {
+  const sharp = (await import('sharp')).default;
   const inputs = await Promise.all(
     Array.from({ length: 24 }, (_, i) =>
       sharp(resolve('.local/photographic/corpus', `kodim${String(i + 1).padStart(2, '0')}.png`))
@@ -91,6 +92,10 @@ if (mode === 'histogram') {
     strategy,
   };
 } else {
+  const sharpPreloadedAtStart = Object.keys(createRequire(import.meta.url).cache).some((path) =>
+    path.replaceAll('\\', '/').includes('/node_modules/sharp/'),
+  );
+  if (sharpPreloadedAtStart) throw new Error('Sharp was loaded before the build timer.');
   const started = performance.now();
   const { imageway } = (await import(
     pathToFileURL(join(packageRoot, 'dist/vite/index.js')).href
@@ -165,6 +170,7 @@ if (mode === 'histogram') {
       wasmPresent: /WebAssembly|blurhash\.wasm/.test(jsText),
     };
   } else report = { buildMs, jsGzipBytes, serverDefaultsPresent: false, wasmPresent: false };
+  report.sharpPreloadedAtStart = sharpPreloadedAtStart;
   report.assets = assets.toSorted((a, b) => a.sha256.localeCompare(b.sha256));
 }
 console.log(

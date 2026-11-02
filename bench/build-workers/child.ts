@@ -3,11 +3,19 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 import { digest } from '../photographic/common.ts';
 
 const [engine, root] = process.argv.slice(2) as [string, string];
 const packageRoot =
   process.argv[4] ?? fileURLToPath(new URL('../../packages/svelte-imageway', import.meta.url));
+const preloadControl = process.argv.includes('--preload-sharp');
+if (preloadControl) await import('sharp');
+const sharpPreloadedAtStart = Object.keys(createRequire(import.meta.url).cache).some((path) =>
+  path.replaceAll('\\', '/').includes('/node_modules/sharp/'),
+);
+if (sharpPreloadedAtStart && !preloadControl)
+  throw new Error('Sharp was loaded before the build timer. Keep common helpers lazy.');
 const started = performance.now();
 const plugins = engine.startsWith('imageway')
   ? [
@@ -60,5 +68,6 @@ console.log(
     peakRssBytes: process.resourceUsage().maxRSS * 1024,
     assets: assets.toSorted((a, b) => a.sha256.localeCompare(b.sha256)),
     node: process.version,
+    sharpPreloadedAtStart,
   }),
 );

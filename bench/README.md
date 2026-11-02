@@ -1,3 +1,5 @@
+**Build timing correction (2 November 2026):** historical photographic/build-worker helpers preloaded main-thread Sharp before `buildMs`; the improvements child did so too. Raw rows remain unchanged, and full-process wall times include that startup where recorded. Use the [startup-inclusive controls](STARTUP-HELPER-2026-11-02.md) for current build comparisons. Fresh children now assert/record start state; quality/byte gates remain unchanged.
+
 Current development: [paired Rust coefficients](COLUMN-SIMD-2026-11-02.md), optimized JS/scalar controls, Node/Bun costs, complete previews and rejected RGB SIMD trial.
 
 Current development: [shared component state](COMPONENT-STATE-2026-11-02.md), complete isolated/page sizes, exact SSR and dynamic failure/recovery checks; the under-2000-byte target stays open.
