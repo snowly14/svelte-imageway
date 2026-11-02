@@ -10,7 +10,7 @@ import { normalizeRequest } from '../packages/svelte-imageway/src/lib/core/url.j
 import type { TransformTask } from '../packages/svelte-imageway/src/lib/node/pool.js';
 import type { TransformResult } from '../packages/svelte-imageway/src/lib/node/pipeline.js';
 class Endpoint extends EventEmitter implements BuildWorkerEndpoint {
-  sent: Array<{ id: number; task: TransformTask }> = [];
+  sent: Array<{ id: number; task?: TransformTask; warm?: true }> = [];
   terminations = 0;
   refs = 0;
   unrefs = 0;
@@ -78,6 +78,87 @@ it('bounds logical parallelism in one worker, routes out-of-order replies and dr
   expect((await a).data[0]).toBe(11);
   expect((await c).data[0]).toBe(33);
   expect(worker.unrefs).toBe(1);
+});
+it('coalesces backend warmup, retains admission and serves queued transforms from the same worker', async () => {
+  const worker = new Endpoint(),
+    factory = vi.fn(() => worker),
+    pool = new ViteBuildPool(1, factory);
+  const warm = pool.warm(10000);
+  expect(pool.warm(10000)).toBe(warm);
+  const image = pool.runBuild(task());
+  await flush();
+  expect(worker.sent).toEqual([{ id: 1, warm: true }]);
+  worker.emit('message', { id: 1, warmed: true });
+  await warm;
+  await flush();
+  expect(worker.sent[1]!.task).toBeDefined();
+  worker.reply(1);
+  expect((await image).data).toEqual(Buffer.from([1, 2, 3]));
+  await pool.warm(10000);
+  expect(worker.sent).toHaveLength(2);
+  expect(factory).toHaveBeenCalledTimes(1);
+});
+it('preserves warmup error codes and releases its permit for a later transform', async () => {
+  const worker = new Endpoint(),
+    pool = new ViteBuildPool(1, () => worker);
+  const warm = pool.warm(10000).catch((error) => error);
+  await flush();
+  worker.emit('message', {
+    id: worker.sent[0]!.id,
+    error: { code: 'SHARP_MISSING', message: 'Install sharp.', status: 500 },
+  });
+  expect(await warm).toMatchObject({ code: 'SHARP_MISSING', status: 500 });
+  const image = pool.runBuild(task());
+  await flush();
+  worker.reply(1);
+  expect((await image).format).toBe('webp');
+});
+it('keeps warmup and peer permits until timed-out native initialization is terminated', async () => {
+  const first = new Endpoint(),
+    second = new Endpoint();
+  let finish!: () => void;
+  first.end = () =>
+    new Promise((resolve) => {
+      finish = () => resolve(0);
+    });
+  const factory = vi.fn().mockReturnValueOnce(first).mockReturnValue(second),
+    pool = new ViteBuildPool(2, factory);
+  const warm = pool.warm(1).catch((error) => error),
+    peer = pool.runBuild(task()).catch((error) => error);
+  await flush();
+  await vi.advanceTimersByTimeAsync(1001);
+  const next = pool.runBuild(task());
+  await flush();
+  expect(first.terminations).toBe(1);
+  expect(factory).toHaveBeenCalledTimes(1);
+  finish();
+  expect(await warm).toMatchObject({ code: 'TIMEOUT', status: 504 });
+  expect(await peer).toMatchObject({ code: 'WORKER' });
+  await flush();
+  second.reply(0);
+  expect((await next).format).toBe('webp');
+  expect(factory).toHaveBeenCalledTimes(2);
+});
+it.each(['warm-result', 'image-ack'] as const)(
+  'rejects mismatched success messages (%s)',
+  async (kind) => {
+    const worker = new Endpoint(),
+      pool = new ViteBuildPool(1, () => worker);
+    const response = (kind === 'warm-result' ? pool.warm(10000) : pool.runBuild(task())).catch(
+      (error) => error,
+    );
+    await flush();
+    if (kind === 'warm-result') worker.reply(0);
+    else worker.emit('message', { id: worker.sent[0]!.id, warmed: true });
+    expect(await response).toMatchObject({ code: 'WORKER' });
+    expect(worker.terminations).toBe(1);
+  },
+);
+it('rejects invalid warmup deadlines without spawning a worker', () => {
+  const factory = vi.fn(() => new Endpoint()),
+    pool = new ViteBuildPool(1, factory);
+  for (const timeout of [0, -1, NaN, Infinity, 1.5]) expect(() => pool.warm(timeout)).toThrow();
+  expect(factory).not.toHaveBeenCalled();
 });
 it('preserves exclusive transfer buffers and copies subviews without exposing unrelated backing bytes', async () => {
   const worker = new Endpoint(),
@@ -303,4 +384,35 @@ it('terminates real stuck native execution before a replacement produces byte-id
   a.data.fill(0);
   expect(b.data).toEqual(reference.data);
   expect(calls).toBe(2);
+});
+
+it('warms a real backend without skipping source bounds or changing encoded bytes', async () => {
+  vi.useRealTimers();
+  const sharp = (await import('sharp')).default;
+  const { transform } = await import('../packages/svelte-imageway/dist/node/pipeline.js');
+  const data = await sharp({
+    create: { width: 64, height: 48, channels: 4, background: '#123456' },
+  })
+    .png()
+    .toBuffer();
+  let created = 0;
+  const pool = new ViteBuildPool(
+    1,
+    () => {
+      created++;
+      return new Worker(
+        new URL('../packages/svelte-imageway/dist/node/build-worker.js', import.meta.url),
+        { resourceLimits: { maxOldGenerationSizeMb: 64 } },
+      );
+    },
+    10,
+  );
+  await pool.warm(10000);
+  const input = { ...task(), data };
+  await expect(
+    pool.runBuild({ ...input, config: defineConfig({ maxInputBytes: 1 }) }),
+  ).rejects.toMatchObject({ code: 'INPUT_SIZE', status: 413 });
+  const value = await pool.runBuild(input);
+  expect(value).toEqual(await transform(data, input.request, input.format, input.config, false));
+  expect(created).toBe(1);
 });

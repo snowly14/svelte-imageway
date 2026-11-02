@@ -1,0 +1,142 @@
+[
+  {
+    "stage": "baseline-cold",
+    "buildMs": {
+      "n": 7,
+      "median": 5487.318,
+      "q1": 5459.940062,
+      "q3": 5492.5391045,
+      "min": 5439.622625,
+      "max": 5495.972000000001
+    },
+    "peakRssMiB": {
+      "n": 7,
+      "median": 410.78125,
+      "q1": 407.90625,
+      "q3": 411.6328125,
+      "min": 406.265625,
+      "max": 412.5
+    },
+    "transformCacheEntries": {
+      "n": 7,
+      "median": 198,
+      "q1": 198,
+      "q3": 198,
+      "min": 198,
+      "max": 198
+    },
+    "previewCacheEntries": {
+      "n": 7,
+      "median": 24,
+      "q1": 24,
+      "q3": 24,
+      "min": 24,
+      "max": 24
+    }
+  },
+  {
+    "stage": "baseline-warm",
+    "buildMs": {
+      "n": 7,
+      "median": 96.330667,
+      "q1": 93.909458,
+      "q3": 97.419292,
+      "min": 92.351708,
+      "max": 98.92675
+    },
+    "peakRssMiB": {
+      "n": 7,
+      "median": 271.25,
+      "q1": 270.5859375,
+      "q3": 272.65625,
+      "min": 268.28125,
+      "max": 273.65625
+    },
+    "transformCacheEntries": {
+      "n": 7,
+      "median": 198,
+      "q1": 198,
+      "q3": 198,
+      "min": 198,
+      "max": 198
+    },
+    "previewCacheEntries": {
+      "n": 7,
+      "median": 24,
+      "q1": 24,
+      "q3": 24,
+      "min": 24,
+      "max": 24
+    }
+  },
+  {
+    "stage": "upgraded-first",
+    "buildMs": {
+      "n": 7,
+      "median": 95.91075000000001,
+      "q1": 94.54747950000001,
+      "q3": 97.64383300000001,
+      "min": 94.20791699999998,
+      "max": 99.03358300000002
+    },
+    "peakRssMiB": {
+      "n": 7,
+      "median": 270.90625,
+      "q1": 270.328125,
+      "q3": 271.6171875,
+      "min": 269.234375,
+      "max": 280
+    },
+    "transformCacheEntries": {
+      "n": 7,
+      "median": 198,
+      "q1": 198,
+      "q3": 198,
+      "min": 198,
+      "max": 198
+    },
+    "previewCacheEntries": {
+      "n": 7,
+      "median": 24,
+      "q1": 24,
+      "q3": 24,
+      "min": 24,
+      "max": 24
+    }
+  },
+  {
+    "stage": "upgraded-warm",
+    "buildMs": {
+      "n": 7,
+      "median": 95.80937500000002,
+      "q1": 93.860146,
+      "q3": 98.34993749999998,
+      "min": 92.708583,
+      "max": 100.102125
+    },
+    "peakRssMiB": {
+      "n": 7,
+      "median": 270.359375,
+      "q1": 270.0859375,
+      "q3": 271.28125,
+      "min": 268.5,
+      "max": 272.28125
+    },
+    "transformCacheEntries": {
+      "n": 7,
+      "median": 198,
+      "q1": 198,
+      "q3": 198,
+      "min": 198,
+      "max": 198
+    },
+    "previewCacheEntries": {
+      "n": 7,
+      "median": 24,
+      "q1": 24,
+      "q3": 24,
+      "min": 24,
+      "max": 24
+    }
+  }
+]

@@ -1,0 +1,18 @@
+--- a/packages/svelte-imageway/src/lib/vite/index.ts
++++ b/packages/svelte-imageway/src/lib/vite/index.ts
+@@ -229,7 +229,6 @@
+       }
+       const sharp = await loadSharp(kind);
+       const metadata = await sharp(source, { limitInputPixels: config.maxPixels }).metadata();
+-      await warmed;
+       const dimensions = metadata.autoOrient;
+       const directives = parseDirectives(query, dimensions.width, config);
+       const formats = [...directives.formats];
+@@ -277,6 +276,7 @@
+           width,
+         })),
+       );
++      if (warmed) await warmed;
+       await Promise.all(
+         variants.map(async ({ format, width }) => {
+           const request: ImageRequest = {

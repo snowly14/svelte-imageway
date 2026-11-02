@@ -1,3 +1,5 @@
+Current development: [cold worker/Sharp startup overlap](STARTUP-OVERLAP-2026-11-02.md), corrected clocks, logical1/2/4, all rejected scan/await periods, warm regressions and cache/termination proofs.
+
 **Build timing correction (2 November 2026):** historical photographic/build-worker helpers preloaded main-thread Sharp before `buildMs`; the improvements child did so too. Raw rows remain unchanged, and full-process wall times include that startup where recorded. Use the [startup-inclusive controls](STARTUP-HELPER-2026-11-02.md) for current build comparisons. Fresh children now assert/record start state; quality/byte gates remain unchanged.
 
 Current development: [paired Rust coefficients](COLUMN-SIMD-2026-11-02.md), optimized JS/scalar controls, Node/Bun costs, complete previews and rejected RGB SIMD trial.

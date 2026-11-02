@@ -37,6 +37,61 @@ beforeAll(async () => {
 afterAll(async () => {
   await rm(root, { recursive: true, force: true });
 });
+it('rechecks cache presence when reusing one plugin for later builds', async () => {
+  const { sharedViteBuildPool } =
+    await import('../packages/svelte-imageway/dist/node/build-pool.js');
+  const pool = sharedViteBuildPool(1);
+  const warm = vi.spyOn(pool, 'warm').mockResolvedValue(undefined);
+  const directory = await mkdtemp(join(tmpdir(), 'imageway-cache-rebuild-'));
+  try {
+    await writeFile(join(directory, 'package.json'), JSON.stringify({ type: 'module' }));
+    await writeFile(
+      join(directory, 'photo.png'),
+      await sharp({ create: { width: 64, height: 32, channels: 3, background: 'orange' } })
+        .png()
+        .toBuffer(),
+    );
+    await writeFile(
+      join(directory, 'index.html'),
+      '<script type="module" src="/main.js"></script>',
+    );
+    await writeFile(
+      join(directory, 'main.js'),
+      "import image from './photo.png?img&w=32&format=webp&placeholder=none'; console.log(image);",
+    );
+    const plugin = imageway({ concurrency: 1 });
+    const compile = async () => {
+      const result = await build({
+        root: directory,
+        configFile: false,
+        logLevel: 'silent',
+        plugins: [plugin],
+        build: { write: false, assetsInlineLimit: 0 },
+      });
+      const outputs = (Array.isArray(result) ? result : [result]).flatMap((value) =>
+        'output' in value ? value.output : [],
+      );
+      return outputs
+        .filter((value) => value.type === 'asset' && value.fileName.endsWith('.webp'))
+        .map((value) =>
+          value.type === 'asset'
+            ? typeof value.source === 'string'
+              ? Buffer.from(value.source)
+              : Buffer.from(value.source)
+            : Buffer.alloc(0),
+        );
+    };
+    const first = await compile();
+    expect(first).toHaveLength(1);
+    expect(warm).toHaveBeenCalled();
+    warm.mockClear();
+    expect(await compile()).toEqual(first);
+    expect(warm).not.toHaveBeenCalled();
+  } finally {
+    warm.mockRestore();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
 describe('import directives and placeholders', () => {
   it('applies configured preview byte/pixel limits instead of a hardcoded decoder budget', async () => {
     const source = await readFile(join(root, 'hero.png'));

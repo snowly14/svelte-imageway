@@ -1,11 +1,19 @@
 import { parentPort, isMarkedAsUntransferable } from 'node:worker_threads';
-import { transform } from './pipeline.js';
+import { transform, loadSharp } from './pipeline.js';
 import { ImagewayError } from '../core/errors.js';
 import type { TransformTask } from './pool.js';
 // The private Vite pool owns IDs, finite admission and fatal-worker deadlines.
 // Public runtime workers keep their original isolated single-job protocol.
-parentPort?.on('message', async ({ id, task }: { id: number; task: TransformTask }) => {
+type BuildMessage = { id: number; warm: true } | { id: number; task: TransformTask };
+parentPort?.on('message', async (message: BuildMessage) => {
+  const { id } = message;
   try {
+    if ('warm' in message) {
+      await loadSharp();
+      parentPort!.postMessage({ id, warmed: true });
+      return;
+    }
+    const { task } = message;
     const value = await transform(task.data, task.request, task.format, task.config, task.preview);
     const buffer = value.data.buffer;
     const transfer =

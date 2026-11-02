@@ -24,7 +24,9 @@ await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 await mkdir('.local/startup-overlap', { recursive: true });
 const workspace = await mkdtemp(resolve('.local/startup-overlap/profile-'));
 const pkg = join(workspace, 'package');
-await cp(baseline, pkg, { recursive: true });
+await mkdir(pkg);
+await cp(join(baseline, 'dist'), join(pkg, 'dist'), { recursive: true });
+await cp(join(baseline, 'package.json'), join(pkg, 'package.json'));
 const probeImport = `import {trace} from ${JSON.stringify(pathToFileURL(resolve('bench/startup-overlap/trace.mjs')).href)};\n`;
 async function instrument(file: string, changes: Array<[string, string]>) {
   const path = join(pkg, file),

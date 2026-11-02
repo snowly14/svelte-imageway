@@ -19,6 +19,8 @@ import { readLocal } from '../node/source.js';
 import { loadSharp, sniff } from '../node/pipeline.js';
 import { ImageProcessor } from '../node/processor.js';
 import { createViteBuildProcessor } from '../node/build-processor.js';
+import { sharedViteBuildPool } from '../node/build-pool.js';
+import { missingBuildCache } from '../node/build-cache-hint.js';
 import { parseDirectives } from './directives.js';
 import { placeholder } from './placeholder.js';
 import { PreviewCache } from './preview-cache.js';
@@ -51,6 +53,7 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
         : undefined;
   let vite: ResolvedConfig;
   let previews: PreviewCache;
+  let coldBuildCache: Promise<boolean> | undefined;
   const jobs = new Map<string, { file: string; run: () => Promise<Buffer>; contentType: string }>();
   return {
     name: 'svelte-imageway',
@@ -85,6 +88,9 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
     configResolved(resolved) {
       vite = resolved;
       previews = new PreviewCache(join(vite.root, 'node_modules/.cache/svelte-imageway-previews'));
+    },
+    buildStart() {
+      coldBuildCache = undefined;
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -209,6 +215,21 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
       this.addWatchFile(file);
       const source = await readLocal(local, sourceRoot, config.maxInputBytes);
       const kind = sniff(source);
+      let warmed: Promise<void> | undefined;
+      if (
+        vite.command === 'build' &&
+        kind !== 'svg' &&
+        (await (coldBuildCache ??= missingBuildCache(
+          join(vite.root, 'node_modules/.cache/svelte-imageway'),
+        )))
+      ) {
+        warmed = sharedViteBuildPool(
+          options.concurrency ?? Math.max(1, Math.min(4, availableParallelism() - 1)),
+        ).warm(config.timeoutMs);
+        // The parent may reject its metadata first; the actual await below still
+        // surfaces warmup failures without an orphaned rejection in that case.
+        void warmed.catch(() => {});
+      }
       const sharp = await loadSharp(kind);
       const metadata = await sharp(source, { limitInputPixels: config.maxPixels }).metadata();
       const dimensions = metadata.autoOrient;
@@ -258,6 +279,7 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
           width,
         })),
       );
+      if (warmed) await warmed;
       await Promise.all(
         variants.map(async ({ format, width }) => {
           const request: ImageRequest = {

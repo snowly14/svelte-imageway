@@ -16,9 +16,10 @@ export interface BuildWorkerEndpoint {
   unref(): unknown;
 }
 interface Pending {
-  resolve: (value: TransformResult) => void;
+  resolve: (value: TransformResult | void) => void;
   reject: (error: Error) => void;
   timer: ReturnType<typeof setTimeout>;
+  warm: boolean;
 }
 /** Finite Vite builds only: bounded native parallelism in one owned worker.
  * A fatal worker failure stops co-located jobs; Vite already fails the build.
@@ -33,6 +34,7 @@ export class ViteBuildPool {
   private exited = new WeakSet<BuildWorkerEndpoint>();
   private stopping?: Promise<void>;
   private idle?: ReturnType<typeof setTimeout>;
+  private warming?: Promise<void>;
   constructor(
     private readonly concurrency: number,
     private readonly createWorker: () => BuildWorkerEndpoint = () =>
@@ -54,6 +56,15 @@ export class ViteBuildPool {
       'The Vite build executor cannot admit runtime requests.',
       500,
     );
+  }
+  /** Import the backend while the parent inspects its first cold raster. */
+  warm(timeoutMs: number): Promise<void> {
+    invariant(Number.isSafeInteger(timeoutMs) && timeoutMs > 0, 'POOL', 'Invalid warmup deadline.');
+    if (this.warming) return this.warming;
+    if (this.worker || this.stopping || this.blocked) return Promise.resolve();
+    return (this.warming = this.runTask(undefined, timeoutMs).finally(() => {
+      this.warming = undefined;
+    }));
   }
   private async acquire(): Promise<void> {
     if (this.active >= this.concurrency)
@@ -186,6 +197,7 @@ export class ViteBuildPool {
       id: number;
       value?: TransformResult;
       error?: { code: string; message: string; status: number };
+      warmed?: true;
     };
     const job = this.pending.get(message.id)!;
     if (
@@ -195,7 +207,10 @@ export class ViteBuildPool {
           !Number.isSafeInteger(message.error.status) ||
           message.error.status < 400 ||
           message.error.status > 599)) ||
-      (!message.error && !(message.value?.data instanceof Uint8Array))
+      (!message.error &&
+        (job.warm
+          ? message.warmed !== true || message.value !== undefined
+          : message.warmed !== undefined || !(message.value?.data instanceof Uint8Array)))
     ) {
       void this.stop(
         current,
@@ -209,6 +224,10 @@ export class ViteBuildPool {
       job.reject(
         new ImagewayError(message.error.code, message.error.message, message.error.status),
       );
+    } else if (job.warm) {
+      this.pending.delete(message.id);
+      clearTimeout(job.timer);
+      job.resolve();
     } else {
       try {
         const value = message.value!,
@@ -232,10 +251,19 @@ export class ViteBuildPool {
     }
   }
 
-  async runBuild(task: TransformTask): Promise<TransformResult> {
+  runBuild(task: TransformTask): Promise<TransformResult> {
+    return this.runTask(task);
+  }
+  private runTask(task: TransformTask): Promise<TransformResult>;
+  private runTask(task: undefined, timeoutMs: number): Promise<void>;
+  private async runTask(
+    task: TransformTask | undefined,
+    timeoutMs?: number,
+  ): Promise<TransformResult | void> {
     await this.acquire();
     try {
-      const deadline = Date.now() + task.config.timeoutMs + 1000;
+      const warm = task === undefined;
+      const deadline = Date.now() + (task ? task.config.timeoutMs : timeoutMs!) + 1000;
       let startupTimer: ReturnType<typeof setTimeout> | undefined;
       const current = await Promise.race([
         this.ensureWorker(deadline),
@@ -265,7 +293,7 @@ export class ViteBuildPool {
         this.sequence = this.sequence >= Number.MAX_SAFE_INTEGER ? 1 : this.sequence + 1;
       } while (this.pending.has(this.sequence));
       const id = this.sequence;
-      return await new Promise<TransformResult>((resolve, reject) => {
+      return await new Promise<TransformResult | void>((resolve, reject) => {
         const timer = setTimeout(
           () => {
             void this.stop(
@@ -276,9 +304,9 @@ export class ViteBuildPool {
           },
           Math.max(1, deadline - Date.now()),
         );
-        this.pending.set(id, { resolve, reject, timer });
+        this.pending.set(id, { resolve, reject, timer, warm });
         try {
-          current.postMessage({ id, task });
+          current.postMessage(warm ? { id, warm: true } : { id, task });
         } catch {
           void this.stop(
             current,
