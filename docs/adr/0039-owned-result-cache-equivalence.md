@@ -1,0 +1,13 @@
+# ADR 39: Preserve caches across the ownership-only processor fix
+
+Status: accepted on the development branch. Date: 2 November 2026.
+
+The complete reviewed processing source SHA-256 `84531aaeb408bb5da5f6c6932bfc545d46670e64d691ef40680e11f09b9d95ef` differs from the actual npm 3.1.10 processing modules only in the result-ownership fix described by ADR 37. Every compiled core/Node/Edge file except `node/processor.js` is byte-identical, including the Rust artifact, codec pipeline, pool, source validation and Edge policy handling. The processor diff only changes how already-computed results are distributed to observers. It does not alter normalization, policy/codec/source keys, dimensions, quality, preview metadata, serialization, TTL, limits, admission or deadlines. [Full compiled-file SHA comparison](../../bench/results/ownership-build-2026-11-02/processing-dist-proof.json).
+
+Alias exactly that full implementation hash to the existing reviewed cache revision `b20ae906366d6af637b09e1d0f745f64638c030dfb49e3f5efab67454b7ad77f`. Unknown hashes, including individual-character and nested-source mutations, remain invalidating. This is an explicit review, not exclusion of the processor from fingerprinting. Existing source-content, owned-config, codec-version and expiry checks still apply.
+
+Seven actual-archive upgrade trials with ordinary imports preserve all 198 transform and 24 preview files by path, size and nanosecond mtime, plus all 156 image URLs/bytes. A separate extra hot pair verifies all 158 emitted files, including JS/HTML, and unchanged cache metadata. First upgraded build is 85.88 ms median; the preceding separately retained period without the alias takes 5928.24 ms and doubles cache entries. Those periods have different baseline timings and are not a cold-build or codec speedup claim. Independent source/transform/cache ownership gates remain required.
+
+The handler body-view change is outside the processing fingerprint and does not change encoded cache payloads. Edge keeps `edge-v2` and the full owned-policy fingerprint: existing 3.1.10 same-policy responses remain valid, stricter policy and pre-v2 legacy responses still miss. No Edge admission or validation is bypassed by this Node equivalence.
+
+Explicit logical concurrency 1/2/4 was remeasured before this alias; all photographic and synthetic outputs match. Several cold/warm medians regress slightly. Defaults remain unchanged. The current [build/cache study](../../bench/OWNERSHIP-BUILD-2026-11-02.md) preserves every period and competitor result. No contributor toolchain or native build step changes.
