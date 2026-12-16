@@ -284,3 +284,37 @@ it('counts body bytes once and excludes HEAD and 304 responses', async () => {
   await service.fetch(new Request(url, { method: 'HEAD', headers: { Accept: 'image/webp' } }));
   expect(service.metrics.bytes).toBe(length);
 });
+
+it('rejects pre-aborted requests before guard or source work', async () => {
+  const controller = new AbortController();
+  controller.abort();
+  const guard = vi.fn(async () => true);
+  const service = createImageService({ sourceRoot: root, guard });
+  const response = await service.fetch(
+    new Request('https://site.example/_img/v1?key=missing.png&preset=card', {
+      signal: controller.signal,
+    }),
+  );
+  expect(response.status).toBe(499);
+  expect(response.headers.get('cache-control')).toBe('no-store');
+  expect(guard).not.toHaveBeenCalled();
+});
+
+it('rechecks cancellation after an asynchronous guard without starting source reads', async () => {
+  const controller = new AbortController();
+  const service = createImageService({
+    sourceRoot: root,
+    guard: async () => {
+      await Promise.resolve();
+      controller.abort();
+      return true;
+    },
+  });
+  const response = await service.fetch(
+    new Request('https://site.example/_img/v1?key=missing.png&preset=card', {
+      signal: controller.signal,
+    }),
+  );
+  expect(response.status).toBe(499);
+  expect(await response.json()).toMatchObject({ error: 'ABORTED' });
+});

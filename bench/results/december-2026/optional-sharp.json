@@ -1,0 +1,7 @@
+{
+  "optionalSharpAbsent": true,
+  "nodeEntryImported": true,
+  "viteEntryImported": true,
+  "missingCodecError": "SHARP_MISSING",
+  "node": "v26.11.1"
+}

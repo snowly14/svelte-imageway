@@ -1,0 +1,269 @@
+{
+  "protocol": "Untimed compiled-copy diagnostics of default 3-photo client+SSR build. Variant counts/bytes recorded before pruning; each await includes queue/overlap and is not CPU or additive wall time. Preview processing is separate. Actual final assets must equal the default measured page.",
+  "variants": [
+    {
+      "format": "webp",
+      "width": 320,
+      "awaitMs": 21.93399999999997,
+      "bytes": 19234
+    },
+    {
+      "format": "webp",
+      "width": 480,
+      "awaitMs": 88.08066699999995,
+      "bytes": 43614
+    },
+    {
+      "format": "webp",
+      "width": 768,
+      "awaitMs": 153.59383300000002,
+      "bytes": 107044
+    },
+    {
+      "format": "jpeg",
+      "width": 320,
+      "awaitMs": 173.4330839999999,
+      "bytes": 15798
+    },
+    {
+      "format": "jpeg",
+      "width": 480,
+      "awaitMs": 199.354959,
+      "bytes": 35045
+    },
+    {
+      "format": "avif",
+      "width": 320,
+      "awaitMs": 212.01695900000004,
+      "bytes": 25263
+    },
+    {
+      "format": "jpeg",
+      "width": 768,
+      "awaitMs": 279.98462500000005,
+      "bytes": 88826
+    },
+    {
+      "format": "avif",
+      "width": 320,
+      "awaitMs": 367.588167,
+      "bytes": 20359
+    },
+    {
+      "format": "avif",
+      "width": 480,
+      "awaitMs": 587.0623340000001,
+      "bytes": 55367
+    },
+    {
+      "format": "webp",
+      "width": 320,
+      "awaitMs": 603.661083,
+      "bytes": 14428
+    },
+    {
+      "format": "webp",
+      "width": 480,
+      "awaitMs": 629.849208,
+      "bytes": 32836
+    },
+    {
+      "format": "webp",
+      "width": 768,
+      "awaitMs": 670.434041,
+      "bytes": 77422
+    },
+    {
+      "format": "avif",
+      "width": 480,
+      "awaitMs": 684.9356660000001,
+      "bytes": 43936
+    },
+    {
+      "format": "jpeg",
+      "width": 320,
+      "awaitMs": 687.7889170000001,
+      "bytes": 13867
+    },
+    {
+      "format": "jpeg",
+      "width": 480,
+      "awaitMs": 718.307042,
+      "bytes": 30088
+    },
+    {
+      "format": "jpeg",
+      "width": 768,
+      "awaitMs": 748.439792,
+      "bytes": 72711
+    },
+    {
+      "format": "avif",
+      "width": 320,
+      "awaitMs": 835.67725,
+      "bytes": 12358
+    },
+    {
+      "format": "avif",
+      "width": 768,
+      "awaitMs": 933.5134579999999,
+      "bytes": 135741
+    },
+    {
+      "format": "webp",
+      "width": 320,
+      "awaitMs": 948.172542,
+      "bytes": 7458
+    },
+    {
+      "format": "webp",
+      "width": 480,
+      "awaitMs": 973.361291,
+      "bytes": 14700
+    },
+    {
+      "format": "avif",
+      "width": 480,
+      "awaitMs": 992.482375,
+      "bytes": 24880
+    },
+    {
+      "format": "jpeg",
+      "width": 320,
+      "awaitMs": 1005.094875,
+      "bytes": 9472
+    },
+    {
+      "format": "webp",
+      "width": 768,
+      "awaitMs": 1012.1210000000001,
+      "bytes": 32878
+    },
+    {
+      "format": "jpeg",
+      "width": 480,
+      "awaitMs": 1026.077709,
+      "bytes": 18078
+    },
+    {
+      "format": "avif",
+      "width": 768,
+      "awaitMs": 1040.672708,
+      "bytes": 101351
+    },
+    {
+      "format": "jpeg",
+      "width": 768,
+      "awaitMs": 1046.5395,
+      "bytes": 40480
+    },
+    {
+      "format": "avif",
+      "width": 768,
+      "awaitMs": 1236.907417,
+      "bytes": 56800
+    }
+  ],
+  "formatCounts": {
+    "avif": 9,
+    "webp": 9,
+    "jpeg": 9
+  },
+  "emitted": {
+    "htmlBytes": 4412,
+    "htmlGzipBytes": 1666,
+    "jsBytes": 54806,
+    "cssBytes": 421,
+    "jsGzipBytes": 21698,
+    "cssGzipBytes": 234,
+    "totalGzipBytes": 21932,
+    "assets": [
+      {
+        "bytes": 88826,
+        "sha256": "23a4dc102cfbecf9298ba2b2f0089ba4cb502e4c0ec790c42ec9a4f3fa3064f6"
+      },
+      {
+        "bytes": 14428,
+        "sha256": "2d5ee185980a2995830ca2b4493e3fd3792f15610053d4dabff3e1ccbbcc283c"
+      },
+      {
+        "bytes": 40480,
+        "sha256": "46b8e893d58052c5df794f19ee6232621b111e99403eb462ab5dfef655da5904"
+      },
+      {
+        "bytes": 43614,
+        "sha256": "549bde024ef27c1a71a7820a5e85c64a02ddedb51caf9a0391677041ecc99921"
+      },
+      {
+        "bytes": 7458,
+        "sha256": "70729d26f474bcf7fef890c85327cd766d0c8298384e25c20f369e1a32ffb3fa"
+      },
+      {
+        "bytes": 35045,
+        "sha256": "7340b95365d828c6206571ce3dab744f90c7942c04df93f8c640e294510b5a28"
+      },
+      {
+        "bytes": 612582,
+        "sha256": "7538cbb80cb9103606c48b806eae57d56c885c7f90b9b3be70a41160f9cbb683"
+      },
+      {
+        "bytes": 19234,
+        "sha256": "9279d6835f8323a77ca7f0c66a480b0d60344d4b80b9a4405c687203d02198d7"
+      },
+      {
+        "bytes": 9472,
+        "sha256": "9ffe73dcf1c6018b5408ec079d2f9295765b65adacc8ac9d1bc1644bd6f742f6"
+      },
+      {
+        "bytes": 77422,
+        "sha256": "a42658655b32d7f4504110984edbde1c112ec48a0834d6c2736a96e4f4a9c3bf"
+      },
+      {
+        "bytes": 14700,
+        "sha256": "a4f964e00aa846f75e52de3d52e9765528ecced5014bf946e75dedc4fe0ac9d2"
+      },
+      {
+        "bytes": 736501,
+        "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+      },
+      {
+        "bytes": 32836,
+        "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+      },
+      {
+        "bytes": 13867,
+        "sha256": "a9cd6252ae345784719508085650c5c2753fe1ad6550a76bb114bd507faf2eae"
+      },
+      {
+        "bytes": 72711,
+        "sha256": "b412f4af9da9713bfc26371cd0291e68dd7dea0fd327ee7c172c04392bd60fb7"
+      },
+      {
+        "bytes": 822712,
+        "sha256": "bc34a3ce58dea09dce1704c997171602de90cb34d0c8503a988b77f473d39b08"
+      },
+      {
+        "bytes": 18078,
+        "sha256": "c819ec9cdb8b12cd842a9caa735f59d0ada6c445463a0b56ad24721b5bb44a40"
+      },
+      {
+        "bytes": 30088,
+        "sha256": "d3f40bf894469316b5e0588143e65ac7631fde0aca27836f090dcb8826b0cdda"
+      },
+      {
+        "bytes": 107044,
+        "sha256": "ef6555cb5f84e08d959cd343bf29c5d2dc449a5ee974c8a437e92de8f71833e7"
+      },
+      {
+        "bytes": 32878,
+        "sha256": "f199ec442705e6db1ee15269ea269cccbf87d4153d49313453d0b2223dbc8595"
+      },
+      {
+        "bytes": 15798,
+        "sha256": "fd5d9b6a042eee6ea15ef757eae51fa169ed64933019200c4beec0e6ef7f2260"
+      }
+    ],
+    "peakRssBytes": 402063360
+  },
+  "assetDigest": "ad6162967f4b45633ff8fb66cb4a88cd90899345fd9bd01c92dbbf02ec15ce58"
+}

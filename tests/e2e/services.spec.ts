@@ -1,11 +1,16 @@
 import { test, expect } from '@playwright/test';
-const enabled = process.env.IMAGEWAY_SERVICE_E2E === 'true';
 for (const [service, port, key] of [
   ['worker', 8787, 'images/landscape.png'],
   ['docker', 8788, 'source.png'],
 ] as const) {
+  const enabled =
+    process.env.IMAGEWAY_SERVICE_E2E === 'true' ||
+    process.env[`IMAGEWAY_${service.toUpperCase()}_E2E`] === 'true';
   test(`${service}: real image format/cache/security through HTTP`, async ({ request }) => {
-    test.skip(!enabled, 'Start local Wrangler and Docker, then set IMAGEWAY_SERVICE_E2E=true.');
+    test.skip(
+      !enabled,
+      `Start the local ${service} service, then set IMAGEWAY_${service.toUpperCase()}_E2E=true (or IMAGEWAY_SERVICE_E2E=true for both).`,
+    );
     const url = `http://127.0.0.1:${port}/_img/v1?key=${key}&preset=card&w=640&format=webp`;
     const image = await request.get(url);
     expect(image.status()).toBe(200);

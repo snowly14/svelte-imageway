@@ -1,0 +1,9 @@
+{
+  "url": "https://raw.githubusercontent.com/snowly14/svelte-imageway/main/examples/components/src/landscape.png",
+  "bytes": 1290800,
+  "width": 1200,
+  "height": 800,
+  "realHttpsPinnedTransport": true,
+  "byteLimitRejected": true,
+  "scope": "Real public HTTPS transport success and byte limit, not a DNS-rebinding penetration test."
+}

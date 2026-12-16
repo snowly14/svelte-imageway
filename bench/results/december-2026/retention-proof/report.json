@@ -1,0 +1,33 @@
+{
+  "protocol": "Untimed compiled-copy instrumentation. Counts only post-budget-check copies into processor memory cache. Same output digest required. Observer overhead excluded from all performance claims.",
+  "rows": [
+    {
+      "variant": "before",
+      "cache": "cold",
+      "identity": "b5a29cda1a687ce189f7c97bd986f1944340732e462369f23d2ee13d8e526cc7",
+      "copies": 72,
+      "retainedEncodedBytes": 1324124
+    },
+    {
+      "variant": "before",
+      "cache": "warm",
+      "identity": "b5a29cda1a687ce189f7c97bd986f1944340732e462369f23d2ee13d8e526cc7",
+      "copies": 72,
+      "retainedEncodedBytes": 1324124
+    },
+    {
+      "variant": "after",
+      "cache": "cold",
+      "identity": "b5a29cda1a687ce189f7c97bd986f1944340732e462369f23d2ee13d8e526cc7",
+      "copies": 0,
+      "retainedEncodedBytes": 0
+    },
+    {
+      "variant": "after",
+      "cache": "warm",
+      "identity": "b5a29cda1a687ce189f7c97bd986f1944340732e462369f23d2ee13d8e526cc7",
+      "copies": 0,
+      "retainedEncodedBytes": 0
+    }
+  ]
+}

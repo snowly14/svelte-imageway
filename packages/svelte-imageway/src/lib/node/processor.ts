@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { PIPELINE_REVISION } from '../version.js';
 import { defineConfig } from '../core/config.js';
 import { cacheIdentity, normalizeRequest } from '../core/url.js';
@@ -144,7 +145,13 @@ export class ImageProcessor {
       await this.onTransform?.();
       this.metrics.miss++;
       this.metrics.transforms++;
-      const task = { data, request, format, config: this.config, preview };
+      const task = {
+        data,
+        request,
+        format,
+        config: this.config,
+        preview,
+      };
       const result = await (this.build ? this.pool.runBuild(task) : this.pool.run(task));
       const packed = pack(result);
       await this.disk.set(key, packed);
@@ -159,13 +166,29 @@ export class ImageProcessor {
 }
 function pack({ data, ...metadata }: TransformResult): Buffer {
   const header = Buffer.from(JSON.stringify(metadata));
-  const length = Buffer.alloc(4);
-  length.writeUInt32BE(header.length);
-  return Buffer.concat([length, header, data]);
+  const payloadLength = 4 + header.length + data.length;
+  const packed = Buffer.allocUnsafe(payloadLength + 32);
+  packed.writeUInt32BE(header.length);
+  header.copy(packed, 4);
+  data.copy(packed, 4 + header.length);
+  createHash('sha256')
+    .update(packed.subarray(0, payloadLength))
+    .digest()
+    .copy(packed, payloadLength);
+  return packed;
 }
 function unpack(bytes: Buffer): TransformResult {
+  if (bytes.length < 37) throw new Error('Invalid cached artifact.');
+  const payloadLength = bytes.length - 32;
+  if (
+    !createHash('sha256')
+      .update(bytes.subarray(0, payloadLength))
+      .digest()
+      .equals(bytes.subarray(payloadLength))
+  )
+    throw new Error('Corrupt cached artifact.');
   const length = bytes.readUInt32BE(0);
-  if (length > 8192 || length + 4 >= bytes.length) throw new Error('Invalid cached artifact.');
+  if (length > 8192 || length + 4 >= payloadLength) throw new Error('Invalid cached artifact.');
   const metadata = JSON.parse(bytes.toString('utf8', 4, length + 4)) as Omit<
     TransformResult,
     'data'
@@ -176,5 +199,7 @@ function unpack(bytes: Buffer): TransformResult {
     !metadata.format
   )
     throw new Error('Invalid cached metadata.');
-  return { ...metadata, data: Buffer.from(bytes.subarray(length + 4)) };
+  // DiskCache.get owns a fresh read buffer. Transfer its payload view to the
+  // first observer; remember() and coalesced observers still take owned copies.
+  return { ...metadata, data: bytes.subarray(length + 4, payloadLength) };
 }

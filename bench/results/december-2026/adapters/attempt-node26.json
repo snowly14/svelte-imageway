@@ -1,0 +1,51 @@
+{
+  "archive": "/Users/gastonhardy/Developer/projects/open-source/svelte-imageway/.local/pack/svelte-imageway-3.1.11.tgz",
+  "rows": [
+    {
+      "target": "static",
+      "adapter": "@sveltejs/adapter-static",
+      "version": "4.0.0",
+      "build": "passed",
+      "durationMs": 2839.5335,
+      "runtime": "not executed",
+      "deployment": "not executed",
+      "scope": "Packed package; pre-rendered static image page; no cloud account or billing resource created. Does not validate runtime image transformation on this platform."
+    },
+    {
+      "target": "node",
+      "adapter": "@sveltejs/adapter-node",
+      "version": "6.0.0",
+      "build": "passed",
+      "durationMs": 4699.0641669999995,
+      "runtime": "not executed",
+      "deployment": "not executed",
+      "scope": "Packed package; pre-rendered static image page; no cloud account or billing resource created. Does not validate runtime image transformation on this platform."
+    },
+    {
+      "target": "vercel",
+      "build": "failed",
+      "error": "Command failed: bun run build\n$ vite build\n\u001b[33m[PLUGIN_TIMINGS] \u001b[0mJavaScript callbacks ran for 5.0s of this 5.1s build (99%).\nThe slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):\n  - plugin svelte-imageway load (97%, 4.9s, 167 calls)\nAdditional callback time came from callbacks under 1s.\nSee https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.\n\n(node:32351) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:32351) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\nerror during build:\nError: Unsupported Node.js version: v26.11.1. Please use Node 22 or 24 to build your project, or explicitly specify a runtime in your adapter configuration.\n    at get_default_runtime (file:///Users/gastonhardy/Developer/projects/open-source/svelte-imageway/.local/december-optimization/adapters/vercel/node_modules/.bun/@sveltejs+adapter-vercel@7.0.1+5270a1ab5e9266c7/node_modules/@sveltejs/adapter-vercel/utils.js:100:10)\n    at resolve_runtime (file:///Users/gastonhardy/Developer/projects/open-source/svelte-imageway/.local/december-optimization/adapters/vercel/node_modules/.bun/@sveltejs+adapter-vercel@7.0.1+5270a1ab5e9266c7/node_modules/@sveltejs/adapter-vercel/utils.js:67:45)\n    at Object.adapt (file:///Users/gastonhardy/Developer/projects/open-source/svelte-imageway/.local/december-optimization/adapters/vercel/node_modules/.bun/@sveltejs+adapter-vercel@7.0.1+5270a1ab5e9266c7/node_modules/@sveltejs/adapter-vercel/index.js:108:21)\n    at adapt (file:///Users/gastonhardy/Developer/projects/open-source/svelte-imageway/.local/december-optimization/adapters/vercel/node_modules/.bun/svelte-imageway@+Users+gastonhardy+Developer+projects+open-source+svelte-imagew+6a94f0379f38d75a+c8d5a31f984f91fc/node_modules/svelte-imageway/dist/kit/adapter.js:54:27)\n    at adapt (file:///Users/gastonhardy/Developer/projects/open-source/svelte-imageway/.local/december-optimization/adapters/vercel/node_modules/.bun/@sveltejs+kit@3.1.0+fba0ea9ebb8b0b2a/node_modules/@sveltejs/kit/src/core/adapt/index.js:59:8)\n    at finalise (file:///Users/gastonhardy/Developer/projects/open-source/svelte-imageway/.local/december-optimization/adapters/vercel/node_modules/.bun/@sveltejs+kit@3.1.0+fba0ea9ebb8b0b2a/node_modules/@sveltejs/kit/src/exports/vite/build/index.js:909:13)\n    at file:///Users/gastonhardy/Developer/projects/open-source/svelte-imageway/.local/december-optimization/adapters/vercel/node_modules/.bun/@sveltejs+kit@3.1.0+fba0ea9ebb8b0b2a/node_modules/@sveltejs/kit/src/exports/vite/index.js:672:47\n    at BasicMinimalPluginContext.handler (file:///Users/gastonhardy/Developer/projects/open-source/svelte-imageway/.local/december-optimization/adapters/vercel/node_modules/.bun/@sveltejs+kit@3.1.0+fba0ea9ebb8b0b2a/node_modules/@sveltejs/kit/src/exports/vite/build/index.js:1014:11)\n    at Object.buildApp (file:///Users/gastonhardy/Developer/projects/open-source/svelte-imageway/.local/december-optimization/adapters/vercel/node_modules/.bun/vite@8.3.4/node_modules/vite/dist/node/chunks/node.js:35131:32)\n    at async CAC.<anonymous> (file:///Users/gastonhardy/Developer/projects/open-source/svelte-imageway/.local/december-optimization/adapters/vercel/node_modules/.bun/vite@8.3.4/node_modules/vite/dist/node/cli.js:780:3)\nerror: script \"build\" exited with code 1\n",
+      "scope": "No deployment performed."
+    },
+    {
+      "target": "cloudflare",
+      "adapter": "@sveltejs/adapter-cloudflare",
+      "version": "8.0.1",
+      "build": "passed",
+      "durationMs": 14024.730583,
+      "runtime": "not executed",
+      "deployment": "not executed",
+      "scope": "Packed package; pre-rendered static image page; no cloud account or billing resource created. Does not validate runtime image transformation on this platform."
+    },
+    {
+      "target": "netlify",
+      "adapter": "@sveltejs/adapter-netlify",
+      "version": "7.0.1",
+      "build": "passed",
+      "durationMs": 9726.788375,
+      "runtime": "not executed",
+      "deployment": "not executed",
+      "scope": "Packed package; pre-rendered static image page; no cloud account or billing resource created. Does not validate runtime image transformation on this platform."
+    }
+  ]
+}

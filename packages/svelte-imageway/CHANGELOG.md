@@ -1,5 +1,21 @@
 # svelte-imageway
 
+## 3.1.11
+
+### Patch Changes
+
+- Avoid retaining a second encoded payload per completed variant in the private Vite build processor; keep atomic disk caching, coalescing, formats and preview behavior. Reject Node image requests already cancelled before source work and recheck cancellation at shared stage boundaries.
+
+- Verify disk processing artifacts with a SHA-256 envelope covering metadata and encoded bytes. Corrupt or truncated entries are recomputed. Previous processing caches deliberately invalidate once; no image encoding or public API setting changes. Pack each new artifact in one owned buffer. Reuse the inspected Sharp instance and coalesce concurrent backend imports; retain all measured performance regressions.
+
+- Include active Svelte components in global diagnostics. Correct synthetic competitor quality directives, balance tool order, preserve separate result periods, and report process wall time and dispersion. No encoder or API change.
+
+- Return independently mutable coalesced processor outputs, remove one redundant Fetch body copy, and preserve exact-range/shared-memory response semantics. Share internal Image/Picture lifecycle state while retaining public props, snippets, callbacks, preload, SSR and no-JS behavior.
+
+  Pair independent Rust BlurHash coefficients with strict SIMD, exact arithmetic and fixed memory; reduce the precompiled module size without consumer build tools or browser WASM. Overlap bounded cold Vite backend startup using a conservative missing-cache hint and preserve typed replies, deadlines, termination barriers and worker-free cache hits.
+
+  Correct hidden Sharp preloading in build timers, publish all controls/regressions, preserve only reviewed exact cache compatibility, and verify the full 64-variant boundary. Component-size and build/RSS leadership goals remain unmet.
+
 ## 3.1.10
 
 ### Patch Changes

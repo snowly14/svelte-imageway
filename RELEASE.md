@@ -1,3 +1,7 @@
+## 3.1.11 release preparation
+
+Local archive, 370 unit tests on Node 22/24/26, browser/consumer checks and adapter builds pass. Publication is authorized on 16 December 2026; the exact-commit remote CI and provenance release workflow must pass before this version is reported as published. Processing caches intentionally regenerate for the integrity envelope. See bench/DECEMBER-2026.md for measured gains, regressions and deployment limits.
+
 # Release policy and commands
 
 3.0.0 is published on npm under latest and on GitHub. StaticImage/StaticPicture are removed; optional BlurHash previews use a bounded Rust/WASM kernel. CI 39824245768 and release 39824246208 pass for source 988fc34af9b5e8d7bf41ea10bf26fcb3fe861aea, including native artifact reproduction and Linux browsers. Registry integrity/provenance and a fresh registry consumer are verified. See docs/validation/release-3.0.0.json. See REPORT.md.
@@ -32,7 +36,7 @@ bun run package:check
 bun run check:budget
 ```
 
-`package:check` runs publint, Bun tar creation, tar allowlist checks, ATTW's ESM-only profile, and the explicitly requested `npm pack --dry-run`. Legacy Node10/CJS require is unsupported; internal type errors are not ignored. Build components and configure local Worker/Docker fixtures for service E2E; a remote OS matrix is unverified until the actual repository runs CI.
+`package:check` runs publint, Bun tar creation, tar allowlist checks, ATTW's ESM-only profile, and `bun pm pack --dry-run --ignore-scripts`. Legacy Node10/CJS require is unsupported; internal type errors are not ignored. Build components and configure local Worker/Docker fixtures for service E2E; a remote OS matrix is unverified until the actual repository runs CI.
 
 For subsequent releases, run `bun run changeset` with each user-visible change. `bun run version:packages` consumes the reviewed changesets and updates changelogs; then `bun install`, review versions/changelog/lock and commit. Keep public API compatibility within each stable major; 0.x minor versions may break APIs with migration notes. Deprecations receive a documented replacement before removal in a later minor preview or stable major.
 

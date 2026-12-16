@@ -42,7 +42,8 @@ export async function browserBench() {
         code =
           '<script>import photo from "./hero.png?enhanced&w=256;384;512;768&format=webp&quality=75";</script><svelte:head><link rel="preload" as="image" href={photo.img.src} imagesrcset={photo.sources.webp} imagesizes="100vw" fetchpriority="high" /></svelte:head><enhanced:img src={photo} sizes="100vw" alt="Kodak photograph" loading="eager" decoding="sync" fetchpriority="high" />';
       else if (mode === 'native-responsive')
-        code = `<svelte:head>${nativeHead}</svelte:head>${native}`;
+        // SSR head event replay attributes are browser HTML, not valid Svelte source.
+        code = `<svelte:head>${nativeHead.replace(/\s+on(?:load|error)="[^"]*"/g, '')}</svelte:head>${native}`;
       else {
         const metadata = await sharp(join(corpus, fixture)).metadata();
         code = `<svelte:head><link rel="preload" as="image" href="/original.png" fetchpriority="high" /></svelte:head><img src="/original.png" alt="Kodak photograph" width="${metadata.width}" height="${metadata.height}" loading="eager" decoding="sync" fetchpriority="high" />`;

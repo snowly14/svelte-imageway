@@ -13,9 +13,22 @@ const sharpPreloadedAtStart = Object.keys(createRequire(import.meta.url).cache).
   path.replaceAll('\\', '/').includes('/node_modules/sharp/'),
 );
 if (sharpPreloadedAtStart) throw new Error('Sharp was loaded before the build timer.');
+const concurrency =
+  process.env.IMAGEWAY_BENCH_CONCURRENCY === undefined
+    ? undefined
+    : Number(process.env.IMAGEWAY_BENCH_CONCURRENCY);
+if (
+  concurrency !== undefined &&
+  (!Number.isSafeInteger(concurrency) || concurrency < 1 || concurrency > 32)
+)
+  throw Error('Invalid benchmark concurrency.');
 const started = performance.now();
 const plugins = engine.startsWith('imageway')
-  ? [(await import(pathToFileURL(join(packageRoot, 'dist/vite/index.js')).href)).imageway()]
+  ? [
+      (await import(pathToFileURL(join(packageRoot, 'dist/vite/index.js')).href)).imageway(
+        concurrency === undefined ? {} : { concurrency },
+      ),
+    ]
   : engine === 'imagetools'
     ? [
         (await import('vite-imagetools')).imagetools({
@@ -61,5 +74,6 @@ console.log(
     assets: assets.toSorted((a, b) => a.sha256.localeCompare(b.sha256)),
     node: process.version,
     sharpPreloadedAtStart,
+    concurrency,
   }),
 );

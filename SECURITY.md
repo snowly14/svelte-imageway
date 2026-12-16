@@ -1,6 +1,6 @@
 # Security policy and threat model
 
-This is a 0.1.0 preview. Do not deploy an open unrestricted optimizer. A package is not a managed security perimeter or a CDN. Review deployment limits and trust boundaries before exposing the service.
+This is the 3.1 development line. Do not deploy an open unrestricted optimizer. A package is not a managed security perimeter or a CDN. Review deployment limits and trust boundaries before exposing the service.
 
 ## Reporting
 
@@ -35,3 +35,7 @@ SVG is a strict geometry-only XML dialect, validated with a pinned SAX parser. N
 ## Supply chain and operations
 
 No telemetry. Wrangler metrics are disabled in the local verification commands, but the external CLI has its own policy. Package files exclude local secrets, originals and credentials. Browser bundle scanning rejects Node/Sharp/filesystem/storage SDK leakage. Publication SDKs are optional build-only peers. Production containers are non-root, read-only, cap_drop ALL, no-new-privileges and bounded. Restrict /metrics and /purge at the CDN as defense in depth. Protect the Docker socket, CI provenance permissions and storage token scope. Keep Sharp/libvips and platform runtimes updated, and rerun the negative-input suite after upgrades. This repository's tests do not replace a third-party penetration test.
+
+Processing-cache artifacts in the current development version carry a SHA-256 checksum over their metadata and encoded payload. A failed checksum triggers regeneration; old processing entries are deliberately invalidated. This detects accidental corruption and interrupted artifacts, not malicious writers who can recompute a checksum. Keep source roots and cache directories controlled by the application operator. The local reader resolves containment and uses `O_NOFOLLOW` for the final file; it does not provide an OS sandbox against an adversary concurrently replacing ancestor directories. Do not grant untrusted users filesystem write access to source-root directory structure.
+
+The Node handler rejects an already aborted request before source/codec work, and rechecks cancellation before and after shared source/transform stages. It does not terminate a coalesced codec operation on behalf of one disconnected observer: other authorized observers may still need that result. Existing worker deadlines and bounded admission remain the resource boundary.

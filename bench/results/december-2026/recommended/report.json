@@ -1,0 +1,5708 @@
+{
+  "environment": {
+    "measuredAt": "2026-12-16T18:33:16.437Z",
+    "sourceCommit": "652176c984f78c506dabdf5cf1270ae0c27b4d2a",
+    "harnessDiffSha256": "7ec4638930f290eadd002e1613445a3c12fb0c744e12a404ad2f82a6b8ce86d3",
+    "platform": "darwin",
+    "arch": "arm64",
+    "osRelease": "27.2.0",
+    "cpu": "Apple M4",
+    "logicalCpus": 10,
+    "memoryBytes": 17179869184,
+    "loadAverage": [3.91455078125, 4.57470703125, 4.10009765625],
+    "node": "v26.11.1",
+    "bun": "1.4.4",
+    "versions": {
+      "svelte-imageway": "3.1.11",
+      "vite": "8.3.4",
+      "sharp": "0.35.5",
+      "vite-imagetools": "12.0.1",
+      "@sveltejs/enhanced-img": "1.0.0",
+      "svelte": "5.57.2",
+      "@playwright/test": "1.64.1",
+      "ssim.js": "3.5.0"
+    },
+    "sharp": {
+      "aom": "3.15.1",
+      "archive": "3.8.9",
+      "cairo": "1.18.6",
+      "cgif": "0.5.4",
+      "exif": "0.6.26",
+      "expat": "2.8.5",
+      "ffi": "3.8.0",
+      "fontconfig": "2.18.3",
+      "freetype": "2.14.3",
+      "fribidi": "1.0.17",
+      "glib": "2.90.0",
+      "harfbuzz": "14.5.0",
+      "heif": "1.23.5",
+      "highway": "1.4.0",
+      "imagequant": "2.4.1",
+      "lcms": "2.19.1",
+      "mozjpeg": "0826579",
+      "pango": "1.58.2",
+      "pixman": "0.46.4",
+      "png": "1.6.58",
+      "proxy-libintl": "0.5",
+      "rsvg": "2.63.2",
+      "tiff": "4.7.2",
+      "uhdr": "2.0.2",
+      "vips": "8.18.7",
+      "webp": "1.6.0",
+      "xml2": "2.15.4",
+      "zlib-ng": "2.3.3",
+      "sharp": "0.35.5"
+    },
+    "limits": "Single uncontrolled desktop host; OS filesystem cache is not flushed. Cold means empty tool disk cache, not cold OS/page cache. No simultaneous benchmark suites. No production CDN, Next.js or serverless measurement."
+  },
+  "protocol": "B: six rotated/reversed sequential rounds, fresh Node processes; cold tool cache then disk warm; actual SSR/hydration page with 3 photos. Imageway Picture ordinary imports/defaults incl previews; enhanced:img dynamic ?enhanced imports/defaults; imagetools explicit upstream-guide width/format example (300/500/700, webp/avif/jpg, as=picture). Work/quality differ deliberately. Build wall includes Node startup, client+SSR builds, rendering and emitted-file validation; Node RSS excludes the browser. Actual Chromium selected file/decoded dimensions, warnings, image bytes, all emitted JS/CSS gzip9 and HTML separately. No perceptual equivalence or generalized speed ranking.",
+  "sources": [
+    "https://svelte.dev/docs/kit/images",
+    "https://github.com/JonasKruckenberg/imagetools/blob/main/docs/guide/getting-started.md"
+  ],
+  "rows": [
+    {
+      "round": 0,
+      "engine": "imageway",
+      "cache": "cold",
+      "buildWallMs": 1441.4512920000002,
+      "htmlBytes": 4412,
+      "htmlGzipBytes": 1665,
+      "jsBytes": 54806,
+      "cssBytes": 421,
+      "jsGzipBytes": 21699,
+      "cssGzipBytes": 234,
+      "totalGzipBytes": 21933,
+      "assets": [
+        {
+          "bytes": 13867,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 30088,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 736501,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 32836,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 14428,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 14700,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 43614,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 40480,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19234,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 32878,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 107044,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 77422,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 18078,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 9472,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 88826,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35045,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 612582,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 15798,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 822712,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 72711,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7458,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        }
+      ],
+      "peakRssBytes": 396083200,
+      "browserResult": {
+        "images": [
+          {
+            "src": "http://127.0.0.1:58664/imageway/a42658655b32d7f4504110984edbde1c112ec48a0834d6c2736a96e4f4a9c3bf.webp",
+            "width": 640,
+            "height": 426,
+            "bytes": 77422,
+            "format": "webp",
+            "encodedWidth": 768,
+            "encodedHeight": 512
+          },
+          {
+            "src": "http://127.0.0.1:58664/imageway/ef6555cb5f84e08d959cd343bf29c5d2dc449a5ee974c8a437e92de8f71833e7.webp",
+            "width": 640,
+            "height": 426,
+            "bytes": 107044,
+            "format": "webp",
+            "encodedWidth": 768,
+            "encodedHeight": 512
+          },
+          {
+            "src": "http://127.0.0.1:58664/imageway/f199ec442705e6db1ee15269ea269cccbf87d4153d49313453d0b2223dbc8595.webp",
+            "width": 640,
+            "height": 426,
+            "bytes": 32878,
+            "format": "webp",
+            "encodedWidth": 768,
+            "encodedHeight": 512
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "round": 0,
+      "engine": "imageway",
+      "cache": "warm",
+      "buildWallMs": 407.7158330000002,
+      "htmlBytes": 4412,
+      "htmlGzipBytes": 1665,
+      "jsBytes": 54806,
+      "cssBytes": 421,
+      "jsGzipBytes": 21699,
+      "cssGzipBytes": 234,
+      "totalGzipBytes": 21933,
+      "assets": [
+        {
+          "bytes": 13867,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 30088,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 736501,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 32836,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 14428,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 14700,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 43614,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 40480,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19234,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 32878,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 107044,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 77422,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 18078,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 9472,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 88826,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35045,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 612582,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 15798,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 822712,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 72711,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7458,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        }
+      ],
+      "peakRssBytes": 265043968
+    },
+    {
+      "round": 0,
+      "engine": "enhanced-img",
+      "cache": "cold",
+      "buildWallMs": 886.29675,
+      "htmlBytes": 1890,
+      "htmlGzipBytes": 612,
+      "jsBytes": 38104,
+      "cssBytes": 56,
+      "jsGzipBytes": 14630,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 14706,
+      "assets": [
+        {
+          "bytes": 32839,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 125188,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 58722,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 32306,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 42054,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 17503,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 14929,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 41669,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 59619,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 104444,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 12063,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 24916,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 12674,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 22737,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 92628,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 28123,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 129200,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7144,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        }
+      ],
+      "peakRssBytes": 348438528,
+      "browserResult": {
+        "images": [
+          {
+            "src": "http://127.0.0.1:58677/assets/kodim01-xtDn0JPg.avif",
+            "width": 384,
+            "height": 256,
+            "bytes": 12063,
+            "format": "heif",
+            "encodedWidth": 384,
+            "encodedHeight": 256
+          },
+          {
+            "src": "http://127.0.0.1:58677/assets/kodim13-BXYN30vA.avif",
+            "width": 384,
+            "height": 256,
+            "bytes": 14929,
+            "format": "heif",
+            "encodedWidth": 384,
+            "encodedHeight": 256
+          },
+          {
+            "src": "http://127.0.0.1:58677/assets/kodim15-CWjbm_sd.avif",
+            "width": 384,
+            "height": 256,
+            "bytes": 7144,
+            "format": "heif",
+            "encodedWidth": 384,
+            "encodedHeight": 256
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "round": 0,
+      "engine": "enhanced-img",
+      "cache": "warm",
+      "buildWallMs": 356.40049999999974,
+      "htmlBytes": 1890,
+      "htmlGzipBytes": 612,
+      "jsBytes": 38104,
+      "cssBytes": 56,
+      "jsGzipBytes": 14630,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 14706,
+      "assets": [
+        {
+          "bytes": 32839,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 125188,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 58722,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 32306,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 42054,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 17503,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 14929,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 41669,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 59619,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 104444,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 12063,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 24916,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 12674,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 22737,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 92628,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 28123,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 129200,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7144,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        }
+      ],
+      "peakRssBytes": 244891648
+    },
+    {
+      "round": 0,
+      "engine": "imagetools",
+      "cache": "cold",
+      "buildWallMs": 969.161333,
+      "htmlBytes": 2169,
+      "htmlGzipBytes": 681,
+      "jsBytes": 35096,
+      "cssBytes": 56,
+      "jsGzipBytes": 13666,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 13742,
+      "assets": [
+        {
+          "bytes": 9383,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 20066,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 11706,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 27931,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 26602,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 102116,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 41934,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 87523,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7827,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 76782,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 50713,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 20084,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35143,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 19861,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 20155,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 48480,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 106957,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19984,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 56597,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35190,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 54864,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 5056,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 11832,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 15384,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 8462,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 17368,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 46959,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        }
+      ],
+      "peakRssBytes": 342163456,
+      "browserResult": {
+        "images": [
+          {
+            "src": "http://127.0.0.1:58690/assets/kodim01-TcO8iFpK.webp",
+            "width": 640,
+            "height": 426,
+            "bytes": 76782,
+            "format": "webp",
+            "encodedWidth": 700,
+            "encodedHeight": 467
+          },
+          {
+            "src": "http://127.0.0.1:58690/assets/kodim13-D6qPK8CS.webp",
+            "width": 640,
+            "height": 426,
+            "bytes": 102116,
+            "format": "webp",
+            "encodedWidth": 700,
+            "encodedHeight": 467
+          },
+          {
+            "src": "http://127.0.0.1:58690/assets/kodim15-CYTDHbcm.webp",
+            "width": 640,
+            "height": 426,
+            "bytes": 35190,
+            "format": "webp",
+            "encodedWidth": 700,
+            "encodedHeight": 467
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "round": 0,
+      "engine": "imagetools",
+      "cache": "warm",
+      "buildWallMs": 351.31787499999973,
+      "htmlBytes": 2169,
+      "htmlGzipBytes": 681,
+      "jsBytes": 35096,
+      "cssBytes": 56,
+      "jsGzipBytes": 13666,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 13742,
+      "assets": [
+        {
+          "bytes": 9383,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 20066,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 11706,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 27931,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 26602,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 102116,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 41934,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 87523,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7827,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 76782,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 50713,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 20084,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35143,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 19861,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 20155,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 48480,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 106957,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19984,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 56597,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35190,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 54864,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 5056,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 11832,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 15384,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 8462,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 17368,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 46959,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        }
+      ],
+      "peakRssBytes": 244727808
+    },
+    {
+      "round": 1,
+      "engine": "imageway",
+      "cache": "cold",
+      "buildWallMs": 1468.1473750000005,
+      "htmlBytes": 4412,
+      "htmlGzipBytes": 1665,
+      "jsBytes": 54806,
+      "cssBytes": 421,
+      "jsGzipBytes": 21699,
+      "cssGzipBytes": 234,
+      "totalGzipBytes": 21933,
+      "assets": [
+        {
+          "bytes": 13867,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 30088,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 736501,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 32836,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 14428,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 14700,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 43614,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 40480,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19234,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 32878,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 107044,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 77422,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 18078,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 9472,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 88826,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35045,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 612582,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 15798,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 822712,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 72711,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7458,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        }
+      ],
+      "peakRssBytes": 393445376
+    },
+    {
+      "round": 1,
+      "engine": "imageway",
+      "cache": "warm",
+      "buildWallMs": 408.92891599999984,
+      "htmlBytes": 4412,
+      "htmlGzipBytes": 1665,
+      "jsBytes": 54806,
+      "cssBytes": 421,
+      "jsGzipBytes": 21699,
+      "cssGzipBytes": 234,
+      "totalGzipBytes": 21933,
+      "assets": [
+        {
+          "bytes": 13867,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 30088,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 736501,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 32836,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 14428,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 14700,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 43614,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 40480,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19234,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 32878,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 107044,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 77422,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 18078,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 9472,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 88826,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35045,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 612582,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 15798,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 822712,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 72711,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7458,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        }
+      ],
+      "peakRssBytes": 261668864
+    },
+    {
+      "round": 1,
+      "engine": "imagetools",
+      "cache": "cold",
+      "buildWallMs": 996.5082920000004,
+      "htmlBytes": 2169,
+      "htmlGzipBytes": 681,
+      "jsBytes": 35096,
+      "cssBytes": 56,
+      "jsGzipBytes": 13666,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 13742,
+      "assets": [
+        {
+          "bytes": 9383,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 20066,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 11706,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 27931,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 26602,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 102116,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 41934,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 87523,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7827,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 76782,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 50713,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 20084,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35143,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 19861,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 20155,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 48480,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 106957,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19984,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 56597,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35190,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 54864,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 5056,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 11832,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 15384,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 8462,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 17368,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 46959,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        }
+      ],
+      "peakRssBytes": 342228992
+    },
+    {
+      "round": 1,
+      "engine": "imagetools",
+      "cache": "warm",
+      "buildWallMs": 345.8220000000001,
+      "htmlBytes": 2169,
+      "htmlGzipBytes": 681,
+      "jsBytes": 35096,
+      "cssBytes": 56,
+      "jsGzipBytes": 13666,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 13742,
+      "assets": [
+        {
+          "bytes": 9383,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 20066,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 11706,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 27931,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 26602,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 102116,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 41934,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 87523,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7827,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 76782,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 50713,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 20084,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35143,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 19861,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 20155,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 48480,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 106957,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19984,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 56597,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35190,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 54864,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 5056,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 11832,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 15384,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 8462,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 17368,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 46959,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        }
+      ],
+      "peakRssBytes": 244432896
+    },
+    {
+      "round": 1,
+      "engine": "enhanced-img",
+      "cache": "cold",
+      "buildWallMs": 891.7819159999999,
+      "htmlBytes": 1890,
+      "htmlGzipBytes": 612,
+      "jsBytes": 38104,
+      "cssBytes": 56,
+      "jsGzipBytes": 14630,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 14706,
+      "assets": [
+        {
+          "bytes": 32839,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 125188,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 58722,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 32306,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 42054,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 17503,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 14929,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 41669,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 59619,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 104444,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 12063,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 24916,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 12674,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 22737,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 92628,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 28123,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 129200,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7144,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        }
+      ],
+      "peakRssBytes": 348160000
+    },
+    {
+      "round": 1,
+      "engine": "enhanced-img",
+      "cache": "warm",
+      "buildWallMs": 347.97570799999994,
+      "htmlBytes": 1890,
+      "htmlGzipBytes": 612,
+      "jsBytes": 38104,
+      "cssBytes": 56,
+      "jsGzipBytes": 14630,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 14706,
+      "assets": [
+        {
+          "bytes": 32839,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 125188,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 58722,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 32306,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 42054,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 17503,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 14929,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 41669,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 59619,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 104444,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 12063,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 24916,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 12674,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 22737,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 92628,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 28123,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 129200,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7144,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        }
+      ],
+      "peakRssBytes": 245760000
+    },
+    {
+      "round": 2,
+      "engine": "imagetools",
+      "cache": "cold",
+      "buildWallMs": 992.9742920000008,
+      "htmlBytes": 2169,
+      "htmlGzipBytes": 681,
+      "jsBytes": 35096,
+      "cssBytes": 56,
+      "jsGzipBytes": 13666,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 13742,
+      "assets": [
+        {
+          "bytes": 9383,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 20066,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 11706,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 27931,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 26602,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 102116,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 41934,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 87523,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7827,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 76782,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 50713,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 20084,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35143,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 19861,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 20155,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 48480,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 106957,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19984,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 56597,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35190,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 54864,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 5056,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 11832,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 15384,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 8462,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 17368,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 46959,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        }
+      ],
+      "peakRssBytes": 343588864
+    },
+    {
+      "round": 2,
+      "engine": "imagetools",
+      "cache": "warm",
+      "buildWallMs": 343.06166699999994,
+      "htmlBytes": 2169,
+      "htmlGzipBytes": 681,
+      "jsBytes": 35096,
+      "cssBytes": 56,
+      "jsGzipBytes": 13666,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 13742,
+      "assets": [
+        {
+          "bytes": 9383,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 20066,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 11706,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 27931,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 26602,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 102116,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 41934,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 87523,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7827,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 76782,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 50713,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 20084,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35143,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 19861,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 20155,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 48480,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 106957,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19984,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 56597,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35190,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 54864,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 5056,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 11832,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 15384,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 8462,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 17368,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 46959,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        }
+      ],
+      "peakRssBytes": 242696192
+    },
+    {
+      "round": 2,
+      "engine": "imageway",
+      "cache": "cold",
+      "buildWallMs": 1481.723750000001,
+      "htmlBytes": 4412,
+      "htmlGzipBytes": 1665,
+      "jsBytes": 54806,
+      "cssBytes": 421,
+      "jsGzipBytes": 21699,
+      "cssGzipBytes": 234,
+      "totalGzipBytes": 21933,
+      "assets": [
+        {
+          "bytes": 13867,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 30088,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 736501,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 32836,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 14428,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 14700,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 43614,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 40480,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19234,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 32878,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 107044,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 77422,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 18078,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 9472,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 88826,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35045,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 612582,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 15798,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 822712,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 72711,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7458,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        }
+      ],
+      "peakRssBytes": 396623872
+    },
+    {
+      "round": 2,
+      "engine": "imageway",
+      "cache": "warm",
+      "buildWallMs": 407.5849999999991,
+      "htmlBytes": 4412,
+      "htmlGzipBytes": 1665,
+      "jsBytes": 54806,
+      "cssBytes": 421,
+      "jsGzipBytes": 21699,
+      "cssGzipBytes": 234,
+      "totalGzipBytes": 21933,
+      "assets": [
+        {
+          "bytes": 13867,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 30088,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 736501,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 32836,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 14428,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 14700,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 43614,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 40480,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19234,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 32878,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 107044,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 77422,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 18078,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 9472,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 88826,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35045,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 612582,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 15798,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 822712,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 72711,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7458,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        }
+      ],
+      "peakRssBytes": 267730944
+    },
+    {
+      "round": 2,
+      "engine": "enhanced-img",
+      "cache": "cold",
+      "buildWallMs": 855.149625,
+      "htmlBytes": 1890,
+      "htmlGzipBytes": 612,
+      "jsBytes": 38104,
+      "cssBytes": 56,
+      "jsGzipBytes": 14630,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 14706,
+      "assets": [
+        {
+          "bytes": 32839,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 125188,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 58722,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 32306,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 42054,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 17503,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 14929,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 41669,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 59619,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 104444,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 12063,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 24916,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 12674,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 22737,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 92628,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 28123,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 129200,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7144,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        }
+      ],
+      "peakRssBytes": 356483072
+    },
+    {
+      "round": 2,
+      "engine": "enhanced-img",
+      "cache": "warm",
+      "buildWallMs": 386.8962499999998,
+      "htmlBytes": 1890,
+      "htmlGzipBytes": 612,
+      "jsBytes": 38104,
+      "cssBytes": 56,
+      "jsGzipBytes": 14630,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 14706,
+      "assets": [
+        {
+          "bytes": 32839,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 125188,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 58722,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 32306,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 42054,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 17503,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 14929,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 41669,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 59619,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 104444,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 12063,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 24916,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 12674,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 22737,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 92628,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 28123,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 129200,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7144,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        }
+      ],
+      "peakRssBytes": 244383744
+    },
+    {
+      "round": 3,
+      "engine": "imagetools",
+      "cache": "cold",
+      "buildWallMs": 961.4904580000002,
+      "htmlBytes": 2169,
+      "htmlGzipBytes": 681,
+      "jsBytes": 35096,
+      "cssBytes": 56,
+      "jsGzipBytes": 13666,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 13742,
+      "assets": [
+        {
+          "bytes": 9383,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 20066,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 11706,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 27931,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 26602,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 102116,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 41934,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 87523,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7827,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 76782,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 50713,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 20084,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35143,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 19861,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 20155,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 48480,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 106957,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19984,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 56597,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35190,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 54864,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 5056,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 11832,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 15384,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 8462,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 17368,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 46959,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        }
+      ],
+      "peakRssBytes": 369360896
+    },
+    {
+      "round": 3,
+      "engine": "imagetools",
+      "cache": "warm",
+      "buildWallMs": 347.75933299999997,
+      "htmlBytes": 2169,
+      "htmlGzipBytes": 681,
+      "jsBytes": 35096,
+      "cssBytes": 56,
+      "jsGzipBytes": 13666,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 13742,
+      "assets": [
+        {
+          "bytes": 9383,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 20066,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 11706,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 27931,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 26602,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 102116,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 41934,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 87523,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7827,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 76782,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 50713,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 20084,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35143,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 19861,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 20155,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 48480,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 106957,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19984,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 56597,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35190,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 54864,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 5056,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 11832,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 15384,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 8462,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 17368,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 46959,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        }
+      ],
+      "peakRssBytes": 243105792
+    },
+    {
+      "round": 3,
+      "engine": "enhanced-img",
+      "cache": "cold",
+      "buildWallMs": 906.894957999999,
+      "htmlBytes": 1890,
+      "htmlGzipBytes": 612,
+      "jsBytes": 38104,
+      "cssBytes": 56,
+      "jsGzipBytes": 14630,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 14706,
+      "assets": [
+        {
+          "bytes": 32839,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 125188,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 58722,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 32306,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 42054,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 17503,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 14929,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 41669,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 59619,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 104444,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 12063,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 24916,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 12674,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 22737,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 92628,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 28123,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 129200,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7144,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        }
+      ],
+      "peakRssBytes": 351240192
+    },
+    {
+      "round": 3,
+      "engine": "enhanced-img",
+      "cache": "warm",
+      "buildWallMs": 359.674583,
+      "htmlBytes": 1890,
+      "htmlGzipBytes": 612,
+      "jsBytes": 38104,
+      "cssBytes": 56,
+      "jsGzipBytes": 14630,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 14706,
+      "assets": [
+        {
+          "bytes": 32839,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 125188,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 58722,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 32306,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 42054,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 17503,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 14929,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 41669,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 59619,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 104444,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 12063,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 24916,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 12674,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 22737,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 92628,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 28123,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 129200,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7144,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        }
+      ],
+      "peakRssBytes": 243564544
+    },
+    {
+      "round": 3,
+      "engine": "imageway",
+      "cache": "cold",
+      "buildWallMs": 1445.100957999999,
+      "htmlBytes": 4412,
+      "htmlGzipBytes": 1665,
+      "jsBytes": 54806,
+      "cssBytes": 421,
+      "jsGzipBytes": 21699,
+      "cssGzipBytes": 234,
+      "totalGzipBytes": 21933,
+      "assets": [
+        {
+          "bytes": 13867,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 30088,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 736501,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 32836,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 14428,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 14700,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 43614,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 40480,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19234,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 32878,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 107044,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 77422,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 18078,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 9472,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 88826,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35045,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 612582,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 15798,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 822712,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 72711,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7458,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        }
+      ],
+      "peakRssBytes": 381698048
+    },
+    {
+      "round": 3,
+      "engine": "imageway",
+      "cache": "warm",
+      "buildWallMs": 406.6878749999996,
+      "htmlBytes": 4412,
+      "htmlGzipBytes": 1665,
+      "jsBytes": 54806,
+      "cssBytes": 421,
+      "jsGzipBytes": 21699,
+      "cssGzipBytes": 234,
+      "totalGzipBytes": 21933,
+      "assets": [
+        {
+          "bytes": 13867,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 30088,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 736501,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 32836,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 14428,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 14700,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 43614,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 40480,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19234,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 32878,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 107044,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 77422,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 18078,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 9472,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 88826,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35045,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 612582,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 15798,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 822712,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 72711,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7458,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        }
+      ],
+      "peakRssBytes": 262012928
+    },
+    {
+      "round": 4,
+      "engine": "enhanced-img",
+      "cache": "cold",
+      "buildWallMs": 884.9862499999981,
+      "htmlBytes": 1890,
+      "htmlGzipBytes": 612,
+      "jsBytes": 38104,
+      "cssBytes": 56,
+      "jsGzipBytes": 14630,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 14706,
+      "assets": [
+        {
+          "bytes": 32839,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 125188,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 58722,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 32306,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 42054,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 17503,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 14929,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 41669,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 59619,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 104444,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 12063,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 24916,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 12674,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 22737,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 92628,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 28123,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 129200,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7144,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        }
+      ],
+      "peakRssBytes": 345866240
+    },
+    {
+      "round": 4,
+      "engine": "enhanced-img",
+      "cache": "warm",
+      "buildWallMs": 354.4291660000017,
+      "htmlBytes": 1890,
+      "htmlGzipBytes": 612,
+      "jsBytes": 38104,
+      "cssBytes": 56,
+      "jsGzipBytes": 14630,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 14706,
+      "assets": [
+        {
+          "bytes": 32839,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 125188,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 58722,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 32306,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 42054,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 17503,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 14929,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 41669,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 59619,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 104444,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 12063,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 24916,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 12674,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 22737,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 92628,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 28123,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 129200,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7144,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        }
+      ],
+      "peakRssBytes": 246628352
+    },
+    {
+      "round": 4,
+      "engine": "imagetools",
+      "cache": "cold",
+      "buildWallMs": 1030.6305410000023,
+      "htmlBytes": 2169,
+      "htmlGzipBytes": 681,
+      "jsBytes": 35096,
+      "cssBytes": 56,
+      "jsGzipBytes": 13666,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 13742,
+      "assets": [
+        {
+          "bytes": 9383,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 20066,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 11706,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 27931,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 26602,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 102116,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 41934,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 87523,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7827,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 76782,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 50713,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 20084,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35143,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 19861,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 20155,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 48480,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 106957,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19984,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 56597,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35190,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 54864,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 5056,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 11832,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 15384,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 8462,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 17368,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 46959,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        }
+      ],
+      "peakRssBytes": 338067456
+    },
+    {
+      "round": 4,
+      "engine": "imagetools",
+      "cache": "warm",
+      "buildWallMs": 344.04633300000205,
+      "htmlBytes": 2169,
+      "htmlGzipBytes": 681,
+      "jsBytes": 35096,
+      "cssBytes": 56,
+      "jsGzipBytes": 13666,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 13742,
+      "assets": [
+        {
+          "bytes": 9383,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 20066,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 11706,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 27931,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 26602,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 102116,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 41934,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 87523,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7827,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 76782,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 50713,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 20084,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35143,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 19861,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 20155,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 48480,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 106957,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19984,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 56597,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35190,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 54864,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 5056,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 11832,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 15384,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 8462,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 17368,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 46959,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        }
+      ],
+      "peakRssBytes": 244350976
+    },
+    {
+      "round": 4,
+      "engine": "imageway",
+      "cache": "cold",
+      "buildWallMs": 1441.6040409999987,
+      "htmlBytes": 4412,
+      "htmlGzipBytes": 1665,
+      "jsBytes": 54806,
+      "cssBytes": 421,
+      "jsGzipBytes": 21699,
+      "cssGzipBytes": 234,
+      "totalGzipBytes": 21933,
+      "assets": [
+        {
+          "bytes": 13867,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 30088,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 736501,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 32836,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 14428,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 14700,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 43614,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 40480,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19234,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 32878,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 107044,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 77422,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 18078,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 9472,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 88826,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35045,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 612582,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 15798,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 822712,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 72711,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7458,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        }
+      ],
+      "peakRssBytes": 400015360
+    },
+    {
+      "round": 4,
+      "engine": "imageway",
+      "cache": "warm",
+      "buildWallMs": 411.0825420000001,
+      "htmlBytes": 4412,
+      "htmlGzipBytes": 1665,
+      "jsBytes": 54806,
+      "cssBytes": 421,
+      "jsGzipBytes": 21699,
+      "cssGzipBytes": 234,
+      "totalGzipBytes": 21933,
+      "assets": [
+        {
+          "bytes": 13867,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 30088,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 736501,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 32836,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 14428,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 14700,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 43614,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 40480,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19234,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 32878,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 107044,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 77422,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 18078,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 9472,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 88826,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35045,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 612582,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 15798,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 822712,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 72711,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7458,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        }
+      ],
+      "peakRssBytes": 264454144
+    },
+    {
+      "round": 5,
+      "engine": "enhanced-img",
+      "cache": "cold",
+      "buildWallMs": 901.8679169999996,
+      "htmlBytes": 1890,
+      "htmlGzipBytes": 612,
+      "jsBytes": 38104,
+      "cssBytes": 56,
+      "jsGzipBytes": 14630,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 14706,
+      "assets": [
+        {
+          "bytes": 32839,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 125188,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 58722,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 32306,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 42054,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 17503,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 14929,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 41669,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 59619,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 104444,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 12063,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 24916,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 12674,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 22737,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 92628,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 28123,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 129200,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7144,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        }
+      ],
+      "peakRssBytes": 346947584
+    },
+    {
+      "round": 5,
+      "engine": "enhanced-img",
+      "cache": "warm",
+      "buildWallMs": 352.7985410000001,
+      "htmlBytes": 1890,
+      "htmlGzipBytes": 612,
+      "jsBytes": 38104,
+      "cssBytes": 56,
+      "jsGzipBytes": 14630,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 14706,
+      "assets": [
+        {
+          "bytes": 32839,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 125188,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 58722,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 32306,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 42054,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 17503,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 14929,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 41669,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 59619,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 104444,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 12063,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        },
+        {
+          "bytes": 24916,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 12674,
+          "width": 384,
+          "height": 256,
+          "format": "webp"
+        },
+        {
+          "bytes": 22737,
+          "width": 768,
+          "height": 512,
+          "format": "heif"
+        },
+        {
+          "bytes": 92628,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 28123,
+          "width": 384,
+          "height": 256,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 129200,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7144,
+          "width": 384,
+          "height": 256,
+          "format": "heif"
+        }
+      ],
+      "peakRssBytes": 243089408
+    },
+    {
+      "round": 5,
+      "engine": "imageway",
+      "cache": "cold",
+      "buildWallMs": 1478.7247910000006,
+      "htmlBytes": 4412,
+      "htmlGzipBytes": 1665,
+      "jsBytes": 54806,
+      "cssBytes": 421,
+      "jsGzipBytes": 21699,
+      "cssGzipBytes": 234,
+      "totalGzipBytes": 21933,
+      "assets": [
+        {
+          "bytes": 13867,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 30088,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 736501,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 32836,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 14428,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 14700,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 43614,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 40480,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19234,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 32878,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 107044,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 77422,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 18078,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 9472,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 88826,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35045,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 612582,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 15798,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 822712,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 72711,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7458,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        }
+      ],
+      "peakRssBytes": 371556352
+    },
+    {
+      "round": 5,
+      "engine": "imageway",
+      "cache": "warm",
+      "buildWallMs": 404.82904100000087,
+      "htmlBytes": 4412,
+      "htmlGzipBytes": 1665,
+      "jsBytes": 54806,
+      "cssBytes": 421,
+      "jsGzipBytes": 21699,
+      "cssGzipBytes": 234,
+      "totalGzipBytes": 21933,
+      "assets": [
+        {
+          "bytes": 13867,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 30088,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 736501,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 32836,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 14428,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 14700,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 43614,
+          "width": 480,
+          "height": 320,
+          "format": "webp"
+        },
+        {
+          "bytes": 40480,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19234,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        {
+          "bytes": 32878,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 107044,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 77422,
+          "width": 768,
+          "height": 512,
+          "format": "webp"
+        },
+        {
+          "bytes": 18078,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 9472,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 88826,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35045,
+          "width": 480,
+          "height": 320,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 612582,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 15798,
+          "width": 320,
+          "height": 213,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 822712,
+          "width": 768,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "bytes": 72711,
+          "width": 768,
+          "height": 512,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7458,
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        }
+      ],
+      "peakRssBytes": 262832128
+    },
+    {
+      "round": 5,
+      "engine": "imagetools",
+      "cache": "cold",
+      "buildWallMs": 1009.4782080000004,
+      "htmlBytes": 2169,
+      "htmlGzipBytes": 681,
+      "jsBytes": 35096,
+      "cssBytes": 56,
+      "jsGzipBytes": 13666,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 13742,
+      "assets": [
+        {
+          "bytes": 9383,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 20066,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 11706,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 27931,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 26602,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 102116,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 41934,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 87523,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7827,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 76782,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 50713,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 20084,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35143,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 19861,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 20155,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 48480,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 106957,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19984,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 56597,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35190,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 54864,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 5056,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 11832,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 15384,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 8462,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 17368,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 46959,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        }
+      ],
+      "peakRssBytes": 346292224
+    },
+    {
+      "round": 5,
+      "engine": "imagetools",
+      "cache": "warm",
+      "buildWallMs": 343.2353340000009,
+      "htmlBytes": 2169,
+      "htmlGzipBytes": 681,
+      "jsBytes": 35096,
+      "cssBytes": 56,
+      "jsGzipBytes": 13666,
+      "cssGzipBytes": 76,
+      "totalGzipBytes": 13742,
+      "assets": [
+        {
+          "bytes": 9383,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 20066,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 11706,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 27931,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 26602,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 102116,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 41934,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 87523,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 7827,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 76782,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 50713,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 20084,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35143,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 19861,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 20155,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 48480,
+          "width": 700,
+          "height": 467,
+          "format": "heif"
+        },
+        {
+          "bytes": 106957,
+          "width": 700,
+          "height": 467,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 19984,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 56597,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 35190,
+          "width": 700,
+          "height": 467,
+          "format": "webp"
+        },
+        {
+          "bytes": 54864,
+          "width": 500,
+          "height": 333,
+          "format": "webp"
+        },
+        {
+          "bytes": 5056,
+          "width": 300,
+          "height": 200,
+          "format": "heif"
+        },
+        {
+          "bytes": 11832,
+          "width": 500,
+          "height": 333,
+          "format": "heif"
+        },
+        {
+          "bytes": 15384,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 8462,
+          "width": 300,
+          "height": 200,
+          "format": "webp"
+        },
+        {
+          "bytes": 17368,
+          "width": 300,
+          "height": 200,
+          "format": "jpeg"
+        },
+        {
+          "bytes": 46959,
+          "width": 500,
+          "height": 333,
+          "format": "jpeg"
+        }
+      ],
+      "peakRssBytes": 245153792
+    }
+  ],
+  "summary": [
+    {
+      "engine": "imageway",
+      "cache": "cold",
+      "buildWallMs": {
+        "n": 6,
+        "median": 1456.6241664999998,
+        "q1": 1442.4782702499988,
+        "q3": 1476.0804370000005,
+        "min": 1441.4512920000002,
+        "max": 1481.723750000001
+      },
+      "peakRssBytes": {
+        "n": 6,
+        "median": 394764288,
+        "q1": 384634880,
+        "q3": 396488704,
+        "min": 371556352,
+        "max": 400015360
+      },
+      "jsCssGzip": {
+        "n": 6,
+        "median": 21933,
+        "q1": 21933,
+        "q3": 21933,
+        "min": 21933,
+        "max": 21933
+      },
+      "htmlGzip": {
+        "n": 6,
+        "median": 1665,
+        "q1": 1665,
+        "q3": 1665,
+        "min": 1665,
+        "max": 1665
+      }
+    },
+    {
+      "engine": "imageway",
+      "cache": "warm",
+      "buildWallMs": {
+        "n": 6,
+        "median": 407.65041649999966,
+        "q1": 406.9121562499995,
+        "q3": 408.62564524999993,
+        "min": 404.82904100000087,
+        "max": 411.0825420000001
+      },
+      "peakRssBytes": {
+        "n": 6,
+        "median": 263643136,
+        "q1": 262217728,
+        "q3": 264896512,
+        "min": 261668864,
+        "max": 267730944
+      },
+      "jsCssGzip": {
+        "n": 6,
+        "median": 21933,
+        "q1": 21933,
+        "q3": 21933,
+        "min": 21933,
+        "max": 21933
+      },
+      "htmlGzip": {
+        "n": 6,
+        "median": 1665,
+        "q1": 1665,
+        "q3": 1665,
+        "min": 1665,
+        "max": 1665
+      }
+    },
+    {
+      "engine": "enhanced-img",
+      "cache": "cold",
+      "buildWallMs": {
+        "n": 6,
+        "median": 889.0393329999999,
+        "q1": 885.3138749999986,
+        "q3": 899.3464167499997,
+        "min": 855.149625,
+        "max": 906.894957999999
+      },
+      "peakRssBytes": {
+        "n": 6,
+        "median": 348299264,
+        "q1": 347250688,
+        "q3": 350539776,
+        "min": 345866240,
+        "max": 356483072
+      },
+      "jsCssGzip": {
+        "n": 6,
+        "median": 14706,
+        "q1": 14706,
+        "q3": 14706,
+        "min": 14706,
+        "max": 14706
+      },
+      "htmlGzip": {
+        "n": 6,
+        "median": 612,
+        "q1": 612,
+        "q3": 612,
+        "min": 612,
+        "max": 612
+      }
+    },
+    {
+      "engine": "enhanced-img",
+      "cache": "warm",
+      "buildWallMs": {
+        "n": 6,
+        "median": 355.4148330000007,
+        "q1": 353.2061972500005,
+        "q3": 358.8560622499999,
+        "min": 347.97570799999994,
+        "max": 386.8962499999998
+      },
+      "peakRssBytes": {
+        "n": 6,
+        "median": 244637696,
+        "q1": 243769344,
+        "q3": 245542912,
+        "min": 243089408,
+        "max": 246628352
+      },
+      "jsCssGzip": {
+        "n": 6,
+        "median": 14706,
+        "q1": 14706,
+        "q3": 14706,
+        "min": 14706,
+        "max": 14706
+      },
+      "htmlGzip": {
+        "n": 6,
+        "median": 612,
+        "q1": 612,
+        "q3": 612,
+        "min": 612,
+        "max": 612
+      }
+    },
+    {
+      "engine": "imagetools",
+      "cache": "cold",
+      "buildWallMs": {
+        "n": 6,
+        "median": 994.7412920000006,
+        "q1": 975.1145727500002,
+        "q3": 1006.2357290000004,
+        "min": 961.4904580000002,
+        "max": 1030.6305410000023
+      },
+      "peakRssBytes": {
+        "n": 6,
+        "median": 342908928,
+        "q1": 342179840,
+        "q3": 345616384,
+        "min": 338067456,
+        "max": 369360896
+      },
+      "jsCssGzip": {
+        "n": 6,
+        "median": 13742,
+        "q1": 13742,
+        "q3": 13742,
+        "min": 13742,
+        "max": 13742
+      },
+      "htmlGzip": {
+        "n": 6,
+        "median": 681,
+        "q1": 681,
+        "q3": 681,
+        "min": 681,
+        "max": 681
+      }
+    },
+    {
+      "engine": "imagetools",
+      "cache": "warm",
+      "buildWallMs": {
+        "n": 6,
+        "median": 344.9341665000011,
+        "q1": 343.43808375000117,
+        "q3": 347.27499975,
+        "min": 343.06166699999994,
+        "max": 351.31787499999973
+      },
+      "peakRssBytes": {
+        "n": 6,
+        "median": 244391936,
+        "q1": 243417088,
+        "q3": 244654080,
+        "min": 242696192,
+        "max": 245153792
+      },
+      "jsCssGzip": {
+        "n": 6,
+        "median": 13742,
+        "q1": 13742,
+        "q3": 13742,
+        "min": 13742,
+        "max": 13742
+      },
+      "htmlGzip": {
+        "n": 6,
+        "median": 681,
+        "q1": 681,
+        "q3": 681,
+        "min": 681,
+        "max": 681
+      }
+    }
+  ],
+  "complete": true
+}

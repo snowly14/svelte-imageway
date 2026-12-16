@@ -7,22 +7,41 @@ import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 
 const [packageRoot, root] = process.argv.slice(2) as [string, string];
-const { imageway } = (await import(
-  pathToFileURL(join(packageRoot, 'dist/vite/index.js')).href
-)) as typeof import('../../packages/svelte-imageway/dist/vite/index.js');
+const engine = process.env.IMAGEWAY_CLIENT_ENGINE ?? 'imageway';
+if (!['imageway', 'imagetools', 'enhanced-img'].includes(engine))
+  throw Error('Invalid client engine.');
 const alias = [
   { find: /^svelte-imageway$/, replacement: join(packageRoot, 'dist/index.js') },
   { find: /^svelte-imageway\/core$/, replacement: join(packageRoot, 'dist/core/index.js') },
 ];
+const placeholder = process.env.IMAGEWAY_CLIENT_PLACEHOLDER ?? 'none';
+if (!['none', 'color', 'lqip', 'thumbhash', 'blurhash'].includes(placeholder))
+  throw Error('Invalid placeholder strategy.');
 const options = {
-  config: { widths: [288, 384, 480], formats: ['webp'] as const, placeholder: 'none' as const },
+  config: {
+    widths: [288, 384, 480],
+    formats: ['webp'] as const,
+    placeholder: placeholder as 'none' | 'color' | 'lqip' | 'thumbhash' | 'blurhash',
+  },
 };
+async function plugins() {
+  if (engine === 'imageway') {
+    const { imageway } = await import(pathToFileURL(join(packageRoot, 'dist/vite/index.js')).href);
+    return [imageway(process.env.IMAGEWAY_CLIENT_DEFAULTS === 'true' ? {} : options)];
+  }
+  if (engine === 'enhanced-img') return (await import('@sveltejs/enhanced-img')).enhancedImages();
+  return [
+    (await import('vite-imagetools')).imagetools({
+      cache: { dir: join(root, 'node_modules/.cache/imagetools') },
+    }),
+  ];
+}
 await build({
   root,
   configFile: false,
   logLevel: 'silent',
   resolve: { alias },
-  plugins: [imageway(options), svelte()],
+  plugins: [...(await plugins()), svelte()],
   build: { outDir: 'dist', assetsInlineLimit: 0, minify: true },
 });
 await build({
@@ -30,7 +49,7 @@ await build({
   configFile: false,
   logLevel: 'silent',
   resolve: { alias },
-  plugins: [imageway(options), svelte()],
+  plugins: [...(await plugins()), svelte()],
   ssr: { noExternal: ['svelte-imageway'] },
   build: { outDir: 'ssr', ssr: 'ssr.js', assetsInlineLimit: 0 },
 });
@@ -56,7 +75,7 @@ async function walk(directory: string) {
     if (entry.isDirectory()) await walk(file);
     else {
       const bytes = await readFile(file);
-      if (/\.(webp|png|jpeg|avif)$/.test(file))
+      if (/\.(webp|png|jpe?g|avif)$/.test(file))
         assets.push({
           bytes: bytes.length,
           sha256: createHash('sha256').update(bytes).digest('hex'),
@@ -78,6 +97,8 @@ if (/WebAssembly|blurhash\.wasm|worker_threads|node:fs/.test(text))
   throw Error('Server code entered client bundle.');
 console.log(
   JSON.stringify({
+    htmlBytes: (await readFile(join(root, 'dist/index.html'))).length,
+    htmlGzipBytes: gzipSync(await readFile(join(root, 'dist/index.html')), { level: 9 }).length,
     jsBytes,
     cssBytes,
     jsGzipBytes,

@@ -68,6 +68,9 @@ export function createImageService(options: ImageHandlerOptions = {}) {
       );
     active++;
     try {
+      const checkAborted = () =>
+        invariant(!request.signal.aborted, 'ABORTED', 'Image request was cancelled.', 499);
+      checkAborted();
       invariant(
         request.method === 'GET' || request.method === 'HEAD',
         'METHOD',
@@ -104,6 +107,7 @@ export function createImageService(options: ImageHandlerOptions = {}) {
         );
         r = await verifyRequest(r, keys, { config });
       }
+      checkAborted();
       const saveData = request.headers.get('save-data') === 'on';
       const sourceIdentity = hash(r.url ?? `${options.sourceRoot ?? ''}:${r.key}`);
       const input = await flight.run(sourceIdentity, async () => {
@@ -141,7 +145,9 @@ export function createImageService(options: ImageHandlerOptions = {}) {
         'Output format is disabled by configuration.',
         415,
       );
+      checkAborted();
       const result = await input.process(r, format, saveData ? 65 : undefined, false);
+      checkAborted();
       const hit = result.cacheHit;
       if (hit) metrics.hits++;
       const outputDigest = hash(result.data);

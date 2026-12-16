@@ -888,3 +888,54 @@ it.each(['cold', 'memory', 'disk'] as const)(
     expect(next.width).toBe(64);
   },
 );
+
+it.each(['payload', 'header', 'truncated'] as const)(
+  'recomputes a disk artifact with %s corruption',
+  async (mode) => {
+    const { readFile, readdir } = await import('node:fs/promises');
+    const { ImageProcessor } = await import('../packages/svelte-imageway/dist/node/processor.js');
+    const path = join(directory, 'payload-corruption-' + mode);
+    const input = await sharp({
+      create: { width: 64, height: 32, channels: 3, background: 'blue' },
+    })
+      .png()
+      .toBuffer();
+    const request = { key: 'corruption', w: 320 };
+    const original = await new ImageProcessor({ directory: path }).process(
+      input,
+      request,
+      'webp',
+      undefined,
+      false,
+    );
+    const files = await readdir(path);
+    expect(files).toHaveLength(1);
+    const artifact = join(path, files[0]!);
+    const bytes = await readFile(artifact);
+    if (mode === 'payload') {
+      const offset = bytes.readUInt32BE(0) + 4;
+      bytes[offset] = bytes[offset]! ^ 255;
+    } else if (mode === 'header') bytes[4] = bytes[4]! ^ 255;
+    await writeFile(artifact, mode === 'truncated' ? bytes.subarray(0, bytes.length - 7) : bytes);
+    const restarted = new ImageProcessor({ directory: path });
+    const result = await restarted.process(input, request, 'webp', undefined, false);
+    expect(result.cacheHit).toBe(false);
+    expect(result.data).toEqual(original.data);
+    expect(restarted.metrics.transforms).toBe(1);
+  },
+);
+
+it('ignores interrupted disk writes and preserves the last complete artifact', async () => {
+  const { readdir, readFile } = await import('node:fs/promises');
+  const path = join(directory, 'interrupted-write');
+  const cache = new DiskCache(path);
+  await cache.set('key', Buffer.from('complete'));
+  const [name] = await readdir(path);
+  await writeFile(join(path, name + '.interrupted.tmp'), Buffer.from('partial'));
+  expect(await cache.get('key')).toEqual(Buffer.from('complete'));
+  expect(await readFile(join(path, name!))).toEqual(Buffer.from('complete'));
+  await Promise.all(Array.from({ length: 10 }, (_, i) => cache.set('key', Buffer.alloc(1024, i))));
+  const result = await cache.get('key');
+  expect(result).toHaveLength(1024);
+  expect(result!.every((byte) => byte === result![0])).toBe(true);
+});

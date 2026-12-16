@@ -1,0 +1,13 @@
+# ADR 45: Verify processing artifacts and avoid redundant build retention
+
+Date: 2026-12-16. Status: accepted, subject to the final validation gates.
+
+A reproduced regression flips one payload byte on disk. A fresh processor returns the modified bytes with `cacheHit=true`; the previous metadata-only envelope cannot detect this. Add a 32-byte SHA-256 trailer covering the entire metadata and encoded payload. Reject missing/incorrect trailers and recompute. Pack header, payload and trailer into one owned allocation, rather than concatenating intermediate length buffers. This is corruption detection, not authentication against a trusted-directory writer. Processing fingerprints change normally; do not extend the historical cache equivalence map. One full rebuild is intentional.
+
+The private Vite processor no longer retains another encoded-buffer copy for every completed variant by default. Vite already memoizes loaded modules, SingleFlight coalesces concurrent work, and the atomic disk cache remains the completed-artifact cache. Preserve explicit internal memory budgets and the public/runtime processor defaults. No widths, formats, previews, validation or concurrency limits change.
+
+Reuse the Sharp instance inspected for metadata and coalesce concurrent lazy backend imports; reset the import promise after failure so retry remains possible. All byte-multiset controls remain mandatory. The larger metadata-sharing prototype was rejected after worse cold timing/RSS, despite passing EXIF/animation/policy tests; source complexity was removed and its raw report retained. Initial source invalidation by substitution accidentally reused another cached photo, so the corrected protocol changes one pixel and re-encodes exactly one source. Preserve both periods with that distinction.
+
+Seven pairs versus the original processing baseline measured cold 372.43→376.62 ms and 264.77→263.62 MiB, warm 83.64→84.16 ms and 218.73→216.48 MiB, changed-source 121.77→122.09 ms and 251.19→249.59 MiB. A separate period against the already integrity-protected baseline measured cold 370.58→370.91 ms, warm 85.69→83.62 ms and changed-source 121.28→121.46 ms; RSS 263.28→263.00, 218.22→216.80 and 250.69→249.00 MiB. These are small local differences with overlapping ranges, not evidence of general build leadership. Preserve the corruption fix even if its verification cost offsets the allocation saving.
+
+Node requests already cancelled before handling are rejected with no-store 499 before source/codec work, and cancellation is rechecked at shared stage boundaries. One observer does not terminate a coalesced transform needed by another observer; bounded native deadlines still apply. The public option surface is unchanged.

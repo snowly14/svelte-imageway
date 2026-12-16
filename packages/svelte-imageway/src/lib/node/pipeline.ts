@@ -5,14 +5,16 @@ import { ImagewayError, invariant } from '../core/errors.js';
 import type { ImageConfig, NormalizedRequest, OutputFormat } from '../core/types.js';
 
 let factory: typeof Sharp | undefined;
+let loading: Promise<typeof Sharp> | undefined;
 const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 export type InputFormat = 'jpeg' | 'png' | 'gif' | 'webp' | 'heif' | 'tiff' | 'jxl' | 'svg';
 /** Load Sharp only on a Node/build transformation path. */
 export async function loadSharp(input?: InputFormat): Promise<typeof Sharp> {
   if (!factory) {
     try {
-      factory = (await import('sharp')).default;
+      factory = await (loading ??= import('sharp').then((module) => module.default));
     } catch {
+      loading = undefined;
       throw new ImagewayError(
         'SHARP_MISSING',
         'Install sharp with bun add sharp, or configure a native/remote image provider for this runtime.',
@@ -97,7 +99,8 @@ export async function transform(
       failOn: 'warning' as const,
       animated: request.animation === 'preserve',
     };
-    const metadata = await sharp(data, options).metadata();
+    const input = sharp(data, options);
+    const metadata = await input.metadata();
     const frames = metadata.pages ?? 1;
     invariant(
       (metadata.width ?? 0) * (metadata.pageHeight ?? metadata.height ?? 0) * frames <=
@@ -125,7 +128,7 @@ export async function transform(
       attention: 'attention',
       entropy: 'entropy',
     }[request.position];
-    let image = sharp(data, options).autoOrient();
+    let image = input.autoOrient();
     if (request.rotate) image = image.rotate(request.rotate);
     if (request.flip === 'horizontal' || request.flip === 'both') image = image.flop();
     if (request.flip === 'vertical' || request.flip === 'both') image = image.flip();

@@ -1,0 +1,692 @@
+[
+  {
+    "fixture": "kodim01.png",
+    "mode": "imageway-image",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 1372,
+      "q1": 1358,
+      "q3": 1398,
+      "min": 1208,
+      "max": 1464
+    },
+    "imageBytes": 77422,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 97433,
+      "q1": 97433,
+      "q3": 97433,
+      "min": 97433,
+      "max": 97433
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim01.png",
+    "mode": "imageway-image",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 52,
+      "q1": 46,
+      "q3": 54,
+      "min": 40,
+      "max": 60
+    },
+    "imageBytes": 77422,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim01.png",
+    "mode": "imageway-picture",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 1336,
+      "q1": 1286,
+      "q3": 1378,
+      "min": 1172,
+      "max": 1396
+    },
+    "imageBytes": 77422,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 99242,
+      "q1": 99242,
+      "q3": 99242,
+      "min": 99242,
+      "max": 99242
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim01.png",
+    "mode": "imageway-picture",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 48,
+      "q1": 48,
+      "q3": 50,
+      "min": 48,
+      "max": 64
+    },
+    "imageBytes": 77422,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim01.png",
+    "mode": "native-responsive",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 1032,
+      "q1": 1032,
+      "q3": 1058,
+      "min": 940,
+      "max": 1076
+    },
+    "imageBytes": 77422,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 89145,
+      "q1": 89145,
+      "q3": 89145,
+      "min": 89145,
+      "max": 89145
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim01.png",
+    "mode": "native-responsive",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 40,
+      "q1": 36,
+      "q3": 54,
+      "min": 36,
+      "max": 56
+    },
+    "imageBytes": 77422,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim01.png",
+    "mode": "native-original",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 4384,
+      "q1": 4368,
+      "q3": 4438,
+      "min": 4328,
+      "max": 4580
+    },
+    "imageBytes": 736501,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 747812,
+      "q1": 747812,
+      "q3": 747812,
+      "min": 747812,
+      "max": 747812
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim01.png",
+    "mode": "native-original",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 40,
+      "q1": 40,
+      "q3": 46,
+      "min": 32,
+      "max": 216
+    },
+    "imageBytes": 736501,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim01.png",
+    "mode": "enhanced-img",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 1072,
+      "q1": 1062,
+      "q3": 1092,
+      "min": 1044,
+      "max": 1232
+    },
+    "imageBytes": 77422,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 93189,
+      "q1": 93189,
+      "q3": 93189,
+      "min": 93189,
+      "max": 93189
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim01.png",
+    "mode": "enhanced-img",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 56,
+      "q1": 42,
+      "q3": 286,
+      "min": 36,
+      "max": 616
+    },
+    "imageBytes": 77422,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim13.png",
+    "mode": "imageway-image",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 1476,
+      "q1": 1446,
+      "q3": 1494,
+      "min": 1412,
+      "max": 1888
+    },
+    "imageBytes": 107044,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 127049,
+      "q1": 127049,
+      "q3": 127049,
+      "min": 127049,
+      "max": 127049
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim13.png",
+    "mode": "imageway-image",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 60,
+      "q1": 50,
+      "q3": 74,
+      "min": 44,
+      "max": 516
+    },
+    "imageBytes": 107044,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim13.png",
+    "mode": "imageway-picture",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 1456,
+      "q1": 1378,
+      "q3": 1470,
+      "min": 1280,
+      "max": 1544
+    },
+    "imageBytes": 107044,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 128856,
+      "q1": 128856,
+      "q3": 128856,
+      "min": 128856,
+      "max": 128856
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim13.png",
+    "mode": "imageway-picture",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 52,
+      "q1": 44,
+      "q3": 60,
+      "min": 36,
+      "max": 72
+    },
+    "imageBytes": 107044,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim13.png",
+    "mode": "native-responsive",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 1264,
+      "q1": 1248,
+      "q3": 1284,
+      "min": 1152,
+      "max": 1288
+    },
+    "imageBytes": 107044,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 118766,
+      "q1": 118766,
+      "q3": 118766,
+      "min": 118766,
+      "max": 118766
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim13.png",
+    "mode": "native-responsive",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 48,
+      "q1": 46,
+      "q3": 56,
+      "min": 40,
+      "max": 68
+    },
+    "imageBytes": 107044,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim13.png",
+    "mode": "native-original",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 4836,
+      "q1": 4816,
+      "q3": 4872,
+      "min": 4748,
+      "max": 4956
+    },
+    "imageBytes": 822712,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 834022,
+      "q1": 834022,
+      "q3": 834022,
+      "min": 834022,
+      "max": 834022
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim13.png",
+    "mode": "native-original",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 44,
+      "q1": 40,
+      "q3": 148,
+      "min": 32,
+      "max": 428
+    },
+    "imageBytes": 822712,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim13.png",
+    "mode": "enhanced-img",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 1276,
+      "q1": 1238,
+      "q3": 1290,
+      "min": 1216,
+      "max": 1392
+    },
+    "imageBytes": 107044,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 122812,
+      "q1": 122812,
+      "q3": 122812,
+      "min": 122812,
+      "max": 122812
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim13.png",
+    "mode": "enhanced-img",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 52,
+      "q1": 44,
+      "q3": 56,
+      "min": 40,
+      "max": 60
+    },
+    "imageBytes": 107044,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim23.png",
+    "mode": "imageway-image",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 848,
+      "q1": 840,
+      "q3": 1004,
+      "min": 772,
+      "max": 1176
+    },
+    "imageBytes": 23544,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 43550,
+      "q1": 43550,
+      "q3": 43550,
+      "min": 43550,
+      "max": 43550
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim23.png",
+    "mode": "imageway-image",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 40,
+      "q1": 40,
+      "q3": 42,
+      "min": 36,
+      "max": 2532
+    },
+    "imageBytes": 23544,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim23.png",
+    "mode": "imageway-picture",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 848,
+      "q1": 800,
+      "q3": 952,
+      "min": 764,
+      "max": 1572
+    },
+    "imageBytes": 23544,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 45357,
+      "q1": 45357,
+      "q3": 45357,
+      "min": 45357,
+      "max": 45357
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim23.png",
+    "mode": "imageway-picture",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 48,
+      "q1": 40,
+      "q3": 60,
+      "min": 32,
+      "max": 332
+    },
+    "imageBytes": 23544,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim23.png",
+    "mode": "native-responsive",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 872,
+      "q1": 818,
+      "q3": 912,
+      "min": 764,
+      "max": 1296
+    },
+    "imageBytes": 23544,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 35267,
+      "q1": 35267,
+      "q3": 35267,
+      "min": 35267,
+      "max": 35267
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim23.png",
+    "mode": "native-responsive",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 36,
+      "q1": 36,
+      "q3": 46,
+      "min": 28,
+      "max": 124
+    },
+    "imageBytes": 23544,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim23.png",
+    "mode": "native-original",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 3448,
+      "q1": 3418,
+      "q3": 3472,
+      "min": 3332,
+      "max": 3508
+    },
+    "imageBytes": 557596,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 568906,
+      "q1": 568906,
+      "q3": 568906,
+      "min": 568906,
+      "max": 568906
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim23.png",
+    "mode": "native-original",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 40,
+      "q1": 36,
+      "q3": 42,
+      "min": 36,
+      "max": 84
+    },
+    "imageBytes": 557596,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim23.png",
+    "mode": "enhanced-img",
+    "cache": "cold",
+    "lcpMs": {
+      "n": 7,
+      "median": 892,
+      "q1": 866,
+      "q3": 904,
+      "min": 856,
+      "max": 952
+    },
+    "imageBytes": 23544,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 39314,
+      "q1": 39314,
+      "q3": 39314,
+      "min": 39314,
+      "max": 39314
+    },
+    "maxCls": 0
+  },
+  {
+    "fixture": "kodim23.png",
+    "mode": "enhanced-img",
+    "cache": "warm",
+    "lcpMs": {
+      "n": 7,
+      "median": 44,
+      "q1": 38,
+      "q3": 48,
+      "min": 32,
+      "max": 328
+    },
+    "imageBytes": 23544,
+    "resourceTransferBytes": {
+      "n": 7,
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxCls": 0
+  }
+]

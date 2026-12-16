@@ -7,7 +7,9 @@ import { cpus, totalmem, platform, arch, release, loadavg } from 'node:os';
 
 export const execute = promisify(execFile);
 export const root = resolve('.local/photographic');
-export const results = resolve('bench/results/photographic-3.0.1');
+export const results = resolve(
+  process.env.IMAGEWAY_PHOTO_RESULTS ?? 'bench/results/photographic-3.0.1',
+);
 export const corpus = join(root, 'corpus');
 export const names = Array.from(
   { length: 24 },

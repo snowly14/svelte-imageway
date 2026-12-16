@@ -14,6 +14,8 @@
   },
   "include": [
     "packages/**/*.ts",
+    "packages/**/*.svelte",
+    "examples/components/src/**/*.svelte",
     "tests/**/*.ts",
     "scripts/**/*.ts",
     "vitest.config.ts",

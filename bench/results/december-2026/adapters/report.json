@@ -1,0 +1,56 @@
+{
+  "archive": "/Users/gastonhardy/Developer/projects/open-source/svelte-imageway/.local/pack/svelte-imageway-3.1.11.tgz",
+  "buildNode": "v24.22.0",
+  "rows": [
+    {
+      "target": "static",
+      "adapter": "@sveltejs/adapter-static",
+      "version": "4.0.0",
+      "build": "passed",
+      "durationMs": 5856.349249999999,
+      "runtime": "not executed",
+      "deployment": "not executed",
+      "scope": "Packed package; pre-rendered static image page; no cloud account or billing resource created. Does not validate runtime image transformation on this platform."
+    },
+    {
+      "target": "node",
+      "adapter": "@sveltejs/adapter-node",
+      "version": "6.0.0",
+      "build": "passed",
+      "durationMs": 6262.50525,
+      "runtime": "not executed",
+      "deployment": "not executed",
+      "scope": "Packed package; pre-rendered static image page; no cloud account or billing resource created. Does not validate runtime image transformation on this platform."
+    },
+    {
+      "target": "vercel",
+      "adapter": "@sveltejs/adapter-vercel",
+      "version": "7.0.1",
+      "build": "passed",
+      "durationMs": 6257.099583000001,
+      "runtime": "not executed",
+      "deployment": "not executed",
+      "scope": "Packed package; pre-rendered static image page; no cloud account or billing resource created. Does not validate runtime image transformation on this platform."
+    },
+    {
+      "target": "cloudflare",
+      "adapter": "@sveltejs/adapter-cloudflare",
+      "version": "8.0.1",
+      "build": "passed",
+      "durationMs": 11195.561834,
+      "runtime": "not executed",
+      "deployment": "not executed",
+      "scope": "Packed package; pre-rendered static image page; no cloud account or billing resource created. Does not validate runtime image transformation on this platform."
+    },
+    {
+      "target": "netlify",
+      "adapter": "@sveltejs/adapter-netlify",
+      "version": "7.0.1",
+      "build": "passed",
+      "durationMs": 5676.622375000003,
+      "runtime": "not executed",
+      "deployment": "not executed",
+      "scope": "Packed package; pre-rendered static image page; no cloud account or billing resource created. Does not validate runtime image transformation on this platform."
+    }
+  ]
+}

@@ -4,7 +4,9 @@ type Options = ConstructorParameters<typeof ImageProcessor>[0];
 /** Internal Vite-only specialization; direct processors retain their old pools. */
 class ViteBuildProcessor extends ImageProcessor {
   constructor(options: Options) {
-    super({ ...options, build: true });
+    // Vite memoizes loaded modules and disk stores completed variants. Keep
+    // in-flight coalescing without retaining a second encoded payload per variant.
+    super({ ...options, memoryBytes: options.memoryBytes ?? 1, build: true });
     this.pool = sharedViteBuildPool(options.concurrency);
   }
 }

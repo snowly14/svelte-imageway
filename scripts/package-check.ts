@@ -66,8 +66,8 @@ if (
 // ESM-only is the supported contract. Legacy Node10 resolution and CJS require
 // are not advertised; no internal-resolution rules are disabled.
 await run('bun', ['run', 'attw', '--profile', 'esm-only', archive]);
-const dry = await run('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], directory);
-await writeFile('.local/npm-pack-dry-run.json', dry);
+const dry = await run('bun', ['pm', 'pack', '--dry-run', '--ignore-scripts'], directory);
+await writeFile('.local/bun-pack-dry-run.txt', dry);
 await writeFile(
   '.local/package-check.json',
   JSON.stringify({ archive, files, count: files.length }, null, 2) + '\n',
