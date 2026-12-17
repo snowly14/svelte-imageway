@@ -1,7 +1,7 @@
 import { publishAssets, publicAssetBase, type PublishOptions } from '../publish/index.js';
 import { PIPELINE_REVISION } from '../version.js';
 import type { Plugin, ResolvedConfig } from 'vite';
-import { relative, join, isAbsolute } from 'node:path';
+import { relative, join, isAbsolute, extname } from 'node:path';
 import { realpath } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import { defineConfig } from '../core/config.js';
@@ -14,7 +14,7 @@ import type {
   OutputFormat,
   ImageProvider,
 } from '../core/types.js';
-import { hash } from '../node/cache.js';
+import { hash, ValueCache } from '../node/cache.js';
 import { readLocal } from '../node/source.js';
 import { loadSharp, sniff } from '../node/pipeline.js';
 import { ImageProcessor } from '../node/processor.js';
@@ -54,6 +54,13 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
   let vite: ResolvedConfig;
   let previews: PreviewCache;
   let coldBuildCache: Promise<boolean> | undefined;
+  type QualitySource = {
+    source: Buffer;
+    kind: ReturnType<typeof sniff>;
+    sharp: Awaited<ReturnType<typeof loadSharp>>;
+    metadata: Pick<import('sharp').Metadata, 'autoOrient' | 'pages' | 'hasAlpha'>;
+  };
+  let qualitySources = new ValueCache<QualitySource>(config.maxInputBytes * 2);
   const jobs = new Map<string, { file: string; run: () => Promise<Buffer>; contentType: string }>();
   return {
     name: 'svelte-imageway',
@@ -83,7 +90,18 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
     },
     config: () => ({ ssr: { external: ['svelte-imageway/kit', 'svelte-imageway/node'] } }),
     resolveId(id) {
+      if (id.startsWith('virtual:imageway-quality:')) return '\0' + id;
       if (id === 'virtual:imageway/config') return '\0imageway:config';
+    },
+    async transform(code, id) {
+      if (!id.endsWith('.svelte') || !/\b(?:quality|unoptimized)\b/.test(code)) return;
+      const { componentOptions } = await import('./component-options.js');
+      return componentOptions(
+        code,
+        id,
+        config,
+        async (source) => (await this.resolve(source, id))?.id,
+      );
     },
     configResolved(resolved) {
       vite = resolved;
@@ -91,6 +109,10 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
     },
     buildStart() {
       coldBuildCache = undefined;
+      qualitySources = new ValueCache<QualitySource>(config.maxInputBytes * 2);
+    },
+    buildEnd() {
+      qualitySources = new ValueCache<QualitySource>(config.maxInputBytes * 2);
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -143,6 +165,70 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
       });
     },
     async load(id) {
+      if (id.startsWith('\0virtual:imageway-quality:')) {
+        const { decodeQualityModule } = await import('./component-options.js');
+        const entry = decodeQualityModule(id);
+        this.addWatchFile(entry.file);
+        const root = await realpath(vite.root);
+        const path = await realpath(entry.file);
+        const cached = vite.command === 'build' ? qualitySources.get(path) : undefined;
+        const source =
+          cached?.source ??
+          (await readLocal(relative(root, path).replaceAll('\\', '/'), root, config.maxInputBytes));
+        const kind = cached?.kind ?? sniff(source);
+        const sharp = cached?.sharp ?? (await loadSharp(kind));
+        const metadata =
+          cached?.metadata ??
+          (await sharp(source, { limitInputPixels: config.maxPixels }).metadata());
+        if (vite.command === 'build')
+          qualitySources.set(
+            path,
+            {
+              source,
+              kind,
+              sharp,
+              metadata: {
+                autoOrient: metadata.autoOrient,
+                pages: metadata.pages,
+                hasAlpha: metadata.hasAlpha,
+              },
+            },
+            source.byteLength,
+            3600_000,
+          );
+        const dimensions = metadata.autoOrient;
+        const directives = parseDirectives(entry.query, dimensions.width, config);
+        if (directives.widths.length * directives.formats.length * entry.qualities.length > 256)
+          throw new ImagewayError(
+            'VARIANTS',
+            'Dynamic quality exceeds 256 variants; configure fewer qualities, widths or formats.',
+          );
+        const params = new URLSearchParams(entry.query);
+        params.set('img', '');
+        const imports = entry.qualities.map((q, index) => {
+          params.set('q', String(q));
+          return `import q${index} from ${JSON.stringify(entry.file + '?' + params)};`;
+        });
+        const fallback = entry.qualities.findIndex((q) => q >= entry.fallback);
+        let original = '';
+        let originalMetadata = '';
+        if (entry.original) {
+          if (vite.command === 'serve')
+            original = `import original from ${JSON.stringify(entry.file + '?url')};`;
+          else {
+            const extension =
+              kind === 'heif' ? extname(entry.file).slice(1).toLowerCase() || kind : kind;
+            const filename = `imageway/${hash(source)}.${extension}`;
+            const ref = this.emitFile({ type: 'asset', fileName: filename, source });
+            const value = publicBase
+              ? JSON.stringify(`${publicBase}/${filename}`)
+              : `import.meta.ROLLUP_FILE_URL_${ref}`;
+            original = `const original=${value};`;
+          }
+          originalMetadata = `original:{src:original,width:${dimensions.width},height:${dimensions.height}},`;
+        }
+        return `${imports.join('\n')}\n${original}\nexport default {...q${fallback < 0 ? entry.qualities.length - 1 : fallback},${originalMetadata}qualities:{${entry.qualities.map((q, index) => JSON.stringify(q) + ':q' + index).join(',')}}};`;
+      }
       if (id === '\0imageway:config') {
         const entries = Object.entries(
           config.providers ?? (config.provider ? { '*': config.provider } : {}),
@@ -190,6 +276,17 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
       const file = split < 0 ? id : id.slice(0, split);
       const query = split < 0 ? '' : id.slice(split + 1);
       const params = new URLSearchParams(query);
+      if (params.has('qualities')) {
+        const qualities = params.get('qualities')!.split(';').map(Number);
+        params.delete('qualities');
+        const descriptor = {
+          file,
+          query: params.toString(),
+          qualities: [...new Set(qualities)].sort((a, b) => a - b),
+          fallback: Number(params.get('q') ?? config.quality),
+        };
+        return `export { default } from ${JSON.stringify('virtual:imageway-quality:' + Buffer.from(JSON.stringify(descriptor)).toString('base64url'))};`;
+      }
       const explicit = params.has('img');
       const automatic =
         options.autoImports !== false &&
@@ -213,8 +310,10 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
       )
         return;
       this.addWatchFile(file);
-      const source = await readLocal(local, sourceRoot, config.maxInputBytes);
-      const kind = sniff(source);
+      const qualitySource = vite.command === 'build' ? qualitySources.get(sourceFile) : undefined;
+      const source =
+        qualitySource?.source ?? (await readLocal(local, sourceRoot, config.maxInputBytes));
+      const kind = qualitySource?.kind ?? sniff(source);
       let warmed: Promise<void> | undefined;
       if (
         vite.command === 'build' &&
@@ -230,8 +329,10 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
         // surfaces warmup failures without an orphaned rejection in that case.
         void warmed.catch(() => {});
       }
-      const sharp = await loadSharp(kind);
-      const metadata = await sharp(source, { limitInputPixels: config.maxPixels }).metadata();
+      const sharp = qualitySource?.sharp ?? (await loadSharp(kind));
+      const metadata =
+        qualitySource?.metadata ??
+        (await sharp(source, { limitInputPixels: config.maxPixels }).metadata());
       const dimensions = metadata.autoOrient;
       const directives = parseDirectives(query, dimensions.width, config);
       const formats = [...directives.formats];
@@ -390,6 +491,7 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
         : fallbacks;
       const native = nativeOutputs.at(-1)!;
       const artifact: ImageArtifact = {
+        quality: directives.quality,
         img:
           native.format === fallbackFormat
             ? undefined
@@ -455,7 +557,7 @@ export function imageway(options: ImagePluginOptions = {}): Plugin {
         const registration = hash(
           `${vite.root}:${sourceFile}:${JSON.stringify(config)}:${publicBase ?? ''}:${PIPELINE_REVISION}`,
         );
-        code = `import { registerImageArtifact as register } from 'svelte-imageway/core';\nconst original=${original};\nregister(original,${expression},${JSON.stringify(registration)});\nexport default original;`;
+        code = `import { registerImageArtifact as register } from 'svelte-imageway/core';\nconst original=${original};\nregister(original,{...${expression},original:{src:original,width:${dimensions.width},height:${dimensions.height}}},${JSON.stringify(registration)});\nexport default original;`;
       }
       while (jobs.size > 2048) jobs.delete(jobs.keys().next().value!);
       return { code, map: { mappings: '' } };

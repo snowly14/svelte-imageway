@@ -4,6 +4,7 @@
   import directed from './landscape.png?w=320;640;960&format=avif;webp;png&img';
   let events = $state(0);
   import Lifecycle from './Lifecycle.svelte';
+  import Quality from './Quality.svelte';
 </script>
 
 <ImageMeta src={hero} origin="https://example.com" alt="Procedural landscape" />
@@ -69,6 +70,7 @@
     <summary>Image lifecycle verification</summary>
     <Lifecycle />
   </details>
+  <Quality />
 </main>
 
 <style>

@@ -34,6 +34,8 @@ export interface ImageOptions extends Omit<
   position?: Position;
   placeholder?: string | false;
   quality?: number;
+  /** Serve the supplied original URL without optimization or generated previews. */
+  unoptimized?: boolean;
   provider?: ImageProvider;
   config?: ImageContextConfig;
   formatStrategy?: 'auto' | 'picture' | 'img';
@@ -79,7 +81,8 @@ export function getImageProps(
     config = {},
     fit = 'inside',
     position = 'center',
-    quality,
+    quality: explicitQuality,
+    unoptimized,
     formatStrategy,
     placeholder,
     transitionName,
@@ -88,15 +91,55 @@ export function getImageProps(
   } = options;
   const strategy = formatStrategy ?? config.formatStrategy ?? 'auto';
   const nativeOnly = strategy === 'img';
-  const artifact = resolveImageArtifact(src);
-  const representation = nativeOnly ? (artifact?.img ?? artifact) : artifact;
+  let artifact = resolveImageArtifact(src);
+  const quality = unoptimized
+    ? undefined
+    : (explicitQuality ?? (artifact?.qualities ? config.quality : undefined));
+  if (!unoptimized && quality !== undefined) {
+    invariant(
+      Number.isInteger(quality) && quality >= 1 && quality <= 100,
+      'QUALITY',
+      'quality must be an integer from 1 to 100.',
+    );
+    if (artifact?.qualities) {
+      // Generated quality keys are integer indices (1–100), enumerated ascending.
+      const variants = Object.entries(artifact.qualities);
+      const selected =
+        variants.find(([q]) => +q >= quality)?.[1] ??
+        (explicitQuality === undefined ? variants.at(-1)?.[1] : undefined);
+      invariant(selected, 'QUALITY', 'Quality not built; configure imageway qualities.');
+      artifact = selected;
+    } else if (artifact)
+      invariant(
+        artifact.quality === quality,
+        'QUALITY',
+        'Local quality must be built: use the Vite plugin or q import directive.',
+      );
+  }
+  const representation = unoptimized
+    ? artifact?.original && { ...artifact.original, srcset: undefined }
+    : nativeOnly
+      ? (artifact?.img ?? artifact)
+      : artifact;
+  if (unoptimized && artifact && typeof src !== 'string')
+    invariant(
+      artifact.original,
+      'ORIGINAL',
+      'Unoptimized artifacts need original metadata; use normal imports or ?url.',
+    );
   const original = representation?.src ?? (src as string);
-  const provider = !artifact && (explicit ?? selectProvider(original, config));
+  const provider = !unoptimized && !artifact && (explicit ?? selectProvider(original, config));
   let fallback = original;
-  let srcset = representation?.srcset;
-  let sources = nativeOnly ? [] : (artifact?.sources ?? []);
+  let srcset = unoptimized ? native.srcset : representation?.srcset;
+  let sources = unoptimized || nativeOnly ? [] : (artifact?.sources ?? []);
   const width = native.width ?? representation?.width,
     height = native.height ?? representation?.height;
+  if (!unoptimized && quality !== undefined)
+    invariant(
+      !original.startsWith('data:'),
+      'QUALITY',
+      'Inline images cannot change quality; use a Vite import or provider source.',
+    );
   if (provider && !original.startsWith('data:')) {
     provider.validate();
     const widths = [
@@ -109,6 +152,7 @@ export function getImageProps(
       ? { key: original.replace(/^\//, '') }
       : { url: original };
     if (provider.capabilities.fixed) {
+      invariant(quality === undefined, 'QUALITY', 'This provider has fixed quality.');
       fallback = provider.buildUrl(source);
       srcset = undefined;
       sources = [];
@@ -149,7 +193,9 @@ export function getImageProps(
     }
   }
   const lazy = !priority && options.loading !== 'eager';
-  const disabled = placeholder === false || placeholder === 'none';
+  if (!unoptimized && quality !== undefined && !artifact && !provider)
+    invariant(false, 'QUALITY', 'quality needs an image provider or a processed Vite import.');
+  const disabled = unoptimized || placeholder === false || placeholder === 'none';
   const preview =
     disabled || placeholder === 'color'
       ? undefined

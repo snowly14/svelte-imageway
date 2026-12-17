@@ -38,6 +38,34 @@ export default defineConfig({
 
 For plain Svelte/Vite, replace `sveltekit()` with `svelte()` from `@sveltejs/vite-plugin-svelte`. Start your existing app with `bun run dev`; local imports need no account or configuration file.
 
+## Quality and original images
+
+`quality` is an integer from 1 to 100. For a direct local import, a literal component prop generates that exact encoding at build time:
+
+```svelte
+<script lang="ts">
+  import { Image, Picture } from 'svelte-imageway';
+  import photo from './photo.jpg';
+</script>
+
+<Image src={photo} quality={80} alt="Mountain trail" />
+<Picture src={photo} quality={85} alt="Mountain trail" />
+<Image src={photo} unoptimized width={1200} height={800} alt="Original photograph" />
+```
+
+A dynamic quality prop uses the Vite config's `qualities` ladder (default `50, 65, 75, 85, 95`), selecting the first generated value at least as large as requested. For example, dynamic 80 selects 85. Include 100 in your configured ladder if a dynamic control needs it. A literal `quality={100}` generates 100 directly. Provider URLs receive the requested quality; each provider/service can impose its own permitted ladder or fixed-variant restrictions. PNG/SVG and other lossless outputs do not promise a perceptual change from a quality number.
+
+For wrapper components, arrays, or headless `getImageProps`, declare the local qualities on the import so the assets exist before rendering:
+
+```ts
+import photo from './photo.jpg?w=320;640&format=webp;jpg&qualities=60;85&img';
+// <Image src={photo} quality={60} alt="..." />
+```
+
+Literal-prop inference follows direct image imports and Image/Picture aliases in the same Svelte file; it does not guess values flowing through arbitrary application code. Explicit `qualities` imports use their declared ladder. Unsupported overrides now fail clearly instead of silently reusing another encoding. More qualities mean more build work and assets: at most 8 quality levels and 256 variants across a quality module; each individual quality still has the existing 64-variant cap. Runtime request limits and concurrency defaults are unchanged.
+
+`unoptimized` serves the original source like a native image: no provider URL building, generated picture sources or generated preview. Static `unoptimized` on a direct import can bypass processing and build without Sharp when no other use needs the optimized import. For a reactive flag, optimized variants may still be built for its false state. Ordinary imports retain their original URL; quality-aware artifacts carry original-source metadata when passthrough is requested by the component. A manually constructed or headless quality artifact needs that metadata, or pass a raw URL/`?url` import instead. Quality-only imports do not publish an extra original. Original images retain their original metadata; use sanitized originals if they contain private metadata. The raw URL must be publicly reachable; an opaque/private storage key does not become public automatically. Supply width and height when raw-URL dimensions are not known. Native callbacks, loading, priority and user-provided native attributes remain supported.
+
 ## Image or Picture
 
 | Component | Generated markup                           | Use it for                                       |

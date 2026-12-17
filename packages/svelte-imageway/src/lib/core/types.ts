@@ -94,6 +94,9 @@ export interface ImageRepresentation {
   type?: string;
 }
 export interface ImageArtifact {
+  quality?: number;
+  qualities?: Readonly<Record<number, ImageArtifact>>;
+  original?: { src: string; width: number; height: number };
   /** Single-format representation for img components. Older artifacts use their fallback. */
   img?: ImageRepresentation;
   src: string;

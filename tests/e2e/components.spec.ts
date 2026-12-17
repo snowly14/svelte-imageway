@@ -249,3 +249,56 @@ test('shared image styles remain isolated from ordinary images', async ({ page }
   expect(outside.background).toContain('gradient');
   expect(outside.animation).toBe('none');
 });
+
+test('quality changes actual local bytes and unoptimized restores originals in Image and Picture', async ({
+  page,
+  request,
+  browser,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+  await page.getByTestId('quality-controls').locator('summary').click();
+  const low = page.getByTestId('quality-low');
+  const high = page.getByTestId('quality-high');
+  const lowUrl = await low.getAttribute('src');
+  const highUrl = await high.getAttribute('src');
+  expect(lowUrl).not.toBe(highUrl);
+  const lowResponse = await request.get(lowUrl!);
+  const highResponse = await request.get(highUrl!);
+  expect((await lowResponse.body()).length).toBeLessThan((await highResponse.body()).length);
+  const before = await page.getByTestId('quality-image').getAttribute('src');
+  await page.getByRole('button', { name: 'Change image quality', exact: true }).click();
+  await expect(page.getByTestId('quality-image')).not.toHaveAttribute('src', before!);
+  await expect(page.getByTestId('quality-image')).toHaveAttribute('src', highUrl!);
+  await expect
+    .poll(() =>
+      page.getByTestId('quality-picture').evaluate((image: HTMLImageElement) => image.currentSrc),
+    )
+    .toBe(new URL(highUrl!, page.url()).href);
+  await expect(page.getByTestId('quality-picture').locator('..').locator('source')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Toggle original images' }).click();
+  for (const name of ['quality-image', 'quality-picture']) {
+    const image = page.getByTestId(name);
+    await expect(image).not.toHaveAttribute('srcset');
+    const url = await image.getAttribute('src');
+    expect(url).toMatch(/\.png$/);
+    expect((await request.get(url!)).headers()['content-type']).toContain('image/png');
+    await expect(image).not.toHaveAttribute('quality');
+    await expect(image).not.toHaveAttribute('unoptimized');
+  }
+  await expect(page.getByTestId('quality-picture').locator('..').locator('source')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Toggle original images' }).click();
+  await expect(page.getByTestId('quality-image')).toHaveAttribute('src', highUrl!);
+  expect(errors).toEqual([]);
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const plain = await context.newPage();
+    await plain.goto('/');
+    await plain.getByTestId('quality-controls').locator('summary').click();
+    expect(await plain.getByTestId('quality-low').getAttribute('src')).toBe(lowUrl);
+    expect(await plain.getByTestId('quality-high').getAttribute('src')).toBe(highUrl);
+  } finally {
+    await context.close();
+  }
+});

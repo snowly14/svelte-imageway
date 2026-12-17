@@ -27,7 +27,7 @@
     void placeholder;
     return native;
   });
-  const sources = $derived(explicitSources ?? image.sources);
+  const sources = $derived(props.unoptimized ? [] : (explicitSources ?? image.sources));
   const preload = $derived(sources[0]);
   let element: HTMLImageElement;
   // Ready, reveal animation and failure are independent bits.
@@ -40,7 +40,7 @@
 </script>
 
 <svelte:head>
-  {#if props.priority && !source}
+  {#if props.priority && (!source || props.unoptimized)}
     <link
       rel="preload"
       as="image"
@@ -64,7 +64,7 @@
       height={item.height}
     />
   {/each}
-  {@render source?.()}
+  {#if !props.unoptimized}{@render source?.()}{/if}
   <img
     {...attributes}
     bind:this={element}

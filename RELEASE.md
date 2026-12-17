@@ -1,3 +1,7 @@
+## 3.2.0 release preparation
+
+Publication is authorized. Version 3.1.11 was not uploaded: the exact-commit CI stopped the release on a platform-dependent optional-Sharp fixture. Its fixes are included in 3.2.0 together with functional local quality props and unoptimized passthrough. The fixture now deliberately removes Sharp only inside an isolated installation, retains the native bundler dependencies, and verifies actual client/SSR passthrough builds plus SHARP_MISSING. The public registry must be verified before reporting this release as published.
+
 ## 3.1.11 release preparation
 
 Local archive, 370 unit tests on Node 22/24/26, browser/consumer checks and adapter builds pass. Publication is authorized on 16 December 2026; the exact-commit remote CI and provenance release workflow must pass before this version is reported as published. Processing caches intentionally regenerate for the integrity envelope. See bench/DECEMBER-2026.md for measured gains, regressions and deployment limits.

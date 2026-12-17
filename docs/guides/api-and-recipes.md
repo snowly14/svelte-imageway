@@ -48,3 +48,11 @@ mdsvex/Markdown: use a Svelte Image component with a typed imported artifact, or
 PWA: cache public content-hashed build variants with an immutable asset strategy. Do not precache signed/private URLs or strip query authorization fields. Purge old service-worker versions before garbage-collecting objects referenced by them. Browser storage quota and offline consent are application concerns.
 
 Sitemap: list absolute public original/canonical image URLs with application page ownership and rights metadata. Imageway does not infer a complete image sitemap from component runtime state. Video conversion, image sitemap generation, automatic overlay, avatar/grid helpers and Storybook package distribution remain planned bonuses, not shipped APIs.
+
+## Quality selection and passthrough
+
+Image, Picture and getImageProps accept `quality?: number` and `unoptimized?: boolean`. Literal quality props on direct Svelte image imports generate exact local encodings. Dynamic values select upward from the configured quality ladder; wrapper/headless usage declares `qualities=60;85&img` on its imports. Do not expect a numeric quality to re-encode an already built arbitrary URL in the browser. Quality overrides that cannot be represented fail with an actionable QUALITY error. Explicit Picture sources/snippets remain caller-authored URLs: quality does not rewrite or re-sign those URLs.
+
+`unoptimized` disables generated sources/previews and provider processing, using the original URL/metadata. Picture omits explicit sources and the source snippet in this mode so they cannot override the raw fallback. Priority preloads the raw fallback consistently. Custom native srcset/style attributes remain caller-controlled. Static direct-import passthrough avoids Sharp; reactive passthrough retains any encodings needed when false.
+
+Quality generation is opt-in. The added axis is capped at eight levels and 256 total variants, while each single-quality import remains capped at 64; runtime admission is unchanged. Read bytes and fixed metadata may be reused across a build in a byte-bounded private cache cleared at build boundaries. No new browser decoder or compiler is shipped.

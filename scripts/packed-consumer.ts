@@ -76,7 +76,7 @@ await writeFile(
 );
 await writeFile(
   join(root, 'src/routes/+page.svelte'),
-  '<script lang="ts">import { Image } from "svelte-imageway"; import hero from "./hero.png"; const original: string = hero;</script>\n<Image src={hero} alt="Original synthetic landscape" priority sizes="640px" />\n<img data-testid="original" src={original} alt="Original file" width="64" />\n',
+  '<script lang="ts">import { Image, Picture } from "svelte-imageway"; import hero from "./hero.png"; import qualityPhoto from "./hero.png?w=320&format=webp&placeholder=none&qualities=20;95&img"; const original: string = hero;</script>\n<Image src={hero} alt="Original synthetic landscape" priority sizes="640px" />\n<img data-testid="original" src={original} alt="Original file" width="64" />\n<details data-testid="packed-quality"><summary>Quality checks</summary><Image src={qualityPhoto} quality={20} alt="Packed low quality" data-testid="packed-low"/><Picture src={qualityPhoto} quality={95} alt="Packed high quality" data-testid="packed-high"/><Image src={qualityPhoto} unoptimized alt="Packed original source" width={1200} height={800} data-testid="packed-raw"/></details>\n',
 );
 await run('bun', ['run', 'build']);
 await run('bun', ['run', 'check']);
@@ -162,11 +162,40 @@ try {
     );
     if (requests !== 1)
       throw new Error('Priority image was downloaded more than once: ' + requests);
+    await page.getByTestId('packed-quality').locator('summary').click();
+    const lowQualityUrl = await page.getByTestId('packed-low').getAttribute('src');
+    const highQualityUrl = await page.getByTestId('packed-high').getAttribute('src');
+    const lowQualityBytes = Buffer.from(
+      await (await fetch(new URL(lowQualityUrl!, 'http://127.0.0.1:4191'))).arrayBuffer(),
+    );
+    const highQualityBytes = Buffer.from(
+      await (await fetch(new URL(highQualityUrl!, 'http://127.0.0.1:4191'))).arrayBuffer(),
+    );
+    if (
+      lowQualityUrl === highQualityUrl ||
+      lowQualityBytes.length >= highQualityBytes.length ||
+      (await sharp(lowQualityBytes).metadata()).width !== 320
+    )
+      throw Error('Packed quality did not change actual encoded bytes.');
+    const rawUrl = await page.getByTestId('packed-raw').getAttribute('src');
+    if (
+      (await page.getByTestId('packed-raw').getAttribute('srcset')) ||
+      !Buffer.from(
+        await (await fetch(new URL(rawUrl!, 'http://127.0.0.1:4191'))).arrayBuffer(),
+      ).equals(await readFile(join(root, 'src/routes/hero.png')))
+    )
+      throw Error('Packed unoptimized did not preserve original bytes.');
     const noJs = await browser.newContext({ javaScriptEnabled: false });
     try {
       const ssrPage = await noJs.newPage();
       await ssrPage.goto('http://127.0.0.1:4191');
       const ssrImage = ssrPage.getByAltText('Original synthetic landscape');
+      if (
+        (await ssrPage.getByTestId('packed-low').getAttribute('src')) !== lowQualityUrl ||
+        (await ssrPage.getByTestId('packed-high').getAttribute('src')) !== highQualityUrl ||
+        (await ssrPage.getByTestId('packed-raw').getAttribute('srcset'))
+      )
+        throw Error('Packed quality/passthrough SSR mismatch.');
       if (
         !(await ssrImage.getAttribute('srcset'))?.includes('640w') ||
         !(await ssrImage.getAttribute('width'))
@@ -185,6 +214,8 @@ try {
         .update(await readFile(archive))
         .digest('hex'),
       installedSvgValidation: true,
+      localQualityBytes: true,
+      unoptimizedOriginalBytes: true,
       readinessNote:
         'Readiness includes the installed-package SVG conversion/rejection smoke check.',
       packageVersion: JSON.parse(await readFile(installed, 'utf8')).version,

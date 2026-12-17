@@ -1,5 +1,15 @@
 # svelte-imageway
 
+## 3.2.0
+
+### Minor Changes
+
+- Make quality props generate and select local encodings instead of silently ignoring them. Literal Svelte quality values generate exact encodings; dynamic values select bounded configured qualities. Add explicit qualities imports for wrappers/headless usage. Preserve provider quality forwarding and reject unsupported overrides with actionable errors.
+
+  Add unoptimized to Image, Picture and getImageProps: serve original sources without provider requests, generated sources or previews. Static unoptimized imports bypass build processing and work without Sharp. Preserve SSR, hydration, callbacks and native loading/priority behavior.
+
+  Fix the optional-Sharp CI fixture across Bun versions by establishing absence explicitly while retaining bundler-native dependencies.
+
 ## 3.1.11
 
 ### Patch Changes

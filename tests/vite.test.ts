@@ -1,4 +1,4 @@
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { build, createServer, resolveConfig } from 'vite';
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -569,4 +569,116 @@ describe('actual TypeScript consumer imports', () => {
     );
     expect(() => execFileSync('node', args, { stdio: 'pipe' })).toThrow();
   });
+});
+
+it('prebuilds declared qualities without publishing an unrequested original', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'imageway-qualities-'));
+  try {
+    await writeFile(join(directory, 'package.json'), JSON.stringify({ type: 'module' }));
+    const pixels = Buffer.from(
+      Array.from({ length: 96 * 64 * 3 }, (_, i) => (Math.imul(i, 73) ^ (i >>> 4)) & 255),
+    );
+    await writeFile(
+      join(directory, 'photo.png'),
+      await sharp(pixels, { raw: { width: 96, height: 64, channels: 3 } })
+        .png()
+        .toBuffer(),
+    );
+    await writeFile(
+      join(directory, 'entry.js'),
+      "export {default} from './photo.png?w=64&format=webp&placeholder=none&qualities=30;90&img';",
+    );
+    await build({
+      root: directory,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [imageway()],
+      build: { ssr: join(directory, 'entry.js'), outDir: 'dist', ssrEmitAssets: true },
+    });
+    const { default: image } = await import(pathToFileURL(join(directory, 'dist/entry.js')).href);
+    expect(Object.keys(image.qualities)).toEqual(['30', '90']);
+    expect(image.qualities[30].quality).toBe(30);
+    expect(image.qualities[90].quality).toBe(90);
+    expect(image.qualities[30].src).not.toBe(image.qualities[90].src);
+    expect(image.original).toBeUndefined();
+    expect(
+      (await readdir(join(directory, 'dist/imageway'))).some((name) => name.endsWith('.png')),
+    ).toBe(false);
+    const generated = (await readdir(join(directory, 'dist/imageway'))).filter((name) =>
+      name.endsWith('.webp'),
+    );
+    expect(generated).toHaveLength(2);
+    const sizes = await Promise.all(
+      generated.map(
+        async (name) => (await readFile(join(directory, 'dist/imageway', name))).length,
+      ),
+    );
+    expect(sizes[0]).not.toBe(sizes[1]);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+it('bounds the aggregate work of a dynamic-quality import before any encoding', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'imageway-quality-bound-'));
+  try {
+    await writeFile(
+      join(directory, 'photo.png'),
+      await sharp({ create: { width: 96, height: 64, channels: 3, background: 'red' } })
+        .png()
+        .toBuffer(),
+    );
+    await writeFile(
+      join(directory, 'entry.js'),
+      "export {default} from './photo.png?w=1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16&format=webp;jpg;avif&qualities=10;20;30;40;50;60&img';",
+    );
+    await expect(
+      build({
+        root: directory,
+        configFile: false,
+        logLevel: 'silent',
+        plugins: [imageway()],
+        build: { ssr: join(directory, 'entry.js'), write: false },
+      }),
+    ).rejects.toThrow(/256 variants/);
+    await expect(
+      readdir(join(directory, 'node_modules/.cache/svelte-imageway')),
+    ).rejects.toMatchObject({ code: 'ENOENT' });
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+it('supports a default-size dynamic-quality import without dropping configured variants', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'imageway-default-qualities-'));
+  try {
+    await writeFile(join(directory, 'package.json'), JSON.stringify({ type: 'module' }));
+    await writeFile(
+      join(directory, 'photo.png'),
+      await sharp({ create: { width: 1200, height: 800, channels: 3, background: 'blue' } })
+        .png()
+        .toBuffer(),
+    );
+    await writeFile(
+      join(directory, 'entry.js'),
+      "export {default} from './photo.png?qualities=50;65;75;85;95&img';",
+    );
+    await build({
+      root: directory,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [imageway()],
+      build: { ssr: join(directory, 'entry.js'), outDir: 'dist', ssrEmitAssets: true },
+    });
+    const { default: image } = await import(pathToFileURL(join(directory, 'dist/entry.js')).href);
+    expect(Object.keys(image.qualities)).toEqual(['50', '65', '75', '85', '95']);
+    for (const [quality, variant] of Object.entries(image.qualities) as Array<
+      [string, { quality: number; srcset: string }]
+    >) {
+      expect(variant.quality).toBe(Number(quality));
+      expect(variant.srcset).toContain('1200w');
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });

@@ -407,3 +407,54 @@ it.each([1, 320, 640, 641, 1920])(
     expect(widths).toEqual([960, 320, 320, 640, 1]);
   },
 );
+
+it('selects prebuilt quality variants and rejects unsupported silent overrides', () => {
+  const low = { ...artifact, src: '/low.webp', quality: 30, img: undefined };
+  const high = { ...artifact, src: '/high.webp', quality: 90, img: undefined };
+  const src = {
+    ...high,
+    qualities: { 30: low, 90: high },
+    original: { src: '/original.png', width: 800, height: 600 },
+  };
+  expect(getImageProps({ src, alt: '', quality: 30 }).src).toBe('/low.webp');
+  expect(getImageProps({ src, alt: '', config: { quality: 30 } }).src).toBe('/low.webp');
+  expect(getImageProps({ src, alt: '', quality: 70 }).src).toBe('/high.webp');
+  expect(() => getImageProps({ src, alt: '', quality: 100 })).toThrow(/not built/);
+  expect(() => getImageProps({ src: artifact, alt: '', quality: 30 })).toThrow(/must be built/);
+  expect(() => getImageProps({ src: '/image.png', alt: '', quality: 80 })).toThrow(/provider/);
+});
+
+it('bypasses providers, generated sources and previews when unoptimized', () => {
+  const provider = {
+    validate: () => {
+      throw Error('provider called');
+    },
+  } as never;
+  const src = { ...artifact, original: { src: '/original.png', width: 800, height: 600 } };
+  const props = getImageProps({
+    src,
+    alt: '',
+    unoptimized: true,
+    provider,
+    quality: 10,
+    priority: true,
+  });
+  expect(props.src).toBe('/original.png');
+  expect(props.width).toBe(800);
+  expect(props.srcset).toBeUndefined();
+  expect(props.sources).toEqual([]);
+  expect(props.placeholder).toBeUndefined();
+  expect(props.style).not.toContain('background-image');
+  expect(props).not.toHaveProperty('unoptimized');
+  expect(props).not.toHaveProperty('quality');
+  expect(
+    getImageProps({ src: 'https://example.com/raw.jpg', alt: '', unoptimized: true, provider }).src,
+  ).toBe('https://example.com/raw.jpg');
+});
+
+it('uses a declared local quality default even when the global default is above its ladder', () => {
+  const low = { ...artifact, quality: 20, src: '/low.webp', img: undefined };
+  const src = { ...low, qualities: { 20: low } };
+  expect(getImageProps({ src, alt: '', config: { quality: 75 } }).src).toBe('/low.webp');
+  expect(() => getImageProps({ src, alt: '', quality: 75 })).toThrow(/Quality not built/);
+});
