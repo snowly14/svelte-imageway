@@ -1,6 +1,6 @@
 # December 2026 processing, cache and deployment validation
 
-Unpublished local development at source base `652176c`, package version 3.1.11 already modified when this task began. No publication, cloud provisioning or power-setting changes. [Raw periods](results/december-2026/). Run heavy suites sequentially.
+Historical baseline: unpublished local development at source base `652176c`, package version 3.1.11 already modified when this task began. No publication, cloud provisioning or power-setting changes. [Raw periods](results/december-2026/). Run heavy suites sequentially.
 
 ## Selected changes and controls
 
@@ -24,4 +24,14 @@ ProtocolB uses3-photo actual SSR/hydration pages and intentionally different idi
 
 Keep the existing fixed64KiB/17472-byte WASM after a fresh fully bundled optimized-JS ablation: default LQIP complete preview6.883→6.528ms/photo, RSS181.72→179.23MiB; ThumbHash process966.31→944.71ms and RSS187.83→179.00MiB. Preserve BlurHash full-process regression1010.92→1055.83ms and all ranges. Native wrapper+artifact gzip12691 bytes versus optimized JS control5084 (file-level costs, not total package transfer). Independent Rust rebuild0.87s, no consumer compiler/browser WASM. This supports a bounded preview benefit, not general image-codec/build superiority.
 
-Cloud production, native-provider entitlements, remote uploads and Docker execution remain unverified: no available authentication tokens/usual auth files for Vercel/Netlify, Wrangler unauthenticated, no Docker executable. No cloud resource was created. Platform builds do not validate production runtime, persistence or account billing. Source/cache ancestor-directory writers remain trusted; tests are not a security certification. See ADR44/45, SECURITY.md and the deployment guide for scope and migration.
+Cloud production, native-provider entitlements and remote uploads remain unverified: no available authentication tokens/usual auth files for Vercel/Netlify, Wrangler unauthenticated, the Mac has no Docker executable. Actual Linux container validation subsequently passed on GitHub (see below). No cloud resource was created. Platform builds do not validate production runtime, persistence or account billing. Source/cache ancestor-directory writers remain trusted; tests are not a security certification. See ADR44/45, SECURITY.md and the deployment guide for scope and migration.
+
+## 3.2.0 follow-up (17 December)
+
+Version3.2.0 is public under npm latest; integrity/provenance/source and the downloaded-registry archive consumer pass. The quality/unoptimized feature increases isolated Image/Picture gzip totals from3151/3301 to3591/3780 bytes, including shared CSS with Svelte external. The1536/2000-byte stretch targets remain unmet. [Requirement audit](../docs/validation/december-2026-completion-audit.md).
+
+Rebuilt all15 final Image/Picture/Both × preview pages on3.2.0:90 Chromium/Firefox/WebKit contexts with and without JavaScript pass, with no warning/error and at most one image HTTP request. Full page JS+CSS gzip9 (Svelte included, HTML separate) grows by428–495 bytes depending on scenario. None-preview totals: Image18530→18976, Picture20290→20780, Both20608→21103 bytes. This is measured feature cost, not a transfer-size improvement. [Full rows](results/december-2026/release-3.2.0/pages.json) retain each preview/HTML cost.
+
+Actual Docker validation now passes in [GitHub run50135755417](https://github.com/snowly14/svelte-imageway/actions/runs/50135755417): canonical image and generated deployment using registry3.2.0, Node24.22/Sharp0.35.5, WebP640×427/14482bytes, UID1000, read-only filesystem/dropcaps, persistent disk cache across container restart, conditional304, empty HEAD, protected metrics, traversal and disallowed proxy checks. Containers/volumes/images created by the test are cleaned up. [Raw report](results/december-2026/release-3.2.0/docker.json). This proves real Linux container execution, not a production-host deployment or security certification.
+
+Cloud access was rechecked after publication: Wrangler unauthenticated, no provider tokens or conventional CLI sessions, no connected Vercel/Netlify plugin. Netlify connection was offered for the remaining real-account validation. No paid resource has been created; [current access evidence](results/december-2026/release-3.2.0/cloud-access.json).

@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-17T19:16:54.435Z",
+  "wrangler": "unauthenticated",
+  "environmentTokens": {
+    "cloudflare": false,
+    "vercel": false,
+    "netlify": false
+  },
+  "authFiles": {
+    "vercel": false,
+    "netlify": false
+  },
+  "connectedPlugins": {
+    "vercel": false,
+    "netlify": false
+  },
+  "noSecretsPrinted": true
+}

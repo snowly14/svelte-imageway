@@ -1,0 +1,1967 @@
+{
+  "environment": {
+    "measuredAt": "2026-12-17T19:15:06.176Z",
+    "sourceCommit": "76914e637866b6bcf0eb8e791edaf960e0fe3a99",
+    "harnessDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "platform": "darwin",
+    "arch": "arm64",
+    "osRelease": "27.2.0",
+    "cpu": "Apple M4",
+    "logicalCpus": 10,
+    "memoryBytes": 17179869184,
+    "loadAverage": [1.44921875, 1.322265625, 1.42236328125],
+    "node": "v26.11.1",
+    "bun": "1.4.4",
+    "versions": {
+      "svelte-imageway": "3.2.0",
+      "vite": "8.3.4",
+      "sharp": "0.35.5",
+      "vite-imagetools": "12.0.1",
+      "@sveltejs/enhanced-img": "1.0.0",
+      "svelte": "5.57.2",
+      "@playwright/test": "1.64.1",
+      "ssim.js": "3.5.0"
+    },
+    "sharp": {
+      "aom": "3.15.1",
+      "archive": "3.8.9",
+      "cairo": "1.18.6",
+      "cgif": "0.5.4",
+      "exif": "0.6.26",
+      "expat": "2.8.5",
+      "ffi": "3.8.0",
+      "fontconfig": "2.18.3",
+      "freetype": "2.14.3",
+      "fribidi": "1.0.17",
+      "glib": "2.90.0",
+      "harfbuzz": "14.5.0",
+      "heif": "1.23.5",
+      "highway": "1.4.0",
+      "imagequant": "2.4.1",
+      "lcms": "2.19.1",
+      "mozjpeg": "0826579",
+      "pango": "1.58.2",
+      "pixman": "0.46.4",
+      "png": "1.6.58",
+      "proxy-libintl": "0.5",
+      "rsvg": "2.63.2",
+      "tiff": "4.7.2",
+      "uhdr": "2.0.2",
+      "vips": "8.18.7",
+      "webp": "1.6.0",
+      "xml2": "2.15.4",
+      "zlib-ng": "2.3.3",
+      "sharp": "0.35.5"
+    },
+    "limits": "Single uncontrolled desktop host; OS filesystem cache is not flushed. Cold means empty tool disk cache, not cold OS/page cache. No simultaneous benchmark suites. No production CDN, Next.js or serverless measurement."
+  },
+  "protocol": "Actual SSR and hydrated pages, Svelte runtime included, every emitted JS/CSS gzip9 summed per file, HTML separately. 3 component combinations x 5 previews. Chromium/Firefox/WebKit with and without JS; image HTTP requests recorded. No production transfer-encoding assumption.",
+  "rows": [
+    {
+      "scenario": "Image",
+      "placeholder": "none",
+      "buildAndSsrMs": 426.91158299999995,
+      "htmlBytes": 1493,
+      "htmlGzipBytes": 652,
+      "jsBytes": 47224,
+      "cssBytes": 366,
+      "jsGzipBytes": 18780,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 18976,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 284229632,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57098/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57098/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57098/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57098/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57098/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57098/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57098/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57098/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57098/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57098/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57098/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57098/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Image",
+      "placeholder": "color",
+      "buildAndSsrMs": 363.95666600000004,
+      "htmlBytes": 1489,
+      "htmlGzipBytes": 651,
+      "jsBytes": 47248,
+      "cssBytes": 366,
+      "jsGzipBytes": 18793,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 18989,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 289685504,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57117/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57117/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57117/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57117/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57117/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57117/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57117/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57117/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57117/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57117/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57117/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57117/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Image",
+      "placeholder": "lqip",
+      "buildAndSsrMs": 362.484375,
+      "htmlBytes": 1661,
+      "htmlGzipBytes": 791,
+      "jsBytes": 47378,
+      "cssBytes": 366,
+      "jsGzipBytes": 18901,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 19097,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 286883840,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57131/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57131/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57131/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57131/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57131/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57131/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57131/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57131/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57131/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57131/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57131/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57131/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Image",
+      "placeholder": "thumbhash",
+      "buildAndSsrMs": 367.6912080000002,
+      "htmlBytes": 5764,
+      "htmlGzipBytes": 2999,
+      "jsBytes": 51528,
+      "cssBytes": 366,
+      "jsGzipBytes": 21475,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 21671,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 285835264,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57145/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57145/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57145/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57145/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57145/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57145/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57145/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57145/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57145/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57145/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57145/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57145/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Image",
+      "placeholder": "blurhash",
+      "buildAndSsrMs": 368.56587500000023,
+      "htmlBytes": 1641,
+      "htmlGzipBytes": 770,
+      "jsBytes": 47405,
+      "cssBytes": 366,
+      "jsGzipBytes": 18922,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 19118,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 287227904,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57159/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57159/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57159/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57159/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57159/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57159/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57159/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57159/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57159/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57159/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57159/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57159/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Picture",
+      "placeholder": "none",
+      "buildAndSsrMs": 350.59662500000013,
+      "htmlBytes": 1504,
+      "htmlGzipBytes": 670,
+      "jsBytes": 52034,
+      "cssBytes": 366,
+      "jsGzipBytes": 20584,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 20780,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 288587776,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57173/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57173/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57173/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57173/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57173/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57173/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57173/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57173/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57173/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57173/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57173/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57173/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Picture",
+      "placeholder": "color",
+      "buildAndSsrMs": 367.33158399999957,
+      "htmlBytes": 1500,
+      "htmlGzipBytes": 670,
+      "jsBytes": 52058,
+      "cssBytes": 366,
+      "jsGzipBytes": 20594,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 20790,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 283262976,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57186/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57186/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57186/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57186/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57186/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57186/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57186/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57186/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57186/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57186/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57186/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57186/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Picture",
+      "placeholder": "lqip",
+      "buildAndSsrMs": 366.6110410000001,
+      "htmlBytes": 1672,
+      "htmlGzipBytes": 805,
+      "jsBytes": 52188,
+      "cssBytes": 366,
+      "jsGzipBytes": 20699,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 20895,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 285392896,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57201/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57201/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57201/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57201/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57201/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57201/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57201/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57201/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57201/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57201/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57201/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57201/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Picture",
+      "placeholder": "thumbhash",
+      "buildAndSsrMs": 370.68212499999936,
+      "htmlBytes": 5775,
+      "htmlGzipBytes": 3014,
+      "jsBytes": 56338,
+      "cssBytes": 366,
+      "jsGzipBytes": 23083,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 23279,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 287129600,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57215/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57215/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57215/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57215/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57215/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57215/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57215/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57215/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57215/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57215/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57215/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57215/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Picture",
+      "placeholder": "blurhash",
+      "buildAndSsrMs": 371.3110420000012,
+      "htmlBytes": 1652,
+      "htmlGzipBytes": 783,
+      "jsBytes": 52215,
+      "cssBytes": 366,
+      "jsGzipBytes": 20717,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 20913,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 285622272,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57231/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57231/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57231/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57231/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57231/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57231/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57231/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57231/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57231/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57231/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57231/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57231/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Both",
+      "placeholder": "none",
+      "buildAndSsrMs": 362.46941700000025,
+      "htmlBytes": 2704,
+      "htmlGzipBytes": 704,
+      "jsBytes": 53426,
+      "cssBytes": 366,
+      "jsGzipBytes": 20907,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 21103,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 284737536,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57246/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Both",
+      "placeholder": "color",
+      "buildAndSsrMs": 367.4135419999984,
+      "htmlBytes": 2696,
+      "htmlGzipBytes": 706,
+      "jsBytes": 53450,
+      "cssBytes": 366,
+      "jsGzipBytes": 20919,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 21115,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 288276480,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57260/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Both",
+      "placeholder": "lqip",
+      "buildAndSsrMs": 367.7416660000017,
+      "htmlBytes": 3040,
+      "htmlGzipBytes": 841,
+      "jsBytes": 53580,
+      "cssBytes": 366,
+      "jsGzipBytes": 21027,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 21223,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 289931264,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57274/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Both",
+      "placeholder": "thumbhash",
+      "buildAndSsrMs": 372.16008299999885,
+      "htmlBytes": 11246,
+      "htmlGzipBytes": 3105,
+      "jsBytes": 57730,
+      "cssBytes": 366,
+      "jsGzipBytes": 23396,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 23592,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 285425664,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57294/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Both",
+      "placeholder": "blurhash",
+      "buildAndSsrMs": 369.03129199999967,
+      "htmlBytes": 3000,
+      "htmlGzipBytes": 820,
+      "jsBytes": 53607,
+      "cssBytes": 366,
+      "jsGzipBytes": 21048,
+      "cssGzipBytes": 196,
+      "totalGzipBytes": 21244,
+      "assets": [
+        {
+          "bytes": 11746,
+          "sha256": "87380810b4f2df2a1b43a279ea18c935de60d3ec24dac87bf4cb71be3d95b9f6"
+        },
+        {
+          "bytes": 736501,
+          "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd"
+        },
+        {
+          "bytes": 32836,
+          "sha256": "a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994"
+        },
+        {
+          "bytes": 21094,
+          "sha256": "e97ff3a02e588ce8a4daacf982fe076a09f0d1399b22f29c3ed9bb4d490c5128"
+        }
+      ],
+      "peakRssBytes": 285016064,
+      "browsers": [
+        {
+          "name": "chromium",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "chromium",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "firefox",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": false,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        },
+        {
+          "name": "webkit",
+          "javaScriptEnabled": true,
+          "values": [
+            {
+              "src": "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            },
+            {
+              "src": "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp",
+              "width": 480,
+              "alt": "Photo"
+            }
+          ],
+          "imageRequests": [
+            "http://127.0.0.1:57311/imageway/a72260fc4fe8b96082d3608188509d74e58229e11cbe977a4944d6808e1c5994.webp"
+          ]
+        }
+      ]
+    }
+  ],
+  "complete": true
+}
