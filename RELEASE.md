@@ -1,6 +1,6 @@
-## 3.2.0 release preparation
+## 3.2.0 published — 17 December 2026
 
-Publication is authorized. Version 3.1.11 was not uploaded: the exact-commit CI stopped the release on a platform-dependent optional-Sharp fixture. Its fixes are included in 3.2.0 together with functional local quality props and unoptimized passthrough. The fixture now deliberately removes Sharp only inside an isolated installation, retains the native bundler dependencies, and verifies actual client/SSR passthrough builds plus SHARP_MISSING. The public registry must be verified before reporting this release as published.
+Publication is authorized. Version 3.1.11 was not uploaded: the exact-commit CI stopped the release on a platform-dependent optional-Sharp fixture. Its fixes are included in 3.2.0 together with functional local quality props and unoptimized passthrough. The fixture now deliberately removes Sharp only inside an isolated installation, retains the native bundler dependencies, and verifies actual client/SSR passthrough builds plus SHARP_MISSING. CI 50133332538 and release 50133341859 passed for a083f379ba3666bef260ef696699f3f116d199e2. Public latest, downloaded tarball SHA-512, provenance subject and source commit are verified; the downloaded registry archive passed the isolated consumer build/types/SSR, quality-byte and original-byte checks. See docs/validation/release-3.2.0.json. The macOS checks used standard macos-26-intel after ARM runner queues did not assign machines.
 
 ## 3.1.11 release preparation
 

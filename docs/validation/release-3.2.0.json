@@ -1,0 +1,97 @@
+{
+  "expectedCommit": "a083f379ba3666bef260ef696699f3f116d199e2",
+  "verifiedAt": "2026-12-17T19:12:21.908Z",
+  "version": "3.2.0",
+  "latest": "3.2.0",
+  "integrity": "sha512-dwBrPXrGeb4g3zErUe44DmfFv9psanxSAK5Le8Uv+NuCnCUJ7aNcMZDn+fr2eUF6qjEgxKPpKlQSZjfQSOA4jA==",
+  "sha256": "63255c790b09768cc220df41bfee483c2e8f5911ff96b2c25e743a9cc0b577bc",
+  "dist": {
+    "shasum": "28fc5e54481fdc41872a1c2af7b1fc5d166b5725",
+    "tarball": "https://registry.npmjs.org/svelte-imageway/-/svelte-imageway-3.2.0.tgz",
+    "fileCount": 169,
+    "integrity": "sha512-dwBrPXrGeb4g3zErUe44DmfFv9psanxSAK5Le8Uv+NuCnCUJ7aNcMZDn+fr2eUF6qjEgxKPpKlQSZjfQSOA4jA==",
+    "signatures": [
+      {
+        "sig": "MEUCICmR/78oF+hA8A8lyhSRp5CUP6giMOYxESoqmQ7vTQa1AiEA9Jncht5zU1e5xFCxDIVnCAvQGWpx7O2EfQZPqyEn5Oo=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+        "sig": "MEUCIQDeTcxzmnS5o7ComMLTxpWKo9ZENpKLaHeTv2pXPWct7AIgN67v53qQ1Amqe0sYVA2yb6TJJH4k1KL0Tv4uTlKo+dE="
+      }
+    ],
+    "attestations": {
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/svelte-imageway@3.2.0",
+      "provenance": {
+        "predicateType": "https://slsa.dev/provenance/v1"
+      }
+    },
+    "unpackedSize": 368214
+  },
+  "statements": [
+    {
+      "_type": "https://in-toto.io/Statement/v0.1",
+      "subject": [
+        {
+          "name": "pkg:npm/svelte-imageway@3.2.0",
+          "digest": {
+            "sha512": "77006b3d7ac679be20df312b51ee380e67c5bfda6c6a7c5200ae4b7bc52ff8db829c2509eda35c3190e7f9faf679417aaa3120c4a3e92a54126637d048e0388c"
+          }
+        }
+      ],
+      "predicateType": "https://github.com/npm/attestation/tree/main/specs/publish/v0.1",
+      "predicate": {
+        "name": "svelte-imageway",
+        "version": "3.2.0",
+        "registry": "https://registry.npmjs.org"
+      }
+    },
+    {
+      "_type": "https://in-toto.io/Statement/v1",
+      "subject": [
+        {
+          "name": "pkg:npm/svelte-imageway@3.2.0",
+          "digest": {
+            "sha512": "77006b3d7ac679be20df312b51ee380e67c5bfda6c6a7c5200ae4b7bc52ff8db829c2509eda35c3190e7f9faf679417aaa3120c4a3e92a54126637d048e0388c"
+          }
+        }
+      ],
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "predicate": {
+        "buildDefinition": {
+          "buildType": "https://slsa-framework.github.io/github-actions-buildtypes/workflow/v1",
+          "externalParameters": {
+            "workflow": {
+              "ref": "refs/heads/main",
+              "repository": "https://github.com/snowly14/svelte-imageway",
+              "path": ".github/workflows/release.yml"
+            }
+          },
+          "internalParameters": {
+            "github": {
+              "event_name": "workflow_dispatch",
+              "repository_id": "1427363692",
+              "repository_owner_id": "240073292"
+            }
+          },
+          "resolvedDependencies": [
+            {
+              "uri": "git+https://github.com/snowly14/svelte-imageway@refs/heads/main",
+              "digest": {
+                "gitCommit": "a083f379ba3666bef260ef696699f3f116d199e2"
+              }
+            }
+          ]
+        },
+        "runDetails": {
+          "builder": {
+            "id": "https://github.com/actions/runner/github-hosted"
+          },
+          "metadata": {
+            "invocationId": "https://github.com/snowly14/svelte-imageway/actions/runs/50133341859/attempts/1"
+          }
+        }
+      }
+    }
+  ]
+}

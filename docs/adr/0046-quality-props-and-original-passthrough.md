@@ -1,6 +1,6 @@
 # ADR 46: Generate local quality props and preserve original passthrough
 
-Status: accepted for 3.2.0, subject to release gates.
+Status: accepted and published in 3.2.0; exact-commit CI and provenance release gates passed.
 
 The headless helper already forwarded quality to non-fixed providers, but prebuilt local artifacts ignored it. A browser cannot re-encode a static URL without a runtime decoder/server. Add build-time inference for direct local imports in Image/Picture: literal quality creates an exact variant, dynamic quality creates a bounded configured ladder. A public qualities import directive covers wrappers/headless/indirect data flow. Selection uses the same upward-bucket convention as existing request normalization. Unsupported overrides fail rather than claim a different quality was applied. No client encoder/parser or global all-image quality expansion is added.
 
